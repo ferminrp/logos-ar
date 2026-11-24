@@ -473,7 +473,6 @@
       "thumb": true
     },
     "ethereum": {
-      "tone": "light",
       "thumb": true
     },
     "exactly": {
@@ -527,7 +526,6 @@
       "thumbTone": "dark"
     },
     "genomma-lab": {
-      "tone": "dark",
       "thumb": true
     },
     "github": {
