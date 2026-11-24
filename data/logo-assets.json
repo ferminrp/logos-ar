@@ -739,9 +739,9 @@
       "thumb": true
     },
     "los-andes-mendoza": {
-      "tone": "light",
+      "tone": "dark",
       "thumb": true,
-      "thumbTone": "light"
+      "thumbTone": "dark"
     },
     "makro": {
       "tone": "dark",
