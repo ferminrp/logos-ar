@@ -1,5 +1,5 @@
 {
-  "version": "1806f2979ceb",
+  "version": "2594beafce20",
   "totalItems": 396,
   "items": [
     {
@@ -216,8 +216,8 @@
       "domain": "bancodelsol.com",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=bancodelsol.com&sz=128",
       "duck_domain": "https://icons.duckduckgo.com/ip3/bancodelsol.com.ico",
-      "catalog_logo_url": "https://s2.googleusercontent.com/s2/favicons?domain=bancodelsol.com&sz=128",
-      "logo_source": "google",
+      "catalog_logo_url": "/logos/banco-del-sol.png",
+      "logo_source": "hosted",
       "categoryId": "bancos",
       "categoryName": "Bancos",
       "searchText": "banco del sol bancodelsol.com banco-del-sol"
@@ -282,8 +282,8 @@
       "domain": "www.bice.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.bice.com.ar&sz=128",
       "duck_domain": "https://icons.duckduckgo.com/ip3/www.bice.com.ar.ico",
-      "catalog_logo_url": "https://s2.googleusercontent.com/s2/favicons?domain=www.bice.com.ar&sz=128",
-      "logo_source": "google",
+      "catalog_logo_url": "/logos/bice.png",
+      "logo_source": "hosted",
       "categoryId": "bancos",
       "categoryName": "Bancos",
       "searchText": "bice www.bice.com.ar bice banco de inversion y comercio exterior"
@@ -4198,8 +4198,8 @@
       "domain": "edenor.com",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=edenor.com&sz=128",
       "duck_domain": "https://icons.duckduckgo.com/ip3/edenor.com.ico",
-      "catalog_logo_url": "https://s2.googleusercontent.com/s2/favicons?domain=edenor.com&sz=128",
-      "logo_source": "google",
+      "catalog_logo_url": "/logos/edenor.png",
+      "logo_source": "hosted",
       "categoryId": "energia",
       "categoryName": "Energía",
       "searchText": "edenor edenor.com edenor"
