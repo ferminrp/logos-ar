@@ -1018,7 +1018,11 @@ async function doctor(): Promise<DoctorCheck[]> {
       "mercadopago.com.ar",
       256,
     ),
-    checkHttpStatus("logo-melia-gone", "/logo/melia", 404),
+    check("logo-melia", `${baseUrl}/logo/melia`, (_res, body) => {
+      if (!body.includes("Meliá") && !body.includes("Melia")) {
+        throw new Error('missing "Meliá"/"Melia" on restored brand page')
+      }
+    }),
     checkGscPriorityTitles(),
     check("brand-verify-slot-bna", `${baseUrl}/logo/banco-de-la-nacion-argentina`, (_res, body) => {
       if (!body.includes('aria-label="Para equipos de marca"')) {
