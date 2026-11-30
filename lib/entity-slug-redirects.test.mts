@@ -5,10 +5,23 @@ import {
   getEntityBySlug,
 } from './entity-index.ts'
 import { getPermanentRedirects } from './permanent-redirects.mts'
+import { getSitemapEntries } from './sitemap-entries.ts'
+import { getSiteUrl } from './site-url.ts'
+
+const GSC_LOGO_ALIASES = [
+  ['chango-mas', 'changomas'],
+  ['peya', 'pedidosya'],
+  ['jet-smart', 'jetsmart'],
+  ['mcdonalds', 'mcdonald-s'],
+] as const
 
 describe('entity slug consolidation redirects', () => {
   const redirects = getPermanentRedirects()
   const bySource = new Map(redirects.map((r) => [r.source, r.destination]))
+  const logoRedirects = redirects.filter(
+    (r) => r.source.startsWith('/logo/') && r.destination.startsWith('/logo/'),
+  )
+  const entitySlugs = new Set(getAllEntities().map((e) => e.slug))
 
   it('removes duplicate acciones slugs from the catalog', () => {
     const slugs = new Set(getAllEntities().map((e) => e.slug))
@@ -98,5 +111,65 @@ describe('entity slug consolidation redirects', () => {
 
   it('heineken-313 redirects to canonical page', () => {
     assert.equal(bySource.get('/logo/heineken-313'), '/logo/heineken')
+  })
+
+  it('GSC logo aliases 301 to real brand pages', () => {
+    for (const [alias, canonical] of GSC_LOGO_ALIASES) {
+      assert.equal(
+        bySource.get(`/logo/${alias}`),
+        `/logo/${canonical}`,
+        `alias ${alias}`,
+      )
+      const resolved = getEntityBySlug(alias)
+      assert.ok(resolved, `alias ${alias} resolves`)
+      assert.equal(resolved.slug, canonical)
+    }
+    assert.equal(bySource.get('/logo/bbva'), '/logo/bbva-argentina')
+  })
+
+  it('every /logo/* redirect target is a real entity slug', () => {
+    for (const { destination } of logoRedirects) {
+      const slug = destination.slice('/logo/'.length)
+      assert.ok(
+        entitySlugs.has(slug),
+        `redirect target missing from catalog: ${destination}`,
+      )
+    }
+  })
+
+  it('logo redirects are single-hop (no chains)', () => {
+    const sources = new Set(logoRedirects.map((r) => r.source))
+    for (const { destination } of logoRedirects) {
+      assert.equal(
+        sources.has(destination),
+        false,
+        `chain: ${destination} is also a redirect source`,
+      )
+    }
+  })
+
+  it('slug aliases are absent from the sitemap', () => {
+    const siteUrl = getSiteUrl().replace(/\/$/, '')
+    const sitemapUrls = new Set(getSitemapEntries().map((e) => e.url))
+
+    for (const entity of getAllEntities()) {
+      for (const alias of entity.slugAliases ?? []) {
+        if (alias === entity.slug) continue
+        const aliasUrl = `${siteUrl}/logo/${alias}`
+        assert.equal(
+          sitemapUrls.has(aliasUrl),
+          false,
+          `alias in sitemap: ${aliasUrl}`,
+        )
+      }
+    }
+
+    for (const [alias] of GSC_LOGO_ALIASES) {
+      assert.equal(
+        sitemapUrls.has(`${siteUrl}/logo/${alias}`),
+        false,
+        `GSC alias in sitemap: /logo/${alias}`,
+      )
+    }
   })
 })
