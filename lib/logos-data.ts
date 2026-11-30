@@ -774,6 +774,13 @@ export const categories: Category[] = [
         seoAliases: ["IHG", "InterContinental Hotels"],
       },
       { id: 323, name: "Radisson", domain: "radisson.com.ar" },
+      {
+        id: 324,
+        name: "Meliá Hotels International",
+        domain: "melia.com",
+        slug: "melia",
+        seoAliases: ["Meliá", "Melia", "Melia Hotels"],
+      },
       { id: 325, name: "Expedia", domain: "expedia.com.ar" },
       { id: 326, name: "Kayak", domain: "kayak.com.ar" },
       { id: 327, name: "TripAdvisor", domain: "tripadvisor.com.ar" },
