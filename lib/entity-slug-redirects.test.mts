@@ -8,7 +8,6 @@ import { getPermanentRedirects } from './permanent-redirects.mts'
 import { getSitemapEntries } from './sitemap-entries.ts'
 import { getSiteUrl } from './site-url.ts'
 
-/** GSC search-alias paths that must 301 to the real brand slug. */
 const GSC_LOGO_ALIASES = [
   ['chango-mas', 'changomas'],
   ['peya', 'pedidosya'],
