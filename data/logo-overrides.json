@@ -1306,5 +1306,9 @@
   "www.personal.com.ar": {
     "logoUrl": "/logos/personal-pay.png",
     "logoSource": "hosted"
+  },
+  "melia.com": {
+    "logoUrl": "/logos/melia.png",
+    "logoSource": "hosted"
   }
 }
