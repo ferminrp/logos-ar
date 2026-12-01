@@ -405,6 +405,70 @@ async function doctor(): Promise<DoctorCheck[]> {
     }
   }
 
+  async function checkApiSearchSlug(
+    name: string,
+    query: string,
+    slug: string,
+  ): Promise<DoctorCheck> {
+    try {
+      const apiUrl = `${baseUrl}/api/logos?q=${encodeURIComponent(query)}&limit=8`
+      const res = await fetch(apiUrl)
+      if (!res.ok) {
+        return { name, ok: false, detail: `HTTP ${res.status}` }
+      }
+      const json = (await res.json()) as { items?: Array<{ slug?: string }> }
+      const match = (json.items ?? []).some((item) => item.slug === slug)
+      if (!match) {
+        return { name, ok: false, detail: `no slug ${slug} for q=${query}` }
+      }
+      return { name, ok: true, detail: `slug ${slug} in items` }
+    } catch (error) {
+      return {
+        name,
+        ok: false,
+        detail: error instanceof Error ? error.message : String(error),
+      }
+    }
+  }
+
+  async function checkPermanentRedirectPreservesQuery(
+    name: string,
+    sourcePathWithSearch: string,
+    destinationPath: string,
+  ): Promise<DoctorCheck> {
+    try {
+      const res = await fetch(`${baseUrl}${sourcePathWithSearch}`, {
+        redirect: "manual",
+      })
+      const location = res.headers.get("location") ?? ""
+      const okStatus = res.status === 301 || res.status === 308
+      const search = sourcePathWithSearch.includes("?")
+        ? sourcePathWithSearch.slice(sourcePathWithSearch.indexOf("?"))
+        : ""
+      const okLocation =
+        location.includes(destinationPath) &&
+        (search === "" || location.includes(search))
+      if (!okStatus || !okLocation) {
+        return {
+          name,
+          ok: false,
+          detail: `HTTP ${res.status} location=${location || "(none)"}`,
+        }
+      }
+      return {
+        name,
+        ok: true,
+        detail: `HTTP ${res.status} preserves query → ${destinationPath}`,
+      }
+    } catch (error) {
+      return {
+        name,
+        ok: false,
+        detail: error instanceof Error ? error.message : String(error),
+      }
+    }
+  }
+
   async function checkLogoDownloadPng(
     name: string,
     domain: string,
@@ -949,6 +1013,42 @@ async function doctor(): Promise<DoctorCheck[]> {
     ),
     checkPermanentRedirect("redirect-logo-bbva-alias", "/logo/bbva", "/logo/bbva-argentina"),
     checkPermanentRedirect(
+      "redirect-logo-arca-alias",
+      "/logo/arca",
+      "/logo/arca-ex-afip",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-dia-alias",
+      "/logo/dia",
+      "/logo/supermercados-dia",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-banco-nacion-alias",
+      "/logo/banco-nacion",
+      "/logo/banco-de-la-nacion-argentina",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-chango-mas-alias",
+      "/logo/chango-mas",
+      "/logo/changomas",
+    ),
+    checkPermanentRedirect("redirect-logo-peya-alias", "/logo/peya", "/logo/pedidosya"),
+    checkPermanentRedirect(
+      "redirect-logo-jet-smart-alias",
+      "/logo/jet-smart",
+      "/logo/jetsmart",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-mcdonalds-alias",
+      "/logo/mcdonalds",
+      "/logo/mcdonald-s",
+    ),
+    checkPermanentRedirectPreservesQuery(
+      "redirect-logo-peya-query",
+      "/logo/peya?utm=1",
+      "/logo/pedidosya",
+    ),
+    checkPermanentRedirect(
       "redirect-hosted-isotipo-galicia",
       "/logos/galicia/isotipo.svg",
       "/logos/banco-galicia/isotipo.svg",
@@ -1008,6 +1108,18 @@ async function doctor(): Promise<DoctorCheck[]> {
     }),
     checkApiGalicia(),
     checkApiGscAliasMeli(),
+    checkApiSearchSlug("api-gsc-alias-pedido-ya", "pedido ya", "pedidosya"),
+    checkApiSearchSlug(
+      "api-gsc-alias-supermercado-dia",
+      "supermercado dia",
+      "supermercados-dia",
+    ),
+    checkApiSearchSlug("api-gsc-alias-bna", "bna", "banco-de-la-nacion-argentina"),
+    checkApiSearchSlug(
+      "api-gsc-alias-molinos-canuelas",
+      "molinos canuelas",
+      "molino-canuelas",
+    ),
     checkLogoDownloadPng("logo-download-galicia", "www.galicia.ar", 128),
     checkLogoDownloadPng("logo-download-ripio-512", "ripio.com", 512),
     checkLogoDownloadPng("logo-download-mercadolibre", "mercadolibre.com.ar", 256),
