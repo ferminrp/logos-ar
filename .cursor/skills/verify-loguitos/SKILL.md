@@ -80,8 +80,9 @@ Read-only checks before driving:
 - Worker canonical redirect — offline `worker-canonical-module` mirrors `lib/worker-canonical-redirect.test.mts` (www/http→https apex; skip preview hosts). Live www probes need `loguitos.app`, not localhost
 - `GET /logo/changan` → 200, HTML mentions Changan (GSC batch brand)
 - `GET /api/logos?q=meli&limit=5` → 200, at least one item matches Mercado Libre / `mercadolibre` (GSC alias in search text)
+- GSC search aliases (#80) — doctor also asserts `pedido ya` → `pedidosya`, `supermercado dia` → `supermercados-dia`, `bna` → `banco-de-la-nacion-argentina`, `molinos canuelas` → `molino-canuelas` via slug in `items`
 - `GET /api/logo-download?domain=www.galicia.ar&format=png&size=128` (and `ripio.com` 512, `mercadolibre.com.ar` 256, hosted `naranjax.com`, fallback `bbva.com.ar`) → 200 with `image/png`, or wasm-budget passthrough `image/jpeg` / `image/webp`
-- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias` with `redirect: manual` → 301 or 308 to the canonical paths in `data/permanent-redirects.json`
+- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias`, `/logo/arca`, `/logo/dia`, `/logo/banco-nacion`, `/logo/chango-mas`, `/logo/peya`, `/logo/jet-smart`, `/logo/mcdonalds` with `redirect: manual` → 301 or 308 to canonical paths in `data/permanent-redirects.json`; `/logo/peya?utm=1` keeps the query string on `Location`
 
 Exit code non-zero on any failure. HTTP checks run concurrently (`Promise.all`). Run doctor whenever a drive step fails before retrying browser actions.
 
