@@ -84,14 +84,66 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=optional"
       rel="stylesheet"
     />
     <style is:global>
+      /*
+       * Fonts load with display=optional: if they aren't ready for the first paint
+       * the page keeps the fallback instead of swapping mid-read, which rewrapped
+       * paragraphs and download buttons and pushed the page around (CLS). The
+       * fallbacks below are local fonts scaled to the web fonts' widths and
+       * vertical metrics so that first paint looks as close as possible; the web
+       * fonts are cached for the next page. Widths measured on real page copy
+       * against Arial / Times New Roman / Courier New (Liberation on Linux).
+       */
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+        font-weight: 100 449;
+        size-adjust: 103.5%;
+        ascent-override: 95.8%;
+        descent-override: 30%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+        font-weight: 450 549;
+        size-adjust: 103.9%;
+        ascent-override: 95.5%;
+        descent-override: 29.8%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'DM Sans Fallback';
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
+        font-weight: 550 1000;
+        size-adjust: 97.5%;
+        ascent-override: 101.7%;
+        descent-override: 31.8%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Newsreader Fallback';
+        src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Times');
+        size-adjust: 102.3%;
+        ascent-override: 71.8%;
+        descent-override: 25.9%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Geist Mono Fallback';
+        src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Courier');
+        size-adjust: 100%;
+        ascent-override: 100.5%;
+        descent-override: 29.5%;
+        line-gap-override: 0%;
+      }
       :root {
-        --font-dm-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-        --font-newsreader: 'Newsreader', ui-serif, Georgia, serif;
-        --font-geist-mono: 'Geist Mono', ui-monospace, monospace;
+        --font-dm-sans: 'DM Sans', 'DM Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+        --font-newsreader: 'Newsreader', 'Newsreader Fallback', ui-serif, Georgia, serif;
+        --font-geist-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
       }
       body {
         font-family: var(--font-dm-sans);

@@ -157,6 +157,15 @@
     display: inline-block;
   }
 
+  /*
+   * Home with `?q=`: the prerendered HTML lists the whole catalog and HomePage
+   * filters it on hydration. Keep the (still unfiltered) results invisible until
+   * then so the filtered list doesn't collapse the page under the reader.
+   */
+  [data-search-pending] [data-search-hide] {
+    visibility: hidden;
+  }
+
   .brand-verify-slot__cta:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
