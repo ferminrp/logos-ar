@@ -1458,6 +1458,67 @@ async function checkSponsorSlotModule(): Promise<DoctorCheck> {
   }
 }
 
+async function waitForHomeSearchHydrated(
+  page: import("playwright").Page,
+): Promise<void> {
+  await page.waitForFunction(
+    () => !document.documentElement.hasAttribute("data-search-pending"),
+    { timeout: 15000 },
+  )
+  await page
+    .locator("[data-search-hide]")
+    .first()
+    .waitFor({ state: "visible", timeout: 15000 })
+}
+
+async function assertHomeSearchCls(
+  baseUrl: string,
+  outDir: string,
+  browser: Awaited<ReturnType<(typeof import("playwright"))["chromium"]["launch"]>>,
+  lines: string[],
+): Promise<void> {
+  const viewports = [
+    { width: 390, height: 844, key: "home-search-mobile" },
+    { width: 1280, height: 800, key: "home-search-desktop" },
+  ] as const
+  const clsByRoute: Record<string, number> = {}
+
+  for (const vp of viewports) {
+    const page = await browser.newPage({
+      viewport: { width: vp.width, height: vp.height },
+    })
+    try {
+      await page.goto(`${baseUrl}/?q=galicia`, { waitUntil: "load" })
+      await waitForHomeSearchHydrated(page)
+      const cls = await measurePageCls(page, 2500)
+      clsByRoute[vp.key] = cls
+      lines.push(`CLS ${vp.key}: ${cls.toFixed(4)}`)
+    } finally {
+      await page.close()
+    }
+  }
+
+  const values = Object.values(clsByRoute)
+  const maxCls = Math.max(...values, 0)
+  if (maxCls >= 0.1) {
+    throw new Error(`home search CLS max ${maxCls.toFixed(4)} >= 0.1`)
+  }
+
+  await writeFile(
+    path.join(outDir, "home-search-metrics.json"),
+    JSON.stringify(
+      {
+        clsByRoute,
+        maxCls: Number(maxCls.toFixed(4)),
+        query: "galicia",
+      },
+      null,
+      2,
+    ),
+  )
+  lines.push("home-search-metrics.json written (feature: home-search)")
+}
+
 async function measurePageCls(
   page: import("playwright").Page,
   settleMs = 2000,
@@ -1733,8 +1794,11 @@ async function drive(): Promise<void> {
     await desktop.screenshot({ path: path.join(outDir, "home-desktop.png"), fullPage: false })
     lines.push("home-desktop.png captured")
 
+    await assertHomeSearchCls(baseUrl, outDir, browser, lines)
+
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
-    await mobile.goto(`${baseUrl}/?q=galicia`, { waitUntil: "domcontentloaded" })
+    await mobile.goto(`${baseUrl}/?q=galicia`, { waitUntil: "load" })
+    await waitForHomeSearchHydrated(mobile)
     await mobile.getByText('Resultados para "galicia"').waitFor({ timeout: 15000 })
     await mobile.screenshot({ path: path.join(outDir, "home-search-mobile.png"), fullPage: false })
     lines.push("home-search-mobile.png captured (feature: home-search)")

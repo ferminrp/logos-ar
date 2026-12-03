@@ -9,6 +9,7 @@ Each financial entity has a detail page with preview, domain link, category, dow
 - `detail-related` — related entities section when present
 - `detail-a11y` — download and copy controls meet 44px touch height and WCAG 4.5:1 contrast on PNG/SVG primaries (light and dark, default and hover); exercised in `drive` via `scripts/logo-detail-a11y-smoke.mts`
 - `detail-analytics` — `logo_download` GA4 via `window.gtag` after PNG/SVG link clicks (`components/logo-download-buttons.tsx` uses `<a download>` with `data-logo-download`; `drive` wraps `gtag` and writes `logo-download-analytics.json`)
+- `detail-font-cls` — `BaseLayout.astro` loads Google Fonts with `display=optional` and size-adjusted local fallbacks so mid-load font swap does not reflow download buttons; sponsor-slot drive CLS on `/logo/*` is the live guard (cap 0.1)
 
 ## How to get to it (user POV)
 
