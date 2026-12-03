@@ -108,7 +108,7 @@ Subcommands:
 Browser harness: Playwright Chromium against `VERIFY_LOGUITOS_BASE_URL` (or the launched instance). Stable handles:
 
 - Mobile search results: navigate to `/?q=galicia` at 390×844 (navbar and `main` both expose the same placeholder; prefer the URL or `main form` to avoid duplicate locators)
-- Results copy: text `Resultados para "galicia"` on `/?q=galicia`
+- Results copy: text `Resultados para "galicia"` on `/?q=galicia` (after `data-search-pending` clears on `<html>`)
 - Entity page: `GET /logo/banco-galicia` shows heading `Logo Banco Galicia`
 - Docs: `GET /docs` shows `API de logos`
 
@@ -123,6 +123,7 @@ Default artifact directory: `.verify-loguitos/artifacts/<run-id>/` (also symlink
 | `doctor.json` | HTTP smoke results |
 | `home-desktop.png` | Home catalog renders (1280×800) |
 | `home-search-mobile.png` | Mobile search results for `galicia` (390×844) |
+| `home-search-metrics.json` | Cumulative layout shift on `/?q=galicia` (mobile + desktop); max must stay below 0.1 |
 | `logo-detail-desktop.png` | Entity detail for Banco Galicia |
 | `logo-download-analytics.json` | `window.gtag` callable and `logo_download` event params after clicking Descargar PNG on `/logo/mercado-pago` |
 | `logo-detail-a11y.json` | Touch heights (≥44px) and PNG/SVG contrast (≥4.5:1, light+dark, default+hover) on 4 slugs × 390/1440 |
