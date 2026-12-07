@@ -9,6 +9,7 @@ import {
   ENTITY_META_DESCRIPTION_MAX_LENGTH,
   ENTITY_META_DESCRIPTION_MIN_LENGTH,
   ENTITY_SEO_OVERRIDES,
+  ENTITY_TITLE_DISPLAY_NAMES,
   MAX_ENTITY_TITLE_LENGTH,
   SITE_SUFFIX,
   buildEntityMetaDescription,
@@ -150,6 +151,46 @@ test("every ficha title promises sin fondo and keeps the brand whole when it fit
     assert.ok(
       !cutShort || name.length > nameBudget,
       `${entity.slug} cut "${name}" down to "${brand}" although it fits`,
+    )
+  }
+})
+
+test("Suizo Argentina keeps the recognizable alias instead of a chopped official name", () => {
+  const suizo = getAllEntities().find(
+    (e) => e.slug === "clinica-y-maternidad-suizo-argentina",
+  )
+  assert.ok(suizo)
+  assert.equal(ENTITY_TITLE_DISPLAY_NAMES[suizo!.slug], "Suizo Argentina")
+  const title = getEntityPageTitle(suizo!)
+  assert.equal(title, "Logo Suizo Argentina sin fondo: PNG gratis | Loguitos")
+  assert.ok(title.length <= MAX_ENTITY_TITLE_LENGTH, String(title.length))
+  assert.doesNotMatch(title, /SVG/i)
+})
+
+test("ficha titles use the full name or a declared alias, never a word prefix", () => {
+  const entities = getAllEntities()
+  const titles = buildUniqueEntityPageTitles(entities)
+
+  for (const entity of entities) {
+    const title = titles.get(entity.slug)!
+    const name = entity.name.replace(/\s*\([^)]*\)\s*$/, "").trim()
+    const sinIdx = title.indexOf(" sin fondo")
+    assert.ok(sinIdx > "Logo ".length, `${entity.slug}: ${title}`)
+    const brand = title
+      .slice("Logo ".length, sinIdx)
+      .replace(/\s*\([^)]*\)\s*$/, "")
+      .trim()
+    const alias = ENTITY_TITLE_DISPLAY_NAMES[entity.slug]
+    const accepted = alias ? [name, alias] : [name]
+    assert.ok(
+      accepted.includes(brand),
+      `${entity.slug} title uses "${brand}" which is not the official name or a declared alias: ${title}`,
+    )
+    const isWordPrefix =
+      name.startsWith(brand) && brand !== name && brand !== alias
+    assert.ok(
+      !isWordPrefix,
+      `${entity.slug} title cuts the official name down to a word prefix "${brand}": ${title}`,
     )
   }
 })

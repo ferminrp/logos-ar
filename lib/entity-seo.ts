@@ -39,10 +39,11 @@ function getEntitySeoOverride(slug: string): EntitySeoOverride | undefined {
   return ENTITY_SEO_OVERRIDES[slug]
 }
 
-/** Shorter display names for `<title>` when the catalog name is too long for CTR keywords. */
-const ENTITY_TITLE_DISPLAY_NAMES: Partial<Record<string, string>> = {
+/** Shorter display names for `<title>` when the catalog name is too long, or for CTR keywords. */
+export const ENTITY_TITLE_DISPLAY_NAMES: Partial<Record<string, string>> = {
   "banco-de-la-nacion-argentina": "BNA Banco Nación",
   "supermercados-dia": "DIA",
+  "clinica-y-maternidad-suizo-argentina": "Suizo Argentina",
 }
 
 function stripTrailingParens(name: string): string {
@@ -51,31 +52,6 @@ function stripTrailingParens(name: string): string {
 
 function composeEntityTitle(displayName: string, middle: string): string {
   return `Logo ${displayName}${middle}${SITE_SUFFIX}`
-}
-
-function splitDisambiguationSuffix(name: string): { core: string; suffix: string } {
-  const match = name.match(/^(.*)\s(\([^)]+\))$/)
-  if (!match) return { core: name, suffix: "" }
-  return { core: match[1].trim(), suffix: ` ${match[2]}` }
-}
-
-function shortenNameAtWordBoundary(name: string, middle: string): string | null {
-  const { core, suffix } = splitDisambiguationSuffix(name)
-  const words = core.split(/\s+/).filter(Boolean)
-  while (words.length > 1) {
-    words.pop()
-    const candidate = words.join(" ") + suffix
-    if (composeEntityTitle(candidate, middle).length <= MAX_ENTITY_TITLE_LENGTH) {
-      return candidate
-    }
-  }
-  if (words.length === 1) {
-    const single = words[0] + suffix
-    if (composeEntityTitle(single, middle).length <= MAX_ENTITY_TITLE_LENGTH) {
-      return single
-    }
-  }
-  return null
 }
 
 function titleMiddlesForFormats(formats: "PNG y SVG" | "PNG"): readonly string[] {
@@ -87,51 +63,48 @@ function titleMiddlesForFormats(formats: "PNG y SVG" | "PNG"): readonly string[]
   ]
 }
 
+/** Richest middle that keeps the display name intact. Null if even " sin fondo" overflows. */
 function buildTitleForDisplayName(
   displayName: string,
   formats: "PNG y SVG" | "PNG",
-): string {
-  const middles = titleMiddlesForFormats(formats)
-
-  for (const middle of middles) {
+): string | null {
+  for (const middle of titleMiddlesForFormats(formats)) {
     const full = composeEntityTitle(displayName, middle)
     if (full.length <= MAX_ENTITY_TITLE_LENGTH) {
       return full
     }
   }
+  return null
+}
 
-  let bestShortened: string | null = null
-  let bestMiddle: (typeof middles)[number] | null = null
-  for (const middle of middles) {
-    const shortened = shortenNameAtWordBoundary(displayName, middle)
-    if (
-      shortened &&
-      (bestShortened === null ||
-        shortened.length > bestShortened.length ||
-        (shortened.length === bestShortened.length &&
-          middle.length > (bestMiddle?.length ?? 0)))
-    ) {
-      bestShortened = shortened
-      bestMiddle = middle
-    }
-  }
-  if (bestShortened && bestMiddle) {
-    return composeEntityTitle(bestShortened, bestMiddle)
-  }
+function officialDisplayName(entity: EntityRecord): string {
+  return stripTrailingParens(entity.name)
+}
 
-  const { core, suffix } = splitDisambiguationSuffix(displayName)
-  const fallbackCore = core.split(/\s+/)[0] ?? core
-  const fallbackName = suffix ? `${fallbackCore}${suffix}` : fallbackCore
-  return composeEntityTitle(fallbackName, " sin fondo")
+/**
+ * Use a declared short alias when one exists and fits (CTR names like BNA,
+ * or a recognizable short form when the official name overflows). Never chop
+ * words off the end of the brand to make the title fit.
+ */
+function titleDisplayNameForEntity(entity: EntityRecord): string {
+  const alias = ENTITY_TITLE_DISPLAY_NAMES[entity.slug]
+  const official = officialDisplayName(entity)
+  const formats = formatsPhraseForSlug(entity.slug)
+  if (alias && buildTitleForDisplayName(alias, formats)) {
+    return alias
+  }
+  return official
 }
 
 export function buildEntityPageTitle(entity: EntityRecord): string {
   const override = getEntitySeoOverride(entity.slug)
   if (override) return override.title
 
-  const displayName =
-    ENTITY_TITLE_DISPLAY_NAMES[entity.slug] ?? stripTrailingParens(entity.name)
-  return buildTitleForDisplayName(displayName, formatsPhraseForSlug(entity.slug))
+  const displayName = titleDisplayNameForEntity(entity)
+  return (
+    buildTitleForDisplayName(displayName, formatsPhraseForSlug(entity.slug)) ??
+    composeEntityTitle(displayName, " sin fondo")
+  )
 }
 
 function disambiguationLabel(entity: EntityRecord): string {
@@ -140,10 +113,12 @@ function disambiguationLabel(entity: EntityRecord): string {
 }
 
 function buildTitleWithQualifier(entity: EntityRecord, qualifier: string): string {
-  const base =
-    ENTITY_TITLE_DISPLAY_NAMES[entity.slug] ?? stripTrailingParens(entity.name)
+  const base = titleDisplayNameForEntity(entity)
   const displayName = `${base} (${qualifier})`
-  return buildTitleForDisplayName(displayName, formatsPhraseForSlug(entity.slug))
+  return (
+    buildTitleForDisplayName(displayName, formatsPhraseForSlug(entity.slug)) ??
+    composeEntityTitle(displayName, " sin fondo")
+  )
 }
 
 export function buildUniqueEntityPageTitles(
