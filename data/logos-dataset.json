@@ -1,6 +1,6 @@
 {
-  "version": "1806f2979ceb",
-  "totalItems": 396,
+  "version": "75a5182e8f91",
+  "totalItems": 397,
   "items": [
     {
       "name": "Banco de la Nación Argentina",
@@ -4137,6 +4137,17 @@
       "categoryId": "turismo",
       "categoryName": "Turismo",
       "searchText": "radisson radisson.com.ar radisson"
+    },
+    {
+      "name": "Meliá Hotels International",
+      "domain": "melia.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=melia.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/melia.com.ico",
+      "catalog_logo_url": "/logos/melia.png",
+      "logo_source": "hosted",
+      "categoryId": "turismo",
+      "categoryName": "Turismo",
+      "searchText": "melia hotels international melia.com melia melia melia melia hotels"
     },
     {
       "name": "Expedia",
