@@ -100,11 +100,23 @@ function buildTitleForDisplayName(
     }
   }
 
+  let bestShortened: string | null = null
+  let bestMiddle: (typeof middles)[number] | null = null
   for (const middle of middles) {
     const shortened = shortenNameAtWordBoundary(displayName, middle)
-    if (shortened) {
-      return composeEntityTitle(shortened, middle)
+    if (
+      shortened &&
+      (bestShortened === null ||
+        shortened.length > bestShortened.length ||
+        (shortened.length === bestShortened.length &&
+          middle.length > (bestMiddle?.length ?? 0)))
+    ) {
+      bestShortened = shortened
+      bestMiddle = middle
     }
+  }
+  if (bestShortened && bestMiddle) {
+    return composeEntityTitle(bestShortened, bestMiddle)
   }
 
   const { core, suffix } = splitDisambiguationSuffix(displayName)
