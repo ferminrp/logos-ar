@@ -405,6 +405,70 @@ async function doctor(): Promise<DoctorCheck[]> {
     }
   }
 
+  async function checkApiSearchSlug(
+    name: string,
+    query: string,
+    slug: string,
+  ): Promise<DoctorCheck> {
+    try {
+      const apiUrl = `${baseUrl}/api/logos?q=${encodeURIComponent(query)}&limit=8`
+      const res = await fetch(apiUrl)
+      if (!res.ok) {
+        return { name, ok: false, detail: `HTTP ${res.status}` }
+      }
+      const json = (await res.json()) as { items?: Array<{ slug?: string }> }
+      const match = (json.items ?? []).some((item) => item.slug === slug)
+      if (!match) {
+        return { name, ok: false, detail: `no slug ${slug} for q=${query}` }
+      }
+      return { name, ok: true, detail: `slug ${slug} in items` }
+    } catch (error) {
+      return {
+        name,
+        ok: false,
+        detail: error instanceof Error ? error.message : String(error),
+      }
+    }
+  }
+
+  async function checkPermanentRedirectPreservesQuery(
+    name: string,
+    sourcePathWithSearch: string,
+    destinationPath: string,
+  ): Promise<DoctorCheck> {
+    try {
+      const res = await fetch(`${baseUrl}${sourcePathWithSearch}`, {
+        redirect: "manual",
+      })
+      const location = res.headers.get("location") ?? ""
+      const okStatus = res.status === 301 || res.status === 308
+      const search = sourcePathWithSearch.includes("?")
+        ? sourcePathWithSearch.slice(sourcePathWithSearch.indexOf("?"))
+        : ""
+      const okLocation =
+        location.includes(destinationPath) &&
+        (search === "" || location.includes(search))
+      if (!okStatus || !okLocation) {
+        return {
+          name,
+          ok: false,
+          detail: `HTTP ${res.status} location=${location || "(none)"}`,
+        }
+      }
+      return {
+        name,
+        ok: true,
+        detail: `HTTP ${res.status} preserves query → ${destinationPath}`,
+      }
+    } catch (error) {
+      return {
+        name,
+        ok: false,
+        detail: error instanceof Error ? error.message : String(error),
+      }
+    }
+  }
+
   async function checkLogoDownloadPng(
     name: string,
     domain: string,
@@ -949,6 +1013,42 @@ async function doctor(): Promise<DoctorCheck[]> {
     ),
     checkPermanentRedirect("redirect-logo-bbva-alias", "/logo/bbva", "/logo/bbva-argentina"),
     checkPermanentRedirect(
+      "redirect-logo-arca-alias",
+      "/logo/arca",
+      "/logo/arca-ex-afip",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-dia-alias",
+      "/logo/dia",
+      "/logo/supermercados-dia",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-banco-nacion-alias",
+      "/logo/banco-nacion",
+      "/logo/banco-de-la-nacion-argentina",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-chango-mas-alias",
+      "/logo/chango-mas",
+      "/logo/changomas",
+    ),
+    checkPermanentRedirect("redirect-logo-peya-alias", "/logo/peya", "/logo/pedidosya"),
+    checkPermanentRedirect(
+      "redirect-logo-jet-smart-alias",
+      "/logo/jet-smart",
+      "/logo/jetsmart",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-mcdonalds-alias",
+      "/logo/mcdonalds",
+      "/logo/mcdonald-s",
+    ),
+    checkPermanentRedirectPreservesQuery(
+      "redirect-logo-peya-query",
+      "/logo/peya?utm=1",
+      "/logo/pedidosya",
+    ),
+    checkPermanentRedirect(
       "redirect-hosted-isotipo-galicia",
       "/logos/galicia/isotipo.svg",
       "/logos/banco-galicia/isotipo.svg",
@@ -1008,6 +1108,18 @@ async function doctor(): Promise<DoctorCheck[]> {
     }),
     checkApiGalicia(),
     checkApiGscAliasMeli(),
+    checkApiSearchSlug("api-gsc-alias-pedido-ya", "pedido ya", "pedidosya"),
+    checkApiSearchSlug(
+      "api-gsc-alias-supermercado-dia",
+      "supermercado dia",
+      "supermercados-dia",
+    ),
+    checkApiSearchSlug("api-gsc-alias-bna", "bna", "banco-de-la-nacion-argentina"),
+    checkApiSearchSlug(
+      "api-gsc-alias-molinos-canuelas",
+      "molinos canuelas",
+      "molino-canuelas",
+    ),
     checkLogoDownloadPng("logo-download-galicia", "www.galicia.ar", 128),
     checkLogoDownloadPng("logo-download-ripio-512", "ripio.com", 512),
     checkLogoDownloadPng("logo-download-mercadolibre", "mercadolibre.com.ar", 256),
@@ -1346,6 +1458,67 @@ async function checkSponsorSlotModule(): Promise<DoctorCheck> {
   }
 }
 
+async function waitForHomeSearchHydrated(
+  page: import("playwright").Page,
+): Promise<void> {
+  await page.waitForFunction(
+    () => !document.documentElement.hasAttribute("data-search-pending"),
+    { timeout: 15000 },
+  )
+  await page
+    .locator("[data-search-hide]")
+    .first()
+    .waitFor({ state: "visible", timeout: 15000 })
+}
+
+async function assertHomeSearchCls(
+  baseUrl: string,
+  outDir: string,
+  browser: Awaited<ReturnType<(typeof import("playwright"))["chromium"]["launch"]>>,
+  lines: string[],
+): Promise<void> {
+  const viewports = [
+    { width: 390, height: 844, key: "home-search-mobile" },
+    { width: 1280, height: 800, key: "home-search-desktop" },
+  ] as const
+  const clsByRoute: Record<string, number> = {}
+
+  for (const vp of viewports) {
+    const page = await browser.newPage({
+      viewport: { width: vp.width, height: vp.height },
+    })
+    try {
+      await page.goto(`${baseUrl}/?q=galicia`, { waitUntil: "load" })
+      await waitForHomeSearchHydrated(page)
+      const cls = await measurePageCls(page, 2500)
+      clsByRoute[vp.key] = cls
+      lines.push(`CLS ${vp.key}: ${cls.toFixed(4)}`)
+    } finally {
+      await page.close()
+    }
+  }
+
+  const values = Object.values(clsByRoute)
+  const maxCls = Math.max(...values, 0)
+  if (maxCls >= 0.1) {
+    throw new Error(`home search CLS max ${maxCls.toFixed(4)} >= 0.1`)
+  }
+
+  await writeFile(
+    path.join(outDir, "home-search-metrics.json"),
+    JSON.stringify(
+      {
+        clsByRoute,
+        maxCls: Number(maxCls.toFixed(4)),
+        query: "galicia",
+      },
+      null,
+      2,
+    ),
+  )
+  lines.push("home-search-metrics.json written (feature: home-search)")
+}
+
 async function measurePageCls(
   page: import("playwright").Page,
   settleMs = 2000,
@@ -1621,8 +1794,11 @@ async function drive(): Promise<void> {
     await desktop.screenshot({ path: path.join(outDir, "home-desktop.png"), fullPage: false })
     lines.push("home-desktop.png captured")
 
+    await assertHomeSearchCls(baseUrl, outDir, browser, lines)
+
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
-    await mobile.goto(`${baseUrl}/?q=galicia`, { waitUntil: "domcontentloaded" })
+    await mobile.goto(`${baseUrl}/?q=galicia`, { waitUntil: "load" })
+    await waitForHomeSearchHydrated(mobile)
     await mobile.getByText('Resultados para "galicia"').waitFor({ timeout: 15000 })
     await mobile.screenshot({ path: path.join(outDir, "home-search-mobile.png"), fullPage: false })
     lines.push("home-search-mobile.png captured (feature: home-search)")

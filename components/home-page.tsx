@@ -1,7 +1,7 @@
 "use client"
 
 import { AppLink as Link } from "@/components/app-link"
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 import type { FormEvent } from "react"
 import { usePathname, useRouter, useSearchParams } from "@/lib/client-navigation"
 import { Search } from "lucide-react"
@@ -54,6 +54,18 @@ export function HomePage() {
     setSearchValue(searchQuery)
   }, [searchQuery])
 
+  // `/` is prerendered without the query, so `/?q=` results only exist after
+  // hydration. The inline script in index.astro hides them until then; reveal
+  // once this render already reflects the URL so the page doesn't collapse in view.
+  useLayoutEffect(() => {
+    const urlQuery = (
+      new URLSearchParams(window.location.search).get("q") ?? ""
+    ).trim()
+    if (searchQuery === urlQuery) {
+      delete document.documentElement.dataset.searchPending
+    }
+  }, [searchQuery])
+
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
@@ -95,12 +107,6 @@ export function HomePage() {
           />
         </form>
 
-        {searchQuery ? (
-          <p className="mb-6 break-words text-sm text-muted-foreground [overflow-wrap:anywhere]">
-            Resultados para &quot;{searchQuery}&quot;
-          </p>
-        ) : null}
-
         <nav
           aria-label="Categorías"
           className="-mx-4 mb-8 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
@@ -130,7 +136,12 @@ export function HomePage() {
           </Link>
         </nav>
 
-        <div className="space-y-10">
+        <div className="space-y-10" data-search-hide>
+          {searchQuery ? (
+            <p className="!mb-6 break-words text-sm text-muted-foreground [overflow-wrap:anywhere]">
+              Resultados para &quot;{searchQuery}&quot;
+            </p>
+          ) : null}
           {hasResults ? (
             <>
               {filteredCategories.map((category) => (
@@ -149,7 +160,10 @@ export function HomePage() {
           )}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          data-search-hide
+        >
           <Button asChild variant="outline" className="rounded-xl">
             <Link href="/categorias">Ver todas las categorías</Link>
           </Button>
@@ -159,9 +173,11 @@ export function HomePage() {
         </div>
       </main>
 
-      <FaqSection limit={4} />
+      <div data-search-hide>
+        <FaqSection limit={4} />
 
-      <SiteFooter />
+        <SiteFooter />
+      </div>
     </div>
   )
 }

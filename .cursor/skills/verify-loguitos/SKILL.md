@@ -80,8 +80,9 @@ Read-only checks before driving:
 - Worker canonical redirect — offline `worker-canonical-module` mirrors `lib/worker-canonical-redirect.test.mts` (www/http→https apex; skip preview hosts). Live www probes need `loguitos.app`, not localhost
 - `GET /logo/changan` → 200, HTML mentions Changan (GSC batch brand)
 - `GET /api/logos?q=meli&limit=5` → 200, at least one item matches Mercado Libre / `mercadolibre` (GSC alias in search text)
+- GSC search aliases (#80) — doctor also asserts `pedido ya` → `pedidosya`, `supermercado dia` → `supermercados-dia`, `bna` → `banco-de-la-nacion-argentina`, `molinos canuelas` → `molino-canuelas` via slug in `items`
 - `GET /api/logo-download?domain=www.galicia.ar&format=png&size=128` (and `ripio.com` 512, `mercadolibre.com.ar` 256, hosted `naranjax.com`, fallback `bbva.com.ar`) → 200 with `image/png`, or wasm-budget passthrough `image/jpeg` / `image/webp`
-- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias` with `redirect: manual` → 301 or 308 to the canonical paths in `data/permanent-redirects.json`
+- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias`, `/logo/arca`, `/logo/dia`, `/logo/banco-nacion`, `/logo/chango-mas`, `/logo/peya`, `/logo/jet-smart`, `/logo/mcdonalds` with `redirect: manual` → 301 or 308 to canonical paths in `data/permanent-redirects.json`; `/logo/peya?utm=1` keeps the query string on `Location`
 
 Exit code non-zero on any failure. HTTP checks run concurrently (`Promise.all`). Run doctor whenever a drive step fails before retrying browser actions.
 
@@ -107,7 +108,7 @@ Subcommands:
 Browser harness: Playwright Chromium against `VERIFY_LOGUITOS_BASE_URL` (or the launched instance). Stable handles:
 
 - Mobile search results: navigate to `/?q=galicia` at 390×844 (navbar and `main` both expose the same placeholder; prefer the URL or `main form` to avoid duplicate locators)
-- Results copy: text `Resultados para "galicia"` on `/?q=galicia`
+- Results copy: text `Resultados para "galicia"` on `/?q=galicia` (after `data-search-pending` clears on `<html>`)
 - Entity page: `GET /logo/banco-galicia` shows heading `Logo Banco Galicia`
 - Docs: `GET /docs` shows `API de logos`
 
@@ -122,6 +123,7 @@ Default artifact directory: `.verify-loguitos/artifacts/<run-id>/` (also symlink
 | `doctor.json` | HTTP smoke results |
 | `home-desktop.png` | Home catalog renders (1280×800) |
 | `home-search-mobile.png` | Mobile search results for `galicia` (390×844) |
+| `home-search-metrics.json` | Cumulative layout shift on `/?q=galicia` (mobile + desktop); max must stay below 0.1 |
 | `logo-detail-desktop.png` | Entity detail for Banco Galicia |
 | `logo-download-analytics.json` | `window.gtag` callable and `logo_download` event params after clicking Descargar PNG on `/logo/mercado-pago` |
 | `logo-detail-a11y.json` | Touch heights (≥44px) and PNG/SVG contrast (≥4.5:1, light+dark, default+hover) on 4 slugs × 390/1440 |

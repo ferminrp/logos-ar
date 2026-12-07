@@ -13,6 +13,19 @@ const description = HOME_DESCRIPTION
 
 <BaseLayout title={title} description={description} canonical="/" markdownAlternate="/index.md">
   <h1 class="sr-only">{HOME_H1}</h1>
+  <script is:inline>
+    ;(function () {
+      // Hide the unfiltered prerendered results until HomePage hydrates (see globals.css).
+      var q = new URLSearchParams(location.search).get('q')
+      if (!q || !q.trim()) return
+      var root = document.documentElement
+      root.dataset.searchPending = ''
+      // Never leave the page blank if the island fails to load.
+      setTimeout(function () {
+        delete root.dataset.searchPending
+      }, 10000)
+    })()
+  </script>
   <SiteJsonLd />
   <FaqJsonLd />
   <HomePage client:load />
