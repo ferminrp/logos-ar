@@ -863,20 +863,11 @@ async function doctor(): Promise<DoctorCheck[]> {
           return { name, ok: false, detail: `missing title for /logo/${slug}` }
         }
         assertCompactEntityTitle(title, slug)
-        if (!title.toLowerCase().includes("gratis")) {
+        if (!title.toLowerCase().includes("gratis") || !/\bPNG\b/.test(title)) {
           return {
             name,
             ok: false,
-            detail: `${slug} title missing gratis: ${title}`,
-          }
-        }
-        const expectsSvg =
-          title.includes("PNG y SVG") || /\bPNG\b/.test(title)
-        if (!expectsSvg) {
-          return {
-            name,
-            ok: false,
-            detail: `${slug} title missing PNG formats: ${title}`,
+            detail: `${slug} title missing gratis or PNG: ${title}`,
           }
         }
       }
