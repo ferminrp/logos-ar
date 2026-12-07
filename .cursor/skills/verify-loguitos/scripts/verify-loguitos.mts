@@ -652,30 +652,6 @@ async function doctor(): Promise<DoctorCheck[]> {
     }
   }
 
-  async function checkHttpStatus(
-    name: string,
-    urlPath: string,
-    expectedStatus: number,
-  ): Promise<DoctorCheck> {
-    try {
-      const res = await fetch(`${baseUrl}${urlPath}`, { redirect: "manual" })
-      if (res.status !== expectedStatus) {
-        return {
-          name,
-          ok: false,
-          detail: `HTTP ${res.status}, expected ${expectedStatus}`,
-        }
-      }
-      return { name, ok: true, detail: `HTTP ${res.status}` }
-    } catch (error) {
-      return {
-        name,
-        ok: false,
-        detail: error instanceof Error ? error.message : String(error),
-      }
-    }
-  }
-
   const gscPriorityLogoSlugs = [
     "arca-ex-afip",
     "mercado-libre",
