@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "74b7987d546ae0ac",
-    "lastmod": "2026-11-24"
+    "hash": "725fe3278e9dfad8",
+    "lastmod": "2026-12-08"
   },
   "/categoria/acciones": {
     "hash": "33af2470fc1d8031",
@@ -92,12 +92,12 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/turismo": {
-    "hash": "6f368212ec9d51bf",
-    "lastmod": "2026-11-24"
+    "hash": "8513d2fb15bc7462",
+    "lastmod": "2026-12-08"
   },
   "/categorias": {
-    "hash": "7365bc2e8ee5e3a9",
-    "lastmod": "2026-11-21"
+    "hash": "cc278a40f2ae64a1",
+    "lastmod": "2026-12-08"
   },
   "/docs": {
     "hash": "b24843cd3502eea8",
@@ -1058,6 +1058,10 @@
   "/logo/megatone": {
     "hash": "a59d421dfefa7653",
     "lastmod": "2026-11-24"
+  },
+  "/logo/melia": {
+    "hash": "27825c2d5b3f4d0a",
+    "lastmod": "2026-12-08"
   },
   "/logo/mercado-libre": {
     "hash": "ad97c1e8c8b1f2d1",

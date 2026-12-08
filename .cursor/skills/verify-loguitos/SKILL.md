@@ -73,7 +73,7 @@ Read-only checks before driving:
 - `GET /logo/banco-provincia` → 200, HTML contains entity meta description and a compact `<title>` from `lib/entity-seo.ts` (suffix `| Loguitos`, length ≤ 60, no mid-word ellipsis)
 - `GET /logo/banco-de-la-nacion-argentina` → 200, `<title>` fits the same compact budget and includes `BNA`, `Banco Nación`, `PNG y SVG`, and `gratis`; HTML includes brand verify `<aside aria-label="Para equipos de marca">` before the disclaimer
 - `GET /logo/uala` → 200, verify slot CTA uses `mailto:marcas@loguitos.app?subject=Logo%20verificado%20-%20Ual%C3%A1`
-- `GET /logo/melia` → 404 Not Found (`lib/gone-logo-slugs.ts`; removed catalog entry; not in sitemap)
+- `GET /logo/melia` → 200, HTML mentions Meliá / Melia (restored catalog brand; hosted PNG + SVG)
 - Sponsor slot (Fase 2) — `GET /logo/nubi` shows Lemon structure and placement before the preview card; no Lemon copy on `/logo/uala` or `/logo/mercado-pago`; house ad on BNA; offline `sponsor-slot-module` (`lib/sponsor-slot.ts`)
 - CTR entity SEO overrides — for each slug in `data/entity-seo-overrides.json`, `GET /logo/<slug>` renders the exact override `<title>` and meta description (`ctr-entity-seo-overrides`)
 - GSC priority logo titles — for each slug in `arca-ex-afip`, `mercado-libre`, `tn`, `modo`, `naranja-x`, `infobae`: 200, compact `<title>` (≤ 60, `| Loguitos`, no `…`) with `PNG y SVG` and `gratis`

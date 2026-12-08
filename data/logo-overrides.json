@@ -1502,5 +1502,9 @@
   "porsche.com": {
     "logoUrl": "/logos/porsche.png",
     "logoSource": "hosted"
+  },
+  "melia.com": {
+    "logoUrl": "/logos/melia.png",
+    "logoSource": "hosted"
   }
 }
