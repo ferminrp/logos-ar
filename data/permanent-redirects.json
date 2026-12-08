@@ -200,6 +200,11 @@
     "permanent": true
   },
   {
+    "source": "/logos/jet-smart.png",
+    "destination": "/logos/jetsmart.png",
+    "permanent": true
+  },
+  {
     "source": "/logo/edenor-211",
     "destination": "/logo/edenor",
     "permanent": true

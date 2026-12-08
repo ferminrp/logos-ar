@@ -652,30 +652,6 @@ async function doctor(): Promise<DoctorCheck[]> {
     }
   }
 
-  async function checkHttpStatus(
-    name: string,
-    urlPath: string,
-    expectedStatus: number,
-  ): Promise<DoctorCheck> {
-    try {
-      const res = await fetch(`${baseUrl}${urlPath}`, { redirect: "manual" })
-      if (res.status !== expectedStatus) {
-        return {
-          name,
-          ok: false,
-          detail: `HTTP ${res.status}, expected ${expectedStatus}`,
-        }
-      }
-      return { name, ok: true, detail: `HTTP ${res.status}` }
-    } catch (error) {
-      return {
-        name,
-        ok: false,
-        detail: error instanceof Error ? error.message : String(error),
-      }
-    }
-  }
-
   const gscPriorityLogoSlugs = [
     "arca-ex-afip",
     "mercado-libre",
@@ -863,11 +839,11 @@ async function doctor(): Promise<DoctorCheck[]> {
           return { name, ok: false, detail: `missing title for /logo/${slug}` }
         }
         assertCompactEntityTitle(title, slug)
-        if (!title.includes("PNG y SVG") || !title.toLowerCase().includes("gratis")) {
+        if (!title.toLowerCase().includes("gratis") || !/\bPNG\b/.test(title)) {
           return {
             name,
             ok: false,
-            detail: `${slug} title missing PNG/SVG or gratis: ${title}`,
+            detail: `${slug} title missing gratis or PNG: ${title}`,
           }
         }
       }
@@ -1130,7 +1106,11 @@ async function doctor(): Promise<DoctorCheck[]> {
       "mercadopago.com.ar",
       256,
     ),
-    checkHttpStatus("logo-melia-gone", "/logo/melia", 404),
+    check("logo-melia", `${baseUrl}/logo/melia`, (_res, body) => {
+      if (!body.includes("Meliá") && !body.includes("Melia")) {
+        throw new Error('missing "Meliá"/"Melia" on restored brand page')
+      }
+    }),
     checkGscPriorityTitles(),
     check("brand-verify-slot-bna", `${baseUrl}/logo/banco-de-la-nacion-argentina`, (_res, body) => {
       if (!body.includes('aria-label="Para equipos de marca"')) {

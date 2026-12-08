@@ -775,6 +775,10 @@
     "megatone": {
       "thumb": true
     },
+    "melia": {
+      "svg": true,
+      "thumb": true
+    },
     "mercado-libre": {
       "thumb": true
     },
