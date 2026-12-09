@@ -828,6 +828,10 @@ async function doctor(): Promise<DoctorCheck[]> {
   async function checkGscPriorityTitles(): Promise<DoctorCheck> {
     const name = "gsc-priority-logo-titles"
     try {
+      const entitySeo = (await import(
+        pathToFileURL(path.join(REPO_ROOT, "lib/entity-seo.ts")).href
+      )) as typeof import("../../../../lib/entity-seo.ts")
+      const { formatsPhraseForSlug } = entitySeo
       for (const slug of gscPriorityLogoSlugs) {
         const res = await fetch(`${baseUrl}/logo/${slug}`)
         if (!res.ok) {
@@ -839,11 +843,58 @@ async function doctor(): Promise<DoctorCheck[]> {
           return { name, ok: false, detail: `missing title for /logo/${slug}` }
         }
         assertCompactEntityTitle(title, slug)
-        if (!title.toLowerCase().includes("gratis") || !/\bPNG\b/.test(title)) {
+        if (!title.toLowerCase().includes("gratis")) {
           return {
             name,
             ok: false,
-            detail: `${slug} title missing gratis or PNG: ${title}`,
+            detail: `${slug} title missing gratis: ${title}`,
+          }
+        }
+        const description = extractMetaDescription(body)
+        if (!description || !description.toLowerCase().includes("gratis")) {
+          return {
+            name,
+            ok: false,
+            detail: `${slug} meta description missing gratis`,
+          }
+        }
+        const formats = formatsPhraseForSlug(slug)
+        if (formats === "PNG y SVG") {
+          if (!title.includes("PNG y SVG")) {
+            return {
+              name,
+              ok: false,
+              detail: `${slug} title missing PNG y SVG: ${title}`,
+            }
+          }
+          if (!/PNG y SVG/i.test(description)) {
+            return {
+              name,
+              ok: false,
+              detail: `${slug} description missing PNG y SVG`,
+            }
+          }
+        } else {
+          if (/SVG/i.test(title)) {
+            return {
+              name,
+              ok: false,
+              detail: `${slug} title promises SVG without hosted SVG/isotipo: ${title}`,
+            }
+          }
+          if (/SVG/i.test(description)) {
+            return {
+              name,
+              ok: false,
+              detail: `${slug} description promises SVG without hosted SVG/isotipo`,
+            }
+          }
+          if (!/\bPNG\b/.test(title) || !/\bPNG\b/.test(description)) {
+            return {
+              name,
+              ok: false,
+              detail: `${slug} PNG-only ficha missing PNG in title or description`,
+            }
           }
         }
       }
@@ -953,6 +1004,9 @@ async function doctor(): Promise<DoctorCheck[]> {
         throw new Error("missing document title")
       }
       assertCompactEntityTitle(title, "banco-provincia")
+      if (!title.includes("sin fondo")) {
+        throw new Error(`banco-provincia title missing sin fondo pattern: ${title}`)
+      }
     }),
     check("entity-title-compact", `${baseUrl}/logo/banco-de-la-nacion-argentina`, (_res, body) => {
       const title = extractDocumentTitle(body)
@@ -1029,6 +1083,21 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/galicia/isotipo.svg",
       "/logos/banco-galicia/isotipo.svg",
     ),
+    checkPermanentRedirect(
+      "redirect-hosted-jet-smart-png",
+      "/logos/jet-smart.png",
+      "/logos/jetsmart.png",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-edenor-211",
+      "/logo/edenor-211",
+      "/logo/edenor",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-edenor-211-png",
+      "/logos/edenor-211.png",
+      "/logos/edenor.png",
+    ),
     checkHostedCatalogAsset("hosted-logo-png", "/logos/mercado-pago.png", "png"),
     checkHostedCatalogAsset("hosted-logo-svg", "/logos/mercado-pago.svg", "svg"),
     checkHostedCatalogAsset(
@@ -1050,6 +1119,16 @@ async function doctor(): Promise<DoctorCheck[]> {
       "hosted-isotipo-ledger",
       "/logos/ledger/isotipo.svg",
       "isotipo",
+    ),
+    checkHostedCatalogAsset(
+      "hosted-logo-jetsmart",
+      "/logos/jetsmart.png",
+      "png",
+    ),
+    checkHostedCatalogAsset(
+      "hosted-logo-melia-svg",
+      "/logos/melia.svg",
+      "svg",
     ),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
     checkApiIsotipoSlug("api-isotipo-personal-pay", "personal pay", "personal-pay"),
