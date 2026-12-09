@@ -70,7 +70,7 @@ Read-only checks before driving:
 - `GET /api/logos?q=galicia&limit=5` → 200, JSON `items` array with at least one match whose `name` or `domain` mentions galicia (case-insensitive)
 - `GET /robots.txt` → 200
 - `GET /categoria/bancos` → 200, HTML contains SEO H1 `Logos de bancos argentinos`, prominent link to `/logo/banco-de-la-nacion-argentina`, and heading `Logo Banco Nación (BNA)`
-- `GET /logo/banco-provincia` → 200, HTML contains entity meta description and a compact `<title>` from `lib/entity-seo.ts` (suffix `| Loguitos`, length ≤ 60, no mid-word ellipsis)
+- `GET /logo/banco-provincia` → 200, HTML contains entity meta description and a compact `<title>` from `lib/entity-seo.ts` with the default **sin fondo** pattern (suffix `| Loguitos`, length ≤ 60, no mid-word ellipsis)
 - `GET /logo/banco-de-la-nacion-argentina` → 200, `<title>` fits the same compact budget and includes `BNA`, `Banco Nación`, `PNG y SVG`, and `gratis`; HTML includes brand verify `<aside aria-label="Para equipos de marca">` before the disclaimer
 - `GET /logo/uala` → 200, verify slot CTA uses `mailto:marcas@loguitos.app?subject=Logo%20verificado%20-%20Ual%C3%A1`
 - `GET /logo/melia` → 200, HTML mentions Meliá / Melia (restored catalog brand; hosted PNG + SVG)
@@ -82,7 +82,7 @@ Read-only checks before driving:
 - `GET /api/logos?q=meli&limit=5` → 200, at least one item matches Mercado Libre / `mercadolibre` (GSC alias in search text)
 - GSC search aliases (#80) — doctor also asserts `pedido ya` → `pedidosya`, `supermercado dia` → `supermercados-dia`, `bna` → `banco-de-la-nacion-argentina`, `molinos canuelas` → `molino-canuelas` via slug in `items`
 - `GET /api/logo-download?domain=www.galicia.ar&format=png&size=128` (and `ripio.com` 512, `mercadolibre.com.ar` 256, hosted `naranjax.com`, fallback `bbva.com.ar`) → 200 with `image/png`, or wasm-budget passthrough `image/jpeg` / `image/webp`
-- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias`, `/logo/arca`, `/logo/dia`, `/logo/banco-nacion`, `/logo/chango-mas`, `/logo/peya`, `/logo/jet-smart`, `/logo/mcdonalds` with `redirect: manual` → 301 or 308 to canonical paths in `data/permanent-redirects.json`; `/logo/peya?utm=1` keeps the query string on `Location`
+- `GET /categoria/delivery`, `/logo/banco-provincia-bs-as`, `/logo/tn-todo-noticias`, `/logo/arca`, `/logo/dia`, `/logo/banco-nacion`, `/logo/chango-mas`, `/logo/peya`, `/logo/jet-smart`, `/logo/edenor-211`, `/logo/mcdonalds` with `redirect: manual` → 301 or 308 to canonical paths in `data/permanent-redirects.json`; hosted asset aliases `/logos/jet-smart.png` → `/logos/jetsmart.png` and `/logos/edenor-211.png` → `/logos/edenor.png` (#83); `/logo/peya?utm=1` keeps the query string on `Location`
 
 Exit code non-zero on any failure. HTTP checks run concurrently (`Promise.all`). Run doctor whenever a drive step fails before retrying browser actions.
 

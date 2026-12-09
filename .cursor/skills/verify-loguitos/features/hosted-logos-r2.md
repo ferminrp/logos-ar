@@ -26,7 +26,8 @@ Preconditions:
 - **Hosted SVG.** `GET /logos/mercado-pago.svg` → 200, `image/svg+xml`, nosniff + sandbox CSP.
 - **Isotipo.** `GET /logos/mercado-pago/isotipo.svg` → 200 with the same SVG security headers; batch 3 (#81) also checks `personal-pay` and `ledger`.
 - **Override PNG.** `GET /logos/personal-pay.png` → 200 (`logo-overrides.json` hosted tile, not favicon proxy).
-- **Dedupe redirect.** `GET /logo/bbva` and `GET /logos/galicia/isotipo.svg` with `redirect: manual` → 301/308 to canonical `bbva-argentina` / `banco-galicia` paths.
+- **Dedupe redirect.** `GET /logo/bbva` and `GET /logos/galicia/isotipo.svg` with `redirect: manual` → 301/308 to canonical `bbva-argentina` / `banco-galicia` paths. After #83, doctor also checks `/logos/jet-smart.png` → `/logos/jetsmart.png` and `/logos/edenor-211.png` → `/logos/edenor.png`.
+- **Batch PNG (#83).** Doctor samples hosted tiles added with the official-PNG sweep: `GET /logos/jetsmart.png` (JetSMART) and `GET /logos/melia.svg` (Meliá restore #88, with SVG security headers).
 - **Entity UI.** `GET /logo/mercado-pago` and `/logo/personal-pay` include isotipo download copy when the slug is in `data/isotipos/metadata.json`.
 - **REST field.** `GET /api/logos?q=mercado+pago` and `q=personal+pay` include `isotipoSvgUrl` for the matching items.
 - **MCP parity.** `get_logo` with `slug: mercado-pago` or `personal-pay` includes `isotipoSvgUrl` and `svgIsVector`; `get_logo` with alias `bbva` resolves to `bbva-argentina`.
