@@ -34,7 +34,7 @@
     "test:wcag-contrast": "node --experimental-strip-types --test lib/wcag-oklch-contrast.test.mts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/cloudflare": "^14.4.11",
     "@astrojs/react": "^7.1.10",
     "@cf-wasm/photon": "^0.4.0",
     "@jsquash/jpeg": "1.6.0",
@@ -59,7 +59,7 @@
     "@cloudflare/vitest-plugin": "1.9.0",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "country-flag-icons": "^1.6.20",
