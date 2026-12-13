@@ -117,6 +117,17 @@ test("short names use the sin-fondo CTR format when they fit", () => {
   )
 })
 
+test("nuez.app keeps a compact sin-fondo title from the official name", () => {
+  const nuez = getAllEntities().find((e) => e.slug === "nuez")
+  assert.ok(nuez)
+  assert.equal(nuez.name, "nuez.app")
+  assert.deepEqual(nuez.seoAliases, ["Nuez", "Nuez App"])
+  assert.equal(
+    buildEntityPageTitle(nuez),
+    "Logo nuez.app sin fondo: PNG y SVG gratis | Loguitos",
+  )
+})
+
 test("long names degrade without cutting words", () => {
   const nacion = getAllEntities().find((e) => e.slug === "banco-de-la-nacion-argentina")
   assert.ok(nacion)

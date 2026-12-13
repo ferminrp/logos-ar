@@ -100,6 +100,26 @@
     "permanent": true
   },
   {
+    "source": "/logo/nuez-app",
+    "destination": "/logo/nuez",
+    "permanent": true
+  },
+  {
+    "source": "/logos/nuez-app.png",
+    "destination": "/logos/nuez.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/nuez-app.svg",
+    "destination": "/logos/nuez.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logos/nuez-app/isotipo.svg",
+    "destination": "/logos/nuez/isotipo.svg",
+    "permanent": true
+  },
+  {
     "source": "/logo/arca",
     "destination": "/logo/arca-ex-afip",
     "permanent": true

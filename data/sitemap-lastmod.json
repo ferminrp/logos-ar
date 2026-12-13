@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "725fe3278e9dfad8",
-    "lastmod": "2026-12-08"
+    "hash": "b34047376e10c2e9",
+    "lastmod": "2026-12-13"
   },
   "/categoria/acciones": {
     "hash": "33af2470fc1d8031",
@@ -44,8 +44,8 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/fintechs": {
-    "hash": "3ea2149745ab51b3",
-    "lastmod": "2026-11-24"
+    "hash": "cdda2e5c991f9078",
+    "lastmod": "2026-12-13"
   },
   "/categoria/gastronomia": {
     "hash": "0bb8d44a8b7f0b8a",
@@ -96,8 +96,8 @@
     "lastmod": "2026-12-08"
   },
   "/categorias": {
-    "hash": "cc278a40f2ae64a1",
-    "lastmod": "2026-12-08"
+    "hash": "1092ee9543b3a73e",
+    "lastmod": "2026-12-13"
   },
   "/docs": {
     "hash": "b24843cd3502eea8",
@@ -1206,6 +1206,10 @@
   "/logo/nubi": {
     "hash": "feb5bb5b34960ad3",
     "lastmod": "2026-12-08"
+  },
+  "/logo/nuez": {
+    "hash": "c887daceac20025f",
+    "lastmod": "2026-12-13"
   },
   "/logo/nuxt": {
     "hash": "93b3bad953a97d79",
