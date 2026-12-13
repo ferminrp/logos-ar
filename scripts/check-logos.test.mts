@@ -13,7 +13,11 @@ import {
 } from "../lib/logo-quality/check.ts"
 import { measureImage } from "../lib/logo-quality/image-metrics.ts"
 import { domainsEquivalent, normalizeHostname } from "../lib/logo-quality/domain.ts"
-import { GENERIC_FAVICON_SHA256, MIN_LOGO_BYTES } from "../lib/logo-quality/constants.ts"
+import {
+  GENERIC_FAVICON_SHA256,
+  MIN_LOGO_BYTES,
+  slugsAreKnownSimilar,
+} from "../lib/logo-quality/constants.ts"
 import {
   analyzeLogoVisual,
   computeDHash,
@@ -230,6 +234,44 @@ test("dHash is stable across minor resize (perceptual match)", async () => {
   const a = await computeDHash(new Uint8Array(sample))
   const b = await computeDHash(new Uint8Array(resized))
   assert.ok(hammingDistance(a, b) <= 5)
+})
+
+test("slugsAreKnownSimilar is pair-only for starlink and topper", () => {
+  assert.equal(slugsAreKnownSimilar("starlink", "topper"), true)
+  assert.equal(slugsAreKnownSimilar("topper", "starlink"), true)
+  assert.equal(slugsAreKnownSimilar("starlink", "tesla"), false)
+})
+
+test("starlink and topper official marks are not near-duplicate-visual", async () => {
+  const publicDir = path.join(__dirname, "../public")
+  const results = await checkEntityLogos(
+    [
+      {
+        id: 542,
+        name: "Topper",
+        domain: "www.topper.com.ar",
+        slug: "topper",
+        logoUrl: "/logos/topper.png",
+        logoSource: "hosted",
+      },
+      {
+        id: 512,
+        name: "Starlink",
+        domain: "www.starlink.com",
+        slug: "starlink",
+        logoUrl: "/logos/starlink.png",
+        logoSource: "hosted",
+      },
+    ],
+    { skipRedirectCheck: true, publicDir },
+  )
+  for (const result of results) {
+    assert.equal(
+      result.issues.some((issue) => issue.code === "near-duplicate-visual"),
+      false,
+      `${result.slug}: ${result.issues.map((issue) => issue.message).join("; ")}`,
+    )
+  }
 })
 
 test("checkEntityLogos flags near-duplicate perceptual hash across brands", async () => {

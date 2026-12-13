@@ -10,6 +10,7 @@ import {
   MIN_LOGO_PX,
   REDIRECT_BOT_WALL_HOST_FRAGMENTS,
   REDIRECT_BRAND_MISMATCH,
+  slugsAreKnownSimilar,
   slugsShareOfficialLogo,
 } from "./constants.ts"
 import { getLogoAssetInfo } from "../logo-assets.ts"
@@ -368,6 +369,8 @@ export async function checkEntityLogo(
               owner.id >= VISUAL_NEAR_DUP_MIN_ID &&
               owner.slug !== entity.slug &&
               !domainsEquivalent(owner.domain, entity.domain) &&
+              !slugsShareOfficialLogo(owner.slug, entity.slug) &&
+              !slugsAreKnownSimilar(owner.slug, entity.slug) &&
               analysis.opaqueRatio >= DEFAULT_VISUAL_THRESHOLDS.minOpaqueRatio &&
               owner.opaqueRatio >= DEFAULT_VISUAL_THRESHOLDS.minOpaqueRatio &&
               hammingDistance(owner.dHash, analysis.dHash) <=
