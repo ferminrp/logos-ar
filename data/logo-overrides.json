@@ -1506,5 +1506,9 @@
   "melia.com": {
     "logoUrl": "/logos/melia.png",
     "logoSource": "hosted"
+  },
+  "nuez.app": {
+    "logoUrl": "/logos/nuez.png",
+    "logoSource": "hosted"
   }
 }

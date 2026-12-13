@@ -903,6 +903,11 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "nuez": {
+      "svg": true,
+      "thumb": true,
+      "thumbTone": "light"
+    },
     "nuxt": {
       "tone": "dark",
       "thumb": true

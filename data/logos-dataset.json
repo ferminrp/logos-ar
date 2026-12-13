@@ -1,6 +1,6 @@
 {
-  "version": "bb200971b9aa",
-  "totalItems": 397,
+  "version": "ad0cd156d556",
+  "totalItems": 398,
   "items": [
     {
       "name": "Banco de la Nación Argentina",
@@ -650,6 +650,17 @@
       "categoryId": "fintechs",
       "categoryName": "Fintechs",
       "searchText": "moneygram www.moneygram.com moneygram"
+    },
+    {
+      "name": "nuez.app",
+      "domain": "nuez.app",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=nuez.app&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/nuez.app.ico",
+      "catalog_logo_url": "/logos/nuez.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "nuez.app nuez.app nuez nuez nuez app"
     },
     {
       "name": "Binance",

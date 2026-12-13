@@ -172,6 +172,14 @@ export const categories: Category[] = [
       { id: 578, name: "Cabify", domain: "cabify.com" },
       { id: 587, name: "Ioio", domain: "ioio.com.ar" },
       { id: 594, name: "MoneyGram", domain: "www.moneygram.com" },
+      {
+        id: 611,
+        name: "nuez.app",
+        domain: "nuez.app",
+        slug: "nuez",
+        slugAliases: ["nuez-app"],
+        seoAliases: ["Nuez", "Nuez App"],
+      },
     ],
   },
   {

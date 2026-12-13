@@ -1468,6 +1468,17 @@
     "verified_official": true
   },
   {
+    "slug": "nuez",
+    "source_url": "https://nuez.app",
+    "source_type": "official-site",
+    "kind": "iso",
+    "colors": [
+      "#40febc"
+    ],
+    "license_note": "marca registrada del titular; asset oficial, uso nominativo",
+    "verified_official": true
+  },
+  {
     "slug": "nuxt",
     "source_url": "https://nuxt.com/design-kit",
     "source_type": "simple-icons",
