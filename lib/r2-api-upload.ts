@@ -1,9 +1,12 @@
 import { Buffer } from 'node:buffer'
+import {
+  cloudflareApiAuthHeaders,
+  type CloudflareApiAuth,
+} from './cloudflare-api-auth.ts'
 import { HOSTED_LOGO_CACHE_CONTROL } from './hosted-logos-path.ts'
 
 export type R2ApiPutOptions = {
-  accountId: string
-  apiToken: string
+  auth: CloudflareApiAuth
   bucket: string
   objectKey: string
   body: Uint8Array
@@ -18,8 +21,7 @@ export async function putR2ObjectViaCloudflareApi(
   options: R2ApiPutOptions,
 ): Promise<void> {
   const {
-    accountId,
-    apiToken,
+    auth,
     bucket,
     objectKey,
     body,
@@ -30,11 +32,11 @@ export async function putR2ObjectViaCloudflareApi(
   } = options
 
   const url = new URL(
-    `https://api.cloudflare.com/client/v4/accounts/${accountId}/r2/buckets/${bucket}/objects/${objectKey}`,
+    `https://api.cloudflare.com/client/v4/accounts/${auth.accountId}/r2/buckets/${bucket}/objects/${objectKey}`,
   )
 
   const headers: Record<string, string> = {
-    Authorization: `Bearer ${apiToken}`,
+    ...cloudflareApiAuthHeaders(auth),
     'Content-Type': contentType,
     'Cache-Control': cacheControl,
   }

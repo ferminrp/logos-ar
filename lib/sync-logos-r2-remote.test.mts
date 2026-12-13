@@ -64,8 +64,7 @@ test('listR2ObjectEtags paginates and builds etag map', async () => {
   }
 
   const map = await listR2ObjectEtags({
-    accountId: 'acct',
-    apiToken: 'token',
+    auth: { kind: 'api-token', accountId: 'acct', apiToken: 'token' },
     bucket: 'loguitos-assets',
     fetchImpl,
   })
@@ -73,4 +72,33 @@ test('listR2ObjectEtags paginates and builds etag map', async () => {
   assert.equal(map.size, 2)
   assert.equal(map.get('loguitos.app/logos/a/logo.png'), 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
   assert.equal(etagMapFromListedObjects([]).size, 0)
+})
+
+test('listR2ObjectEtags sends Global API Key headers', async () => {
+  const fetchImpl = async (
+    _input: string | URL | Request,
+    init?: RequestInit,
+  ): Promise<Response> => {
+    const headers = new Headers(init?.headers)
+    assert.equal(headers.get('X-Auth-Email'), 'ops@example.com')
+    assert.equal(headers.get('X-Auth-Key'), 'global-key')
+    assert.equal(headers.get('Authorization'), null)
+    return Response.json({
+      success: true,
+      result: [],
+      result_info: { is_truncated: false },
+    })
+  }
+
+  const map = await listR2ObjectEtags({
+    auth: {
+      kind: 'api-key',
+      accountId: 'acct',
+      email: 'ops@example.com',
+      apiKey: 'global-key',
+    },
+    bucket: 'loguitos-assets',
+    fetchImpl,
+  })
+  assert.equal(map.size, 0)
 })

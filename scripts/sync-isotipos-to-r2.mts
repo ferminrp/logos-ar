@@ -2,15 +2,14 @@
  * Upload isotype SVGs from data/isotipos/ to R2 (loguitos-assets).
  *
  * Keys: loguitos.app/logos/<slug>/isotipo.svg
- * Requires CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (custom metadata:
+ * Requires CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_API_TOKEN or
+ * CLOUDFLARE_EMAIL + CLOUDFLARE_API_KEY (custom metadata:
  * source_url, source_type, synced_at, optional verified_official).
  * Idempotent via MD5 vs remote etag. Refuses slugs absent from logos-dataset hosted URLs.
  */
 import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { execFile as execFileCb } from 'node:child_process'
-import { promisify } from 'node:util'
 import {
   catalogSlugSetForIsotipoSync,
   getIsotipoRecord,
@@ -19,14 +18,12 @@ import {
 } from '../lib/isotipos-catalog.ts'
 import { putR2ObjectViaCloudflareApi } from '../lib/r2-api-upload.ts'
 import { runIdempotentR2Sync } from '../lib/r2-idempotent-sync.ts'
-import { md5Hex } from '../lib/sync-r2-digest.ts'
 import {
   listR2ObjectEtags,
+  remoteMd5ViaWranglerGet,
   resolveCloudflareApiCredentials,
 } from '../lib/sync-logos-r2-remote.ts'
 import { HOSTED_LOGO_CACHE_CONTROL, R2_LOGOS_PREFIX } from '../lib/hosted-logos-path.ts'
-
-const execFile = promisify(execFileCb)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
@@ -41,15 +38,14 @@ async function loadRemoteEtagsDefault(): Promise<Map<string, string>> {
   const creds = resolveCloudflareApiCredentials()
   if (!creds) {
     console.warn(
-      'sync-isotipos-to-r2: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN not set; remote etag list empty (more wrangler gets).',
+      'sync-isotipos-to-r2: CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_API_TOKEN or CLOUDFLARE_EMAIL+CLOUDFLARE_API_KEY not set; remote etag list empty (more wrangler gets).',
     )
     return new Map()
   }
 
   try {
     const map = await listR2ObjectEtags({
-      accountId: creds.accountId,
-      apiToken: creds.apiToken,
+      auth: creds,
       bucket: BUCKET,
       prefix: R2_LOGOS_PREFIX,
     })
@@ -61,28 +57,11 @@ async function loadRemoteEtagsDefault(): Promise<Map<string, string>> {
   }
 }
 
-async function remoteMd5ViaWranglerGet(objectKey: string): Promise<string | null> {
-  try {
-    const { stdout } = await execFile(
-      'pnpm',
-      [
-        'exec',
-        'wrangler',
-        'r2',
-        'object',
-        'get',
-        `${BUCKET}/${objectKey}`,
-        '-p',
-        '--remote',
-      ],
-      { cwd: REPO_ROOT, encoding: 'buffer', maxBuffer: 32 * 1024 * 1024 },
-    )
-    const buf = Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout)
-    if (buf.length === 0) return null
-    return md5Hex(new Uint8Array(buf))
-  } catch {
-    return null
-  }
+async function remoteMd5ForKeyDefault(objectKey: string): Promise<string | null> {
+  return remoteMd5ViaWranglerGet(objectKey, {
+    repoRoot: REPO_ROOT,
+    bucket: BUCKET,
+  })
 }
 
 export type SyncIsotiposResult = {
@@ -130,11 +109,11 @@ export async function syncIsotiposToR2(options?: {
   const result = await runIdempotentR2Sync(
     {
       loadRemoteEtags: loadRemoteEtagsDefault,
-      remoteMd5ForKey: remoteMd5ViaWranglerGet,
+      remoteMd5ForKey: remoteMd5ForKeyDefault,
       putObject: async (ctx) => {
         if (!creds) {
           throw new Error(
-            'CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN required to upload isotipos with metadata',
+            'CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_API_TOKEN or CLOUDFLARE_EMAIL+CLOUDFLARE_API_KEY required to upload isotipos with metadata',
           )
         }
         const slug = path.basename(ctx.filePath, '.svg')
@@ -144,8 +123,7 @@ export async function syncIsotiposToR2(options?: {
         }
         const syncedAt = new Date().toISOString()
         await putR2ObjectViaCloudflareApi({
-          accountId: creds.accountId,
-          apiToken: creds.apiToken,
+          auth: creds,
           bucket: BUCKET,
           objectKey: ctx.objectKey,
           body: ctx.bytes,

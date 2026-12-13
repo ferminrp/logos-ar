@@ -4,21 +4,22 @@
  * Keys: loguitos.app/logos/<slug>/logo.png|.svg
  * Skips objects whose MD5 already matches the remote etag (idempotent).
  *
- * Prefers Cloudflare API list (fast): set CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN
- * with R2 read on the bucket. Otherwise falls back to `wrangler r2 object get -p`
- * per key (works with `wrangler login`, slower).
+ * Prefers Cloudflare API list (fast): CLOUDFLARE_ACCOUNT_ID plus either
+ * CLOUDFLARE_API_TOKEN or CLOUDFLARE_EMAIL + CLOUDFLARE_API_KEY (Global API Key).
+ * Otherwise falls back to `wrangler r2 object get --file` per key
+ * (works with `wrangler login`, slower).
  */
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execFile as execFileCb } from 'node:child_process'
 import { promisify } from 'node:util'
+import { runIdempotentR2Sync } from '../lib/r2-idempotent-sync.ts'
 import {
   listR2ObjectEtags,
+  remoteMd5ViaWranglerGet,
   resolveCloudflareApiCredentials,
-  shouldSkipLogoUpload,
 } from '../lib/sync-logos-r2-remote.ts'
-import { md5Hex } from '../lib/sync-r2-digest.ts'
 import {
   HOSTED_LOGO_CACHE_CONTROL,
   R2_LOGOS_PREFIX,
@@ -34,6 +35,10 @@ const LOGOS_DIR = path.join(REPO_ROOT, 'public/logos')
 const BUCKET = 'loguitos-assets'
 
 export { md5Hex } from '../lib/sync-r2-digest.ts'
+
+export function parseSyncLogosCliArgs(argv: string[]): { dryRun: boolean } {
+  return { dryRun: argv.includes('--dry-run') }
+}
 
 export function slugFromPublicLogoFile(fileName: string): string | null {
   const match = /^([a-z0-9-]+)\.(png|svg)$/i.exec(fileName)
@@ -61,15 +66,14 @@ async function loadRemoteEtagsDefault(): Promise<Map<string, string>> {
   const creds = resolveCloudflareApiCredentials()
   if (!creds) {
     console.warn(
-      'sync-logos-to-r2: CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN not set; using per-object wrangler get (slower).',
+      'sync-logos-to-r2: CLOUDFLARE_ACCOUNT_ID plus CLOUDFLARE_API_TOKEN or CLOUDFLARE_EMAIL+CLOUDFLARE_API_KEY not set; using per-object wrangler get (slower).',
     )
     return new Map()
   }
 
   try {
     const map = await listR2ObjectEtags({
-      accountId: creds.accountId,
-      apiToken: creds.apiToken,
+      auth: creds,
       bucket: BUCKET,
       prefix: R2_LOGOS_PREFIX,
     })
@@ -84,28 +88,11 @@ async function loadRemoteEtagsDefault(): Promise<Map<string, string>> {
   }
 }
 
-async function remoteMd5ViaWranglerGet(objectKey: string): Promise<string | null> {
-  try {
-    const { stdout } = await execFile(
-      'pnpm',
-      [
-        'exec',
-        'wrangler',
-        'r2',
-        'object',
-        'get',
-        `${BUCKET}/${objectKey}`,
-        '-p',
-        '--remote',
-      ],
-      { cwd: REPO_ROOT, encoding: 'buffer', maxBuffer: 32 * 1024 * 1024 },
-    )
-    const buf = Buffer.isBuffer(stdout) ? stdout : Buffer.from(stdout)
-    if (buf.length === 0) return null
-    return md5Hex(new Uint8Array(buf))
-  } catch {
-    return null
-  }
+async function remoteMd5ForKeyDefault(objectKey: string): Promise<string | null> {
+  return remoteMd5ViaWranglerGet(objectKey, {
+    repoRoot: REPO_ROOT,
+    bucket: BUCKET,
+  })
 }
 
 async function wranglerPutObject(
@@ -136,7 +123,7 @@ async function wranglerPutObject(
 
 export const defaultSyncLogosDeps: SyncLogosDeps = {
   loadRemoteEtags: loadRemoteEtagsDefault,
-  remoteMd5ForKey: remoteMd5ViaWranglerGet,
+  remoteMd5ForKey: remoteMd5ForKeyDefault,
   putObject: wranglerPutObject,
 }
 
@@ -149,13 +136,11 @@ export type SyncLogosResult = {
 export async function syncLogosToR2WithDeps(
   deps: SyncLogosDeps,
   logosDir = LOGOS_DIR,
+  options?: { dryRun?: boolean },
 ): Promise<SyncLogosResult> {
-  const remoteByKey = await deps.loadRemoteEtags()
-
   const names = await readdir(logosDir)
-  let uploaded = 0
-  let skipped = 0
-  let errors = 0
+  const entries = []
+  let readErrors = 0
 
   for (const name of names.sort()) {
     const ext = localExtension(name)
@@ -167,48 +152,49 @@ export async function syncLogosToR2WithDeps(
     try {
       bytes = new Uint8Array(await readFile(filePath))
     } catch {
-      errors += 1
+      readErrors += 1
       continue
     }
 
-    const digest = md5Hex(bytes)
-    const key = r2ObjectKeyForHostedLogo(slug, ext)
-
-    let remoteEtag = remoteByKey.get(key) ?? null
-    if (!shouldSkipLogoUpload(digest, remoteEtag)) {
-      const remoteMd5 = await deps.remoteMd5ForKey(key)
-      if (remoteMd5 && shouldSkipLogoUpload(digest, remoteMd5)) {
-        remoteEtag = remoteMd5
-      }
-    }
-
-    if (shouldSkipLogoUpload(digest, remoteEtag)) {
-      skipped += 1
-      continue
-    }
-
-    const contentType = ext === 'png' ? 'image/png' : 'image/svg+xml'
-    try {
-      await deps.putObject(key, filePath, contentType)
-      uploaded += 1
-      console.log(`uploaded ${key}`)
-    } catch (error) {
-      errors += 1
-      console.error(`failed ${key}:`, error)
-    }
+    entries.push({
+      objectKey: r2ObjectKeyForHostedLogo(slug, ext),
+      filePath,
+      contentType: ext === 'png' ? 'image/png' : 'image/svg+xml',
+      bytes,
+    })
   }
 
-  return { uploaded, skipped, errors }
+  const result = await runIdempotentR2Sync(
+    {
+      loadRemoteEtags: deps.loadRemoteEtags,
+      remoteMd5ForKey: deps.remoteMd5ForKey,
+      putObject: async (ctx) => {
+        await deps.putObject(ctx.objectKey, ctx.filePath, ctx.contentType)
+      },
+    },
+    entries,
+    { dryRun: options?.dryRun },
+  )
+
+  return {
+    uploaded: result.uploaded,
+    skipped: result.skipped,
+    errors: result.errors + readErrors,
+  }
 }
 
-export async function syncLogosToR2(logosDir = LOGOS_DIR): Promise<SyncLogosResult> {
-  return syncLogosToR2WithDeps(defaultSyncLogosDeps, logosDir)
+export async function syncLogosToR2(
+  logosDir = LOGOS_DIR,
+  options?: { dryRun?: boolean },
+): Promise<SyncLogosResult> {
+  return syncLogosToR2WithDeps(defaultSyncLogosDeps, logosDir, options)
 }
 
 async function main() {
-  const result = await syncLogosToR2()
+  const { dryRun } = parseSyncLogosCliArgs(process.argv.slice(2))
+  const result = await syncLogosToR2(LOGOS_DIR, { dryRun })
   console.log(
-    `sync-logos-to-r2: uploaded=${result.uploaded} skipped=${result.skipped} errors=${result.errors}`,
+    `sync-logos-to-r2: uploaded=${result.uploaded} skipped=${result.skipped} errors=${result.errors}${dryRun ? ' (dry-run)' : ''}`,
   )
   if (result.errors > 0) {
     process.exitCode = 1
