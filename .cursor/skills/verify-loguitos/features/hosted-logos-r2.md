@@ -12,7 +12,7 @@ Catalog artwork at `/logos/<slug>.png|svg` and brand isotipos at `/logos/<slug>/
 ## How to get to it (user POV)
 
 - Home and category grids load self-hosted `/logos/*.png` thumbnails
-- On a brand with an isotipo (for example Mercado Pago or Personal Pay after isotipo batch 3), open `/logo/<slug>` and use **Descargar isotipo SVG** or copy the hosted URL
+- On a brand with an isotipo (for example Mercado Pago, Personal Pay after isotipo batch 3, or fintech nuez.app #97), open `/logo/<slug>` and use **Descargar isotipo SVG** or copy the hosted URL
 - Old bookmarks such as `/logo/bbva` or `/logos/galicia.png` redirect to the canonical slug paths
 
 ## Driving it with verify-loguitos
@@ -24,13 +24,13 @@ Preconditions:
 
 - **Hosted PNG.** `GET /logos/mercado-pago.png` → 200, `image/png`, `X-Content-Type-Options: nosniff`.
 - **Hosted SVG.** `GET /logos/mercado-pago.svg` → 200, `image/svg+xml`, nosniff + sandbox CSP.
-- **Isotipo.** `GET /logos/mercado-pago/isotipo.svg` → 200 with the same SVG security headers; batch 3 (#81) also checks `personal-pay` and `ledger`.
+- **Isotipo.** `GET /logos/mercado-pago/isotipo.svg` → 200 with the same SVG security headers; batch 3 (#81) also checks `personal-pay` and `ledger`; fintech `nuez` (#97) checks hosted PNG/SVG/isotipo and `nuez-app` dedupe redirects.
 - **Override PNG.** `GET /logos/personal-pay.png` → 200 (`logo-overrides.json` hosted tile, not favicon proxy).
 - **Dedupe redirect.** `GET /logo/bbva` and `GET /logos/galicia/isotipo.svg` with `redirect: manual` → 301/308 to canonical `bbva-argentina` / `banco-galicia` paths. After #83, doctor also checks `/logos/jet-smart.png` → `/logos/jetsmart.png` and `/logos/edenor-211.png` → `/logos/edenor.png`.
 - **Batch PNG (#83).** Doctor samples hosted tiles added with the official-PNG sweep: `GET /logos/jetsmart.png` (JetSMART) and `GET /logos/melia.svg` (Meliá restore #88, with SVG security headers).
-- **Entity UI.** `GET /logo/mercado-pago` and `/logo/personal-pay` include isotipo download copy when the slug is in `data/isotipos/metadata.json`.
-- **REST field.** `GET /api/logos?q=mercado+pago` and `q=personal+pay` include `isotipoSvgUrl` for the matching items.
-- **MCP parity.** `get_logo` with `slug: mercado-pago` or `personal-pay` includes `isotipoSvgUrl` and `svgIsVector`; `get_logo` with alias `bbva` resolves to `bbva-argentina`.
+- **Entity UI.** `GET /logo/mercado-pago`, `/logo/personal-pay`, and `/logo/nuez` include isotipo download copy when the slug is in `data/isotipos/metadata.json`.
+- **REST field.** `GET /api/logos?q=mercado+pago`, `q=personal+pay`, and `q=nuez` include `isotipoSvgUrl` for the matching items.
+- **MCP parity.** `get_logo` with `slug: mercado-pago`, `personal-pay`, or `nuez` includes `isotipoSvgUrl` and `svgIsVector`; `get_logo` with alias `bbva` resolves to `bbva-argentina`.
 - **Download API.** `GET /api/logo-download?domain=mercadopago.com.ar&format=svg&size=256` returns SVG with nosniff + CSP (same module as hosted static SVG).
 - **Automated.** Doctor checks listed above; `drive` logs `home catalog tiles use self-hosted /logos/ assets` when grid images load.
 

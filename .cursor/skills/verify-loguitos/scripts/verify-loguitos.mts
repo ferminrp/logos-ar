@@ -953,6 +953,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       "isotipoSvgUrl",
     ),
     checkMcpToolCall(
+      "mcp-get_logo-isotipo-nuez",
+      "get_logo",
+      { slug: "nuez" },
+      "isotipoSvgUrl",
+    ),
+    checkMcpToolCall(
       "mcp-get_logo-slug-alias",
       "get_logo",
       { slug: "bbva" },
@@ -1098,6 +1104,22 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/edenor-211.png",
       "/logos/edenor.png",
     ),
+    checkPermanentRedirect("redirect-logo-nuez-app", "/logo/nuez-app", "/logo/nuez"),
+    checkPermanentRedirect(
+      "redirect-hosted-nuez-app-png",
+      "/logos/nuez-app.png",
+      "/logos/nuez.png",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-nuez-app-svg",
+      "/logos/nuez-app.svg",
+      "/logos/nuez.svg",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-nuez-app-isotipo",
+      "/logos/nuez-app/isotipo.svg",
+      "/logos/nuez/isotipo.svg",
+    ),
     checkHostedCatalogAsset("hosted-logo-png", "/logos/mercado-pago.png", "png"),
     checkHostedCatalogAsset("hosted-logo-svg", "/logos/mercado-pago.svg", "svg"),
     checkHostedCatalogAsset(
@@ -1120,6 +1142,13 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/ledger/isotipo.svg",
       "isotipo",
     ),
+    checkHostedCatalogAsset("hosted-logo-nuez-png", "/logos/nuez.png", "png"),
+    checkHostedCatalogAsset("hosted-logo-nuez-svg", "/logos/nuez.svg", "svg"),
+    checkHostedCatalogAsset(
+      "hosted-isotipo-nuez",
+      "/logos/nuez/isotipo.svg",
+      "isotipo",
+    ),
     checkHostedCatalogAsset(
       "hosted-logo-jetsmart",
       "/logos/jetsmart.png",
@@ -1132,6 +1161,7 @@ async function doctor(): Promise<DoctorCheck[]> {
     ),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
     checkApiIsotipoSlug("api-isotipo-personal-pay", "personal pay", "personal-pay"),
+    checkApiIsotipoSlug("api-isotipo-nuez", "nuez", "nuez"),
     checkMarkdownTwinLogo(),
     check("logo-mercado-pago-isotipo-ui", `${baseUrl}/logo/mercado-pago`, (_res, body) => {
       if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
@@ -1141,6 +1171,22 @@ async function doctor(): Promise<DoctorCheck[]> {
     check("logo-personal-pay-isotipo-ui", `${baseUrl}/logo/personal-pay`, (_res, body) => {
       if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
         throw new Error("missing isotipo download UI on personal-pay")
+      }
+    }),
+    check("logo-nuez-isotipo-ui", `${baseUrl}/logo/nuez`, (_res, body) => {
+      if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
+        throw new Error("missing isotipo download UI on nuez")
+      }
+    }),
+    check("logo-nuez-meta", `${baseUrl}/logo/nuez`, (_res, body) => {
+      const title = extractDocumentTitle(body)
+      if (!title) {
+        throw new Error("missing document title")
+      }
+      assertCompactEntityTitle(title, "nuez")
+      const expected = "Logo nuez.app sin fondo: PNG y SVG gratis | Loguitos"
+      if (title !== expected) {
+        throw new Error(`unexpected nuez.app title: ${title}`)
       }
     }),
     check("logo-ledger-preview-tone", `${baseUrl}/logo/ledger`, (_res, body) => {
@@ -1175,6 +1221,7 @@ async function doctor(): Promise<DoctorCheck[]> {
       "molinos canuelas",
       "molino-canuelas",
     ),
+    checkApiSearchSlug("api-alias-nuez-app", "nuez app", "nuez"),
     checkLogoDownloadPng("logo-download-galicia", "www.galicia.ar", 128),
     checkLogoDownloadPng("logo-download-ripio-512", "ripio.com", 512),
     checkLogoDownloadPng("logo-download-mercadolibre", "mercadolibre.com.ar", 256),
