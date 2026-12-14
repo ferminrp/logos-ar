@@ -2,7 +2,8 @@
  * Offline hygiene checks for catalog data: duplicated brands, orphan assets and
  * overrides, category SEO copy and generated datasets. No network.
  */
-import { readdirSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import assert from "node:assert/strict"
@@ -116,4 +117,24 @@ test("flags dataset has no pseudo-locale or unassigned codes", () => {
     .map((item) => item.code)
     .filter((code) => ["XA", "XC", "XO"].includes(code))
   assert.deepEqual(junk, [])
+})
+
+test("Belo keeps belo.app and the official site favicon tile", () => {
+  const belo = getAllEntities().find((entity) => entity.slug === "belo")
+  assert.ok(belo)
+  assert.equal(belo.domain, "belo.app")
+  assert.equal(getEntityLogoUrl(belo), "/logos/belo.png")
+  assert.equal(getEntityLogoSource(belo), "hosted")
+  const bytes = readFileSync(path.join(logosDir, "belo.png"))
+  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  // 256px Lanczos resize of https://belo.app rel=icon (Framer smile mark).
+  assert.equal(
+    sha256,
+    "fc97c96dad1524e140c4fadf8ac8e0d8bd78d116c583c89d6691e7b454237d58",
+  )
+  // Previous hosted asset was the wordmark lockup, not the site favicon.
+  assert.notEqual(
+    sha256,
+    "f1342ba428a6579e99832f0f34fda2f4ae7ee43362d36b01d9de968cdd709b97",
+  )
 })
