@@ -386,6 +386,9 @@
     "coto": {
       "thumb": true
     },
+    "cresium": {
+      "thumb": true
+    },
     "cresud": {
       "tone": "dark",
       "thumb": true,
@@ -1307,6 +1310,11 @@
     },
     "vue": {
       "thumb": true
+    },
+    "wallbit": {
+      "svg": true,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "wise": {
       "thumb": true,

@@ -1510,5 +1510,13 @@
   "nuez.app": {
     "logoUrl": "/logos/nuez.png",
     "logoSource": "hosted"
+  },
+  "cresium.com": {
+    "logoUrl": "/logos/cresium.png",
+    "logoSource": "hosted"
+  },
+  "wallbit.io": {
+    "logoUrl": "/logos/wallbit.png",
+    "logoSource": "hosted"
   }
 }

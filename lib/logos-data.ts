@@ -180,6 +180,8 @@ export const categories: Category[] = [
         slugAliases: ["nuez-app"],
         seoAliases: ["Nuez", "Nuez App"],
       },
+      { id: 612, name: "Cresium", domain: "cresium.com", slug: "cresium" },
+      { id: 613, name: "Wallbit", domain: "wallbit.io", slug: "wallbit" },
     ],
   },
   {
