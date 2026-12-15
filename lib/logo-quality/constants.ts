@@ -23,3 +23,26 @@ export const SHARED_LOGO_SLUG_GROUPS: readonly (readonly string[])[] = [
 export function slugsShareOfficialLogo(a: string, b: string): boolean {
   return SHARED_LOGO_SLUG_GROUPS.some((group) => group.includes(a) && group.includes(b))
 }
+
+/**
+ * Distinct official marks that dHash still treats as near-duplicates
+ * (solid single-ink silhouettes hash to 0). Pair-only; the threshold stays.
+ */
+export const KNOWN_SIMILAR_LOGO_PAIRS: readonly {
+  slugs: readonly [string, string]
+  reason: string
+}[] = [
+  {
+    slugs: ["starlink", "topper"],
+    reason:
+      "Official Starlink orbital lockup vs official Topper T. Both are 1-ink black marks, so dHash is 0.",
+  },
+]
+
+export function slugsAreKnownSimilar(a: string, b: string): boolean {
+  return KNOWN_SIMILAR_LOGO_PAIRS.some(
+    (pair) =>
+      (pair.slugs[0] === a && pair.slugs[1] === b) ||
+      (pair.slugs[0] === b && pair.slugs[1] === a),
+  )
+}

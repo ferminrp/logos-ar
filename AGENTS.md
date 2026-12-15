@@ -24,8 +24,8 @@ See `README.md` for full details. Quick reference:
 | Typecheck | `pnpm typecheck` |
 | Tests (offline) | `pnpm test` |
 | Logo quality (network) | `pnpm check:logos` |
-| Sync logos → R2 | `pnpm sync:logos-r2` |
-| Sync isotipos → R2 | `pnpm sync:isotipos-r2` (`--dry-run`; API token required for metadata) |
+| Sync logos → R2 | `pnpm sync:logos-r2` (`--dry-run`; API token or Global API Key + email) |
+| Sync isotipos → R2 | `pnpm sync:isotipos-r2` (`--dry-run`; API token or Global API Key + email for metadata) |
 | E2E verify | `pnpm verify:loguitos all` |
 
 ### Known issues / gotchas
@@ -35,4 +35,4 @@ See `README.md` for full details. Quick reference:
 - **CI**: `pnpm lint`, `astro check` (`pnpm typecheck`) and `pnpm test` on every PR.
 - **Logo quality gate**: `pnpm check:logos` (network) — see workflow `logo-quality.yml`.
 - **Deploy**: `wrangler deploy` uses `wrangler.jsonc` (`workers_dev: false`, `preview_urls: true`); production is https://loguitos.app.
-- **Hosted logos**: public URLs stay `/logos/<slug>.png` (and `.svg`). Isotipos: `/logos/<slug>/isotipo.svg` (R2 key `…/isotipo.svg`, fallback `public/isotipos/`). The Worker serves from R2 binding `LOGOS` → bucket `loguitos-assets`, with `ASSETS` fallback. Upload logos: `pnpm sync:logos-r2`; isotipos: `pnpm sync:isotipos-r2` (idempotent; dataset slug guard; metadata via Cloudflare API PUT).
+- **Hosted logos**: public URLs stay `/logos/<slug>.png` (and `.svg`). Isotipos: `/logos/<slug>/isotipo.svg` (R2 key `…/isotipo.svg`, fallback `public/isotipos/`). The Worker serves from R2 binding `LOGOS` → bucket `loguitos-assets`, with `ASSETS` fallback. Upload logos: `pnpm sync:logos-r2`; isotipos: `pnpm sync:isotipos-r2` (idempotent; dataset slug guard; metadata via Cloudflare API PUT). Auth: `CLOUDFLARE_ACCOUNT_ID` plus `CLOUDFLARE_API_TOKEN`, or `CLOUDFLARE_EMAIL` + `CLOUDFLARE_API_KEY`.

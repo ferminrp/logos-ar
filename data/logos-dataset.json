@@ -1,5 +1,5 @@
 {
-  "version": "ad0cd156d556",
+  "version": "3035f7b165c4",
   "totalItems": 398,
   "items": [
     {
@@ -1973,14 +1973,14 @@
     },
     {
       "name": "Clínica y Maternidad Suizo Argentina",
-      "domain": "www.suizoargentina.com.ar",
-      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.suizoargentina.com.ar&sz=128",
-      "duck_domain": "https://icons.duckduckgo.com/ip3/www.suizoargentina.com.ar.ico",
-      "catalog_logo_url": "https://s2.googleusercontent.com/s2/favicons?domain=www.suizoargentina.com.ar&sz=256",
+      "domain": "suizoargentina.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=suizoargentina.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/suizoargentina.com.ico",
+      "catalog_logo_url": "https://s2.googleusercontent.com/s2/favicons?domain=suizoargentina.com&sz=256",
       "logo_source": "google",
       "categoryId": "sanatorios",
       "categoryName": "Sanatorios",
-      "searchText": "clinica y maternidad suizo argentina www.suizoargentina.com.ar clinica-y-maternidad-suizo-argentina"
+      "searchText": "clinica y maternidad suizo argentina suizoargentina.com clinica-y-maternidad-suizo-argentina suizoargentina.com.ar"
     },
     {
       "name": "OSECAC",
