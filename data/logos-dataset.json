@@ -1,6 +1,6 @@
 {
-  "version": "3035f7b165c4",
-  "totalItems": 398,
+  "version": "22dd2d8e415a",
+  "totalItems": 400,
   "items": [
     {
       "name": "Banco de la Nación Argentina",
@@ -661,6 +661,28 @@
       "categoryId": "fintechs",
       "categoryName": "Fintechs",
       "searchText": "nuez.app nuez.app nuez nuez nuez app"
+    },
+    {
+      "name": "Cresium",
+      "domain": "cresium.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=cresium.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/cresium.com.ico",
+      "catalog_logo_url": "/logos/cresium.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "cresium cresium.com cresium"
+    },
+    {
+      "name": "Wallbit",
+      "domain": "wallbit.io",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=wallbit.io&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/wallbit.io.ico",
+      "catalog_logo_url": "/logos/wallbit.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "wallbit wallbit.io wallbit"
     },
     {
       "name": "Binance",

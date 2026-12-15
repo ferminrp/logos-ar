@@ -2233,6 +2233,17 @@
     "license_note": "asset del sitio oficial de la marca; marca registrada, uso nominativo"
   },
   {
+    "slug": "wallbit",
+    "source_url": "https://wallbit.io",
+    "source_type": "official-site",
+    "kind": "iso",
+    "colors": [
+      "#0a0b10"
+    ],
+    "license_note": "marca registrada del titular; asset oficial, uso nominativo",
+    "verified_official": true
+  },
+  {
     "slug": "wise",
     "source_url": "https://wise.design/foundations/logo",
     "source_type": "simple-icons",

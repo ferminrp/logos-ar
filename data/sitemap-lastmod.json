@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "02bf9c3b1b898b0f",
-    "lastmod": "2026-12-14"
+    "hash": "a71902d6890ce0d6",
+    "lastmod": "2026-12-15"
   },
   "/categoria/acciones": {
     "hash": "33af2470fc1d8031",
@@ -44,8 +44,8 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/fintechs": {
-    "hash": "429a0a930adab1ca",
-    "lastmod": "2026-12-14"
+    "hash": "20f303284ac66e70",
+    "lastmod": "2026-12-15"
   },
   "/categoria/gastronomia": {
     "hash": "0bb8d44a8b7f0b8a",
@@ -96,8 +96,8 @@
     "lastmod": "2026-12-08"
   },
   "/categorias": {
-    "hash": "1092ee9543b3a73e",
-    "lastmod": "2026-12-13"
+    "hash": "cda663d15344ef0a",
+    "lastmod": "2026-12-15"
   },
   "/docs": {
     "hash": "b24843cd3502eea8",
@@ -598,6 +598,10 @@
   "/logo/coto": {
     "hash": "ac163e070d93939b",
     "lastmod": "2026-12-08"
+  },
+  "/logo/cresium": {
+    "hash": "f47c5f56995355f4",
+    "lastmod": "2026-12-15"
   },
   "/logo/cresud": {
     "hash": "69ee41e3989de8ac",
@@ -1690,6 +1694,10 @@
   "/logo/vue": {
     "hash": "004a691449e39155",
     "lastmod": "2026-12-08"
+  },
+  "/logo/wallbit": {
+    "hash": "304835cc3ff40aef",
+    "lastmod": "2026-12-15"
   },
   "/logo/wise": {
     "hash": "e12a3f75bcd600fc",
