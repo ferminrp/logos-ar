@@ -30,6 +30,7 @@ Preconditions:
 - **Isotipo on ficha.** Doctor `GET /logo/mercado-pago`, `/logo/personal-pay`, and `/logo/nuez` expect isotipo download copy when `hasCatalogIsotipo(slug)`; hosted assets under `/logos/<slug>/isotipo.svg` (see `hosted-logos-r2.md`).
 - **`.app` brand title (#97).** Doctor `GET /logo/nuez` asserts the compact sin-fondo title `Logo nuez.app sin fondo: PNG y SVG gratis | Loguitos` when the display name keeps the domain (`lib/entity-seo.test.mts`).
 - **Preview tone (#82).** Doctor `GET /logo/ledger` and `/logo/exactly` expect `logo-ink-dark` on the main preview for dark wordmarks replaced in #82.
+- **Opaque favicon tile (#101).** Doctor `GET /logo/belo` must **not** apply `logo-ink-dark` (Belo `tone` removed from `data/logo-assets.json` when the hosted PNG became the official site favicon).
 - **Automated.** `pnpm verify:loguitos drive` writes `logo-detail-desktop.png`, runs logo-detail a11y smoke (four slugs), and asserts a `logo_download` `gtag` event on `/logo/mercado-pago`.
 - **Proof.** Screenshot shows entity name and domain link; `logo-detail-a11y.json` and PNG captures cover touch/contrast; `logo-download-analytics.json` records `logo_slug`, `logo_name`, and `format`; doctor `logo-banco-provincia-meta` and `logo-download-*` rows cover metadata and download API without a separate browser step.
 

@@ -1159,6 +1159,7 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/melia.svg",
       "svg",
     ),
+    checkHostedCatalogAsset("hosted-logo-belo", "/logos/belo.png", "png"),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
     checkApiIsotipoSlug("api-isotipo-personal-pay", "personal pay", "personal-pay"),
     checkApiIsotipoSlug("api-isotipo-nuez", "nuez", "nuez"),
@@ -1199,6 +1200,14 @@ async function doctor(): Promise<DoctorCheck[]> {
         throw new Error("exactly preview missing logo-ink-dark (TONE_OVERRIDES)")
       }
     }),
+    check("logo-belo-preview-tone", `${baseUrl}/logo/belo`, (_res, body) => {
+      if (hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
+        throw new Error("belo preview must not use logo-ink-dark (opaque favicon tile #101)")
+      }
+      if (!body.includes("belo.app")) {
+        throw new Error("missing belo.app on Belo detail page")
+      }
+    }),
     check("logo-page-json-ld", `${baseUrl}/logo/mercado-pago`, (_res, body) => {
       if (!body.includes("primaryImageOfPage") || !body.includes("ImageObject")) {
         throw new Error("missing JSON-LD primaryImageOfPage / ImageObject")
@@ -1222,6 +1231,7 @@ async function doctor(): Promise<DoctorCheck[]> {
       "molino-canuelas",
     ),
     checkApiSearchSlug("api-alias-nuez-app", "nuez app", "nuez"),
+    checkApiSearchSlug("api-belo", "belo", "belo"),
     checkLogoDownloadPng("logo-download-galicia", "www.galicia.ar", 128),
     checkLogoDownloadPng("logo-download-ripio-512", "ripio.com", 512),
     checkLogoDownloadPng("logo-download-mercadolibre", "mercadolibre.com.ar", 256),
