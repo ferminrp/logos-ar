@@ -10,7 +10,7 @@ Maintained recipes for user-visible behavior. Read this index before driving the
 - Or attach to dev: `VERIFY_LOGUITOS_BASE_URL=http://127.0.0.1:4321` with `pnpm dev` already up (Astro default port)
 - Run `pnpm verify:loguitos doctor` before browser steps
 - Chromium for screenshots: `pnpm exec playwright install chromium`
-- Logo asset regression gate (separate from this harness): `pnpm check:logos` after changing hosted PNGs or overrides. Transient third-party failures get a 30s recheck; on full-catalog runs they warn unless over `max(10, 5%)` of entities (then block). PR CI sets `LOGO_CHECK_SCOPE=pr` so only touched slugs block on any failure.
+- Logo asset regression gate (separate from this harness): `pnpm check:logos` after changing hosted PNGs or overrides (~400 catalog entities). Transient third-party failures get a 30s recheck; on full-catalog runs they warn unless over `max(10, 5%)` of entities (then block). PR CI sets `LOGO_CHECK_SCOPE=pr` so only touched slugs block on any failure. Pair-specific near-duplicate skips live in `KNOWN_SIMILAR_LOGO_PAIRS` (`lib/logo-quality/constants.ts`, e.g. Starlink/Topper #98).
 - Do not drive a shared port another developer is using without setting an explicit base URL and port
 
 ## Driving conventions

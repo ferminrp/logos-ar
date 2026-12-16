@@ -959,6 +959,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       "isotipoSvgUrl",
     ),
     checkMcpToolCall(
+      "mcp-get_logo-isotipo-wallbit",
+      "get_logo",
+      { slug: "wallbit" },
+      "isotipoSvgUrl",
+    ),
+    checkMcpToolCall(
       "mcp-get_logo-slug-alias",
       "get_logo",
       { slug: "bbva" },
@@ -1160,9 +1166,18 @@ async function doctor(): Promise<DoctorCheck[]> {
       "svg",
     ),
     checkHostedCatalogAsset("hosted-logo-belo", "/logos/belo.png", "png"),
+    checkHostedCatalogAsset("hosted-logo-cresium", "/logos/cresium.png", "png"),
+    checkHostedCatalogAsset("hosted-logo-wallbit-png", "/logos/wallbit.png", "png"),
+    checkHostedCatalogAsset("hosted-logo-wallbit-svg", "/logos/wallbit.svg", "svg"),
+    checkHostedCatalogAsset(
+      "hosted-isotipo-wallbit",
+      "/logos/wallbit/isotipo.svg",
+      "isotipo",
+    ),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
     checkApiIsotipoSlug("api-isotipo-personal-pay", "personal pay", "personal-pay"),
     checkApiIsotipoSlug("api-isotipo-nuez", "nuez", "nuez"),
+    checkApiIsotipoSlug("api-isotipo-wallbit", "wallbit", "wallbit"),
     checkMarkdownTwinLogo(),
     check("logo-mercado-pago-isotipo-ui", `${baseUrl}/logo/mercado-pago`, (_res, body) => {
       if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
@@ -1177,6 +1192,19 @@ async function doctor(): Promise<DoctorCheck[]> {
     check("logo-nuez-isotipo-ui", `${baseUrl}/logo/nuez`, (_res, body) => {
       if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
         throw new Error("missing isotipo download UI on nuez")
+      }
+    }),
+    check("logo-wallbit-isotipo-ui", `${baseUrl}/logo/wallbit`, (_res, body) => {
+      if (!body.includes("Descargar isotipo SVG") && !body.includes("isotipo")) {
+        throw new Error("missing isotipo download UI on wallbit")
+      }
+    }),
+    check("logo-cresium-hosted", `${baseUrl}/logo/cresium`, (_res, body) => {
+      if (!body.includes("/logos/cresium.png")) {
+        throw new Error("cresium detail missing self-hosted PNG preview")
+      }
+      if (body.includes("/logos/cresium/isotipo.svg")) {
+        throw new Error("cresium must not expose hosted isotipo (#103 PNG-only)")
       }
     }),
     check("logo-nuez-meta", `${baseUrl}/logo/nuez`, (_res, body) => {
@@ -1232,6 +1260,13 @@ async function doctor(): Promise<DoctorCheck[]> {
     ),
     checkApiSearchSlug("api-alias-nuez-app", "nuez app", "nuez"),
     checkApiSearchSlug("api-belo", "belo", "belo"),
+    checkApiSearchSlug("api-cresium", "cresium", "cresium"),
+    checkApiSearchSlug("api-wallbit", "wallbit", "wallbit"),
+    checkApiSearchSlug(
+      "api-suizo-seo-alias",
+      "suizoargentina.com.ar",
+      "clinica-y-maternidad-suizo-argentina",
+    ),
     checkLogoDownloadPng("logo-download-galicia", "www.galicia.ar", 128),
     checkLogoDownloadPng("logo-download-ripio-512", "ripio.com", 512),
     checkLogoDownloadPng("logo-download-mercadolibre", "mercadolibre.com.ar", 256),
