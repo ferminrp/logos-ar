@@ -20,8 +20,8 @@ Preconditions:
 - Server running and doctor pass
 
 - **Search.** `GET /api/logos?q=galicia&limit=5` returns 200, JSON with `items` length ≥ 1, and `total` ≥ 1.
-- **Isotipo field.** Items for brands with a catalog isotipo expose `isotipoSvgUrl` pointing at `/logos/<slug>/isotipo.svg` (doctor asserts on `mercado-pago`, batch-3 `personal-pay`, and fintech `nuez` #97).
-- **GSC alias.** `GET /api/logos?q=meli&limit=5` matches Mercado Libre via dataset `searchText` (also covers typo-style queries such as `porche` → Porsche when present in `searchText`). Doctor (#80) also asserts `pedido ya` → `pedidosya`, `supermercado dia` → `supermercados-dia`, `bna` → `banco-de-la-nacion-argentina`, and `molinos canuelas` → `molino-canuelas`.
+- **Isotipo field.** Items for brands with a catalog isotipo expose `isotipoSvgUrl` pointing at `/logos/<slug>/isotipo.svg` (doctor asserts on `mercado-pago`, batch-3 `personal-pay`, fintech `nuez` #97, and `wallbit` #103; **Cresium** has no isotipo field).
+- **GSC alias.** `GET /api/logos?q=meli&limit=5` matches Mercado Libre via dataset `searchText` (also covers typo-style queries such as `porche` → Porsche when present in `searchText`). Doctor (#80) also asserts `pedido ya` → `pedidosya`, `supermercado dia` → `supermercados-dia`, `bna` → `banco-de-la-nacion-argentina`, and `molinos canuelas` → `molino-canuelas`. **Catalog rows (#103).** `q=cresium` and `q=wallbit` return the new fintech slugs. **SEO alias (#98).** `q=suizoargentina.com.ar` matches Suizo Argentina (`clinica-y-maternidad-suizo-argentina`) after the canonical domain moved to `suizoargentina.com`.
 - **Category.** `GET /api/logos?category=bancos&limit=3` returns only `categoryId` bancos when category is valid.
 - **Automated.** Included in `pnpm verify:loguitos doctor` (galicia search assertion).
 - **Proof.** `doctor.json` stores status codes and parsed checks.
