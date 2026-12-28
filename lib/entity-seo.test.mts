@@ -31,6 +31,10 @@ const CTR_LOW_IMPRESSION_LOGO_SLUGS = [
   "bbva-argentina",
   "naranja-x",
   "pedidosya",
+  "nike",
+  "rappi",
+  "puma",
+  "adidas",
   "brubank",
   "banco-provincia",
 ] as const
@@ -63,6 +67,14 @@ const CTR_FOCUS_TITLES = {
   "swiss-medical": "Logo Swiss Medical sin fondo: PNG y SVG gratis | Loguitos",
   "banco-de-la-nacion-argentina":
     "Logo BNA Banco Nación sin fondo: PNG y SVG gratis | Loguitos",
+} as const
+
+const CTR_LOTE_2_TITLES = {
+  pedidosya: "Logo PedidosYa sin fondo: PNG y SVG gratis | Loguitos",
+  nike: "Logo Nike sin fondo: PNG y SVG gratis | Loguitos",
+  rappi: "Logo Rappi sin fondo: PNG gratis | Loguitos",
+  puma: "Logo Puma sin fondo: PNG y SVG gratis | Loguitos",
+  adidas: "Logo Adidas sin fondo: PNG y SVG gratis | Loguitos",
 } as const
 
 test("entity page titles fit length budget without ellipsis", () => {
@@ -256,6 +268,45 @@ test("CTR focus fichas keep the sin-fondo download promise", () => {
     assert.match(description, /un clic|Descarga gratis|Descarga gratuita/i, `${slug} description`)
     assert.match(description, /isotipo/i, `${slug} description`)
     assert.match(description, /PNG y SVG/i, `${slug} description`)
+  }
+})
+
+test("CTR lote 2 fichas lock sin-fondo titles with honest formats", () => {
+  for (const [slug, expectedTitle] of Object.entries(CTR_LOTE_2_TITLES)) {
+    const entity = getAllEntities().find((e) => e.slug === slug)
+    assert.ok(entity, `missing entity ${slug}`)
+    const override = ENTITY_SEO_OVERRIDES[slug]
+    assert.ok(override, `missing override for ${slug}`)
+
+    const title = getEntityPageTitle(entity!)
+    const description = buildEntityMetaDescription(entity!)
+    assert.equal(title, expectedTitle)
+    assert.equal(title, override!.title)
+    assert.equal(description, override!.metaDescription)
+    assert.ok(title.length <= MAX_ENTITY_TITLE_LENGTH, `${slug} title: ${title.length}`)
+    assert.ok(
+      description.length >= ENTITY_META_DESCRIPTION_MIN_LENGTH &&
+        description.length <= ENTITY_META_DESCRIPTION_MAX_LENGTH,
+      `${slug} description length ${description.length}`,
+    )
+    assert.match(title, /sin fondo/i, `${slug} title`)
+    assert.match(title, /gratis/i, `${slug} title`)
+    assert.match(description, /fondo transparente|sin fondo/i, `${slug} description`)
+    assert.match(description, /sin registro/i, `${slug} description`)
+    assert.match(description, /un clic|Descarga gratis|Descarga gratuita/i, `${slug} description`)
+
+    const formats = formatsPhraseForSlug(slug)
+    if (formats === "PNG y SVG") {
+      assert.match(title, /PNG y SVG/i, `${slug} title`)
+      assert.match(description, /PNG y SVG/i, `${slug} description`)
+      assert.match(description, /isotipo/i, `${slug} description`)
+    } else {
+      assert.doesNotMatch(title, /SVG/i, `${slug} title`)
+      assert.doesNotMatch(description, /SVG/i, `${slug} description`)
+      assert.doesNotMatch(description, /isotipo/i, `${slug} description`)
+      assert.match(title, /\bPNG\b/, `${slug} title`)
+      assert.match(description, /PNG sin fondo/i, `${slug} description`)
+    }
   }
 })
 
