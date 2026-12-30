@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "4accf544f8febf07",
+    "hash": "11a6a0165898feff",
     "lastmod": "2026-12-30"
   },
   "/categoria/acciones": {
@@ -8,19 +8,23 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/alimentos": {
-    "hash": "a33fe7b2ae4f89cb",
-    "lastmod": "2026-11-24"
+    "hash": "d6c0339a1cba3c69",
+    "lastmod": "2026-12-30"
   },
   "/categoria/alycs": {
     "hash": "39dfa760dfca53b5",
     "lastmod": "2026-11-24"
+  },
+  "/categoria/apps-y-portales": {
+    "hash": "8d00b1d86e2b8801",
+    "lastmod": "2026-12-30"
   },
   "/categoria/automotrices": {
     "hash": "3e6cf4d37b7d2665",
     "lastmod": "2026-11-24"
   },
   "/categoria/bancos": {
-    "hash": "030ae1b1d8025882",
+    "hash": "2997b60de5a29e29",
     "lastmod": "2026-12-30"
   },
   "/categoria/banderas": {
@@ -32,8 +36,8 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/crypto": {
-    "hash": "eb692abb0f892676",
-    "lastmod": "2026-11-24"
+    "hash": "3875cc71fa0287ea",
+    "lastmod": "2026-12-30"
   },
   "/categoria/energia": {
     "hash": "60f4b784bf8bb2b1",
@@ -48,12 +52,12 @@
     "lastmod": "2026-12-30"
   },
   "/categoria/futbol": {
-    "hash": "582be2ded4730159",
+    "hash": "d93beae84c4bccf2",
     "lastmod": "2026-12-30"
   },
   "/categoria/gastronomia": {
-    "hash": "0bb8d44a8b7f0b8a",
-    "lastmod": "2026-11-24"
+    "hash": "ca5df77c961a3219",
+    "lastmod": "2026-12-30"
   },
   "/categoria/indie-projects": {
     "hash": "e9978cc771c7fce1",
@@ -64,8 +68,8 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/medios": {
-    "hash": "4874d756caea0f2c",
-    "lastmod": "2026-11-24"
+    "hash": "2a9d913cc3a17bde",
+    "lastmod": "2026-12-30"
   },
   "/categoria/obras-sociales": {
     "hash": "6105e60b680f5117",
@@ -76,8 +80,8 @@
     "lastmod": "2026-11-24"
   },
   "/categoria/retail": {
-    "hash": "c293c2244ea87101",
-    "lastmod": "2026-11-24"
+    "hash": "ad24ef5d6b7e3563",
+    "lastmod": "2026-12-30"
   },
   "/categoria/sanatorios": {
     "hash": "f3303980fe4f40e8",
@@ -104,11 +108,11 @@
     "lastmod": "2026-12-30"
   },
   "/categorias": {
-    "hash": "177bc95c7e1e5c2a",
+    "hash": "35a459eaca4e196c",
     "lastmod": "2026-12-30"
   },
   "/docs": {
-    "hash": "a48910f52372211a",
+    "hash": "bce2cc79b841280e",
     "lastmod": "2026-12-30"
   },
   "/guia/desarrolladores": {
@@ -136,8 +140,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/aave": {
-    "hash": "bc0c8e6773082905",
-    "lastmod": "2026-12-08"
+    "hash": "c8eef316a408844d",
+    "lastmod": "2026-12-30"
   },
   "/logo/accor-ibis-novotel-etc": {
     "hash": "869ae07f2b33c92b",
@@ -156,7 +160,7 @@
     "lastmod": "2026-12-08"
   },
   "/logo/afa": {
-    "hash": "43ff1de1e5c7ec8e",
+    "hash": "0372946da5cb7a52",
     "lastmod": "2026-12-30"
   },
   "/logo/agip": {
@@ -220,8 +224,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/arbitrum": {
-    "hash": "95db555fc4f39fa3",
-    "lastmod": "2026-12-08"
+    "hash": "974a468b5a182f89",
+    "lastmod": "2026-12-30"
   },
   "/logo/arca-ex-afip": {
     "hash": "cb1f6e8cd712cf7f",
@@ -230,6 +234,10 @@
   "/logo/arcor": {
     "hash": "57ca0fa9139a1a1d",
     "lastmod": "2026-12-08"
+  },
+  "/logo/argenprop": {
+    "hash": "f167a7aac32703a6",
+    "lastmod": "2026-12-30"
   },
   "/logo/argentina-gob-ar": {
     "hash": "cc9da60cc7189ab6",
@@ -276,100 +284,100 @@
     "lastmod": "2026-12-08"
   },
   "/logo/banco-ciudad": {
-    "hash": "a250713784f3f5db",
-    "lastmod": "2026-12-08"
+    "hash": "9c9a4fa48f008e89",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-comafi": {
-    "hash": "acb65b7055421c4d",
-    "lastmod": "2026-12-08"
+    "hash": "08244b26ee7340cc",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-credicoop": {
-    "hash": "7f620f6ff1dbf032",
-    "lastmod": "2026-12-08"
+    "hash": "f10087335be670ba",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-cordoba-bancor": {
-    "hash": "2cd9cb5d1af8b68e",
-    "lastmod": "2026-12-08"
+    "hash": "9c0573c940bf6c70",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-corrientes": {
-    "hash": "2f5ef340c6ab0af1",
-    "lastmod": "2026-12-08"
+    "hash": "e2f3e235a541f6d6",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-formosa": {
-    "hash": "e24a2faa6299e0b0",
-    "lastmod": "2026-12-08"
+    "hash": "b246f77082e46a07",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-la-nacion-argentina": {
-    "hash": "4a7a8f91dd18a360",
-    "lastmod": "2026-12-08"
+    "hash": "8c9fc4032a364836",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-la-pampa": {
-    "hash": "0c3792676f056cdd",
-    "lastmod": "2026-12-08"
+    "hash": "e8f6afd135c9756b",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-tierra-del-fuego": {
-    "hash": "87a805e1f238de52",
-    "lastmod": "2026-12-08"
+    "hash": "62b5197cd58e2bf4",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-de-valores": {
     "hash": "92aae885cf830b9a",
     "lastmod": "2026-12-08"
   },
   "/logo/banco-del-sol": {
-    "hash": "d203fb1c3b87674b",
-    "lastmod": "2026-12-08"
+    "hash": "1d6978864daf8866",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-entre-rios-bersa": {
-    "hash": "dc205a6499967c9e",
-    "lastmod": "2026-12-08"
+    "hash": "e877bf8203c43913",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-galicia": {
-    "hash": "ed9cad8982f4cb3d",
-    "lastmod": "2026-12-08"
+    "hash": "b7bf569079ac10cf",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-hipotecario": {
-    "hash": "6803d1f0b6193ba4",
-    "lastmod": "2026-12-08"
+    "hash": "63f31aac6b7d19c6",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-julio": {
-    "hash": "dabe696d001b58c9",
-    "lastmod": "2026-12-08"
+    "hash": "a36fe66723c21786",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-macro": {
-    "hash": "a335de747cc8c1a3",
-    "lastmod": "2026-12-08"
+    "hash": "0d4486b5a5525b24",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-municipal-de-rosario": {
-    "hash": "5ae520299f756c3e",
-    "lastmod": "2026-12-08"
+    "hash": "8b0fa5ab32f22e21",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-patagonia": {
-    "hash": "f19c949feb212f19",
-    "lastmod": "2026-12-08"
+    "hash": "2b8b8ebf63f07027",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-piano": {
-    "hash": "480c1769ccd3f547",
-    "lastmod": "2026-12-08"
+    "hash": "6a8f4668f0688829",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-provincia": {
-    "hash": "f64b5f3900a9806d",
-    "lastmod": "2026-12-08"
+    "hash": "803e34c40a7bcb08",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-santander-rio": {
-    "hash": "e26b94ecd992870f",
-    "lastmod": "2026-12-08"
+    "hash": "1099da926f41ef68",
+    "lastmod": "2026-12-30"
   },
   "/logo/banco-supervielle": {
-    "hash": "25a88786a0a793c2",
-    "lastmod": "2026-12-08"
+    "hash": "fea89695172d09a0",
+    "lastmod": "2026-12-30"
   },
   "/logo/base": {
-    "hash": "fb210a576d6fa87f",
-    "lastmod": "2026-12-08"
+    "hash": "89823fb03e42daa5",
+    "lastmod": "2026-12-30"
   },
   "/logo/bbva-argentina": {
-    "hash": "c1cf163a75662cb9",
-    "lastmod": "2026-12-08"
+    "hash": "23037a5b3a4b583c",
+    "lastmod": "2026-12-30"
   },
   "/logo/bcra": {
     "hash": "b213adf4906ec581",
@@ -378,6 +386,10 @@
   "/logo/beaudroit": {
     "hash": "f09ce48bd73c7ca4",
     "lastmod": "2026-12-08"
+  },
+  "/logo/belgrano": {
+    "hash": "028987377c357299",
+    "lastmod": "2026-12-30"
   },
   "/logo/belo": {
     "hash": "54fee68de8df880e",
@@ -388,35 +400,35 @@
     "lastmod": "2026-12-30"
   },
   "/logo/bice": {
-    "hash": "feecaf4fe63fd52b",
-    "lastmod": "2026-12-08"
+    "hash": "1cc3a59dae2d4274",
+    "lastmod": "2026-12-30"
   },
   "/logo/bimbo": {
     "hash": "9e1ca90c9751fed8",
     "lastmod": "2026-12-08"
   },
   "/logo/binance": {
-    "hash": "d1021bfa4657b7ee",
-    "lastmod": "2026-12-08"
+    "hash": "2f584258f1b4414c",
+    "lastmod": "2026-12-30"
   },
   "/logo/bitget": {
-    "hash": "5ccd40172ba9c68e",
-    "lastmod": "2026-12-08"
+    "hash": "8c1b4e7f830ef222",
+    "lastmod": "2026-12-30"
   },
   "/logo/bitkey": {
-    "hash": "206b8102f83afc4e",
-    "lastmod": "2026-12-08"
+    "hash": "4133c61c369844bf",
+    "lastmod": "2026-12-30"
   },
   "/logo/bitso": {
-    "hash": "ebcb27429109ef06",
-    "lastmod": "2026-12-08"
+    "hash": "65a2b7ef99beb8e4",
+    "lastmod": "2026-12-30"
   },
   "/logo/bmw": {
     "hash": "c8cc8c689e2fa457",
     "lastmod": "2026-12-08"
   },
   "/logo/boca-juniors": {
-    "hash": "d00638f9ad1e0fb4",
+    "hash": "b38d07b43e625fdd",
     "lastmod": "2026-12-30"
   },
   "/logo/bond-terminal": {
@@ -428,16 +440,16 @@
     "lastmod": "2026-12-08"
   },
   "/logo/bpn-banco-provincia-de-neuquen": {
-    "hash": "2cc23145cc906af6",
-    "lastmod": "2026-12-08"
+    "hash": "210c322553e9a5ea",
+    "lastmod": "2026-12-30"
   },
   "/logo/brahma": {
     "hash": "445d2d117f0ca13a",
     "lastmod": "2026-12-08"
   },
   "/logo/brubank": {
-    "hash": "e8e011c1e929f802",
-    "lastmod": "2026-12-08"
+    "hash": "f3b7760714103502",
+    "lastmod": "2026-12-30"
   },
   "/logo/bull-market-brokers": {
     "hash": "935faa4d71b383ce",
@@ -452,8 +464,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/bybit": {
-    "hash": "2618fcea5a941f8b",
-    "lastmod": "2026-12-08"
+    "hash": "754a1f9ef3487349",
+    "lastmod": "2026-12-30"
   },
   "/logo/byd": {
     "hash": "02807a7f2582d328",
@@ -536,8 +548,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/chainlink": {
-    "hash": "ee96f5817cbe0c61",
-    "lastmod": "2026-12-08"
+    "hash": "f8dbbf6ef5708c2f",
+    "lastmod": "2026-12-30"
   },
   "/logo/changan": {
     "hash": "5fe3f56bc66983cd",
@@ -560,8 +572,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/circle": {
-    "hash": "184065e44da9557c",
-    "lastmod": "2026-12-08"
+    "hash": "ae324c647f560169",
+    "lastmod": "2026-12-30"
   },
   "/logo/citroen": {
     "hash": "650b195da9b1d470",
@@ -604,8 +616,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/coinbase": {
-    "hash": "6683bdff79578c69",
-    "lastmod": "2026-12-08"
+    "hash": "3050a969895d4ff6",
+    "lastmod": "2026-12-30"
   },
   "/logo/comparatasas": {
     "hash": "684803afaf34eaf7",
@@ -644,16 +656,16 @@
     "lastmod": "2026-12-08"
   },
   "/logo/crypto-com": {
-    "hash": "758a82a478e43180",
-    "lastmod": "2026-12-08"
+    "hash": "5eef2a5ab4a13d51",
+    "lastmod": "2026-12-30"
   },
   "/logo/cuenta-dni": {
     "hash": "7b4ed4980679d9eb",
     "lastmod": "2026-12-30"
   },
   "/logo/curve": {
-    "hash": "6f241dd677920d09",
-    "lastmod": "2026-12-08"
+    "hash": "4e039237b118c4b9",
+    "lastmod": "2026-12-30"
   },
   "/logo/decrypto": {
     "hash": "5709889e2ec77336",
@@ -678,6 +690,10 @@
   "/logo/diario-uno": {
     "hash": "753fc4489529eaad",
     "lastmod": "2026-12-08"
+  },
+  "/logo/didi": {
+    "hash": "d26047c44a4fabb2",
+    "lastmod": "2026-12-30"
   },
   "/logo/directv": {
     "hash": "9e79d21ecbca4a18",
@@ -747,21 +763,29 @@
     "hash": "a3c1be837972d848",
     "lastmod": "2026-12-08"
   },
+  "/logo/espn": {
+    "hash": "4d03d9697454a932",
+    "lastmod": "2026-12-30"
+  },
   "/logo/esso": {
     "hash": "fbc62022b1d0dfdb",
     "lastmod": "2026-12-08"
   },
+  "/logo/estudiantes": {
+    "hash": "aaa32fa10c3393e7",
+    "lastmod": "2026-12-30"
+  },
   "/logo/ethena": {
-    "hash": "f9078764f8d90057",
-    "lastmod": "2026-12-08"
+    "hash": "db006cef6e41974f",
+    "lastmod": "2026-12-30"
   },
   "/logo/ethereum": {
-    "hash": "d9edcdbb9e7932da",
-    "lastmod": "2026-12-08"
+    "hash": "7e01fe44e7e8f6df",
+    "lastmod": "2026-12-30"
   },
   "/logo/exactly": {
-    "hash": "f9fd0644cd9adbf2",
-    "lastmod": "2026-12-08"
+    "hash": "50da8171fc8e72a9",
+    "lastmod": "2026-12-30"
   },
   "/logo/expedia": {
     "hash": "ed6df868244bcf06",
@@ -778,6 +802,10 @@
   "/logo/federacion-patronal-seguros": {
     "hash": "6f0237b988769678",
     "lastmod": "2026-12-08"
+  },
+  "/logo/fernet-branca": {
+    "hash": "7954f2006c691dcd",
+    "lastmod": "2026-12-30"
   },
   "/logo/fiat": {
     "hash": "e116567174a1fe7c",
@@ -796,8 +824,8 @@
     "lastmod": "2026-12-30"
   },
   "/logo/fluidkey": {
-    "hash": "01a84b9157d9901f",
-    "lastmod": "2026-12-08"
+    "hash": "eb491412fd463a88",
+    "lastmod": "2026-12-30"
   },
   "/logo/flybondi": {
     "hash": "8a5ffd976bad3fd3",
@@ -811,6 +839,10 @@
     "hash": "959b4e9a130a24cc",
     "lastmod": "2026-12-08"
   },
+  "/logo/freddo": {
+    "hash": "0ec11a85e10e0a17",
+    "lastmod": "2026-12-30"
+  },
   "/logo/galeno": {
     "hash": "a2419082a9fa604f",
     "lastmod": "2026-12-08"
@@ -820,8 +852,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/gemini": {
-    "hash": "f47b53ad9f5c5a3d",
-    "lastmod": "2026-12-08"
+    "hash": "0e8e12dd6ebdeb51",
+    "lastmod": "2026-12-30"
   },
   "/logo/genomma-lab": {
     "hash": "194cb74ee8f4a18a",
@@ -834,6 +866,10 @@
   "/logo/github": {
     "hash": "61473711b792096e",
     "lastmod": "2026-12-08"
+  },
+  "/logo/globant": {
+    "hash": "ab5c3a6007b04627",
+    "lastmod": "2026-12-30"
   },
   "/logo/go": {
     "hash": "a5efc665848b5628",
@@ -891,20 +927,24 @@
     "hash": "07c5a128460c67f7",
     "lastmod": "2026-12-14"
   },
+  "/logo/huracan": {
+    "hash": "1ea299facec39a79",
+    "lastmod": "2026-12-30"
+  },
   "/logo/hyatt": {
     "hash": "8a9ca230250bce2d",
     "lastmod": "2026-12-08"
   },
   "/logo/hyperliquid": {
-    "hash": "b74ae8dbbe21992f",
-    "lastmod": "2026-12-08"
+    "hash": "5c2304264864e55f",
+    "lastmod": "2026-12-30"
   },
   "/logo/hyundai": {
     "hash": "580392a927d3139a",
     "lastmod": "2026-12-08"
   },
   "/logo/icbc": {
-    "hash": "6029bb7c38c66717",
+    "hash": "1e39246887099b2c",
     "lastmod": "2026-12-30"
   },
   "/logo/ieb-invertir-en-bolsa": {
@@ -924,7 +964,7 @@
     "lastmod": "2026-12-08"
   },
   "/logo/independiente": {
-    "hash": "a6bd7ead71b0c774",
+    "hash": "f66d6cfe72bcf78b",
     "lastmod": "2026-12-30"
   },
   "/logo/infleta": {
@@ -984,16 +1024,20 @@
     "lastmod": "2026-12-08"
   },
   "/logo/jumper": {
-    "hash": "a8c37d658f22ae30",
-    "lastmod": "2026-12-08"
+    "hash": "e3a97e43acbcef4b",
+    "lastmod": "2026-12-30"
   },
   "/logo/jupiter": {
-    "hash": "78ec15c4dfebc920",
-    "lastmod": "2026-12-08"
+    "hash": "cb8508496b74e4e7",
+    "lastmod": "2026-12-30"
   },
   "/logo/kayak": {
     "hash": "097f4fda08520004",
     "lastmod": "2026-12-08"
+  },
+  "/logo/kfc": {
+    "hash": "e99c9e1aed11be3f",
+    "lastmod": "2026-12-30"
   },
   "/logo/kia": {
     "hash": "68d26db34b2f5e95",
@@ -1004,16 +1048,16 @@
     "lastmod": "2026-12-08"
   },
   "/logo/kraken": {
-    "hash": "7c8f881f1f5556b7",
-    "lastmod": "2026-12-08"
+    "hash": "b3ecf779d3af344c",
+    "lastmod": "2026-12-30"
   },
   "/logo/ktm": {
     "hash": "d60ae4ae5beef072",
     "lastmod": "2026-12-08"
   },
   "/logo/kucoin": {
-    "hash": "00b4dee69cb78c36",
-    "lastmod": "2026-12-08"
+    "hash": "f1f4537989b37e9c",
+    "lastmod": "2026-12-30"
   },
   "/logo/la-anonima": {
     "hash": "ea4c12783e39f75b",
@@ -1059,6 +1103,10 @@
     "hash": "64b514a8db7b5ccc",
     "lastmod": "2026-12-08"
   },
+  "/logo/lanus": {
+    "hash": "c5c345c21af39a8a",
+    "lastmod": "2026-12-30"
+  },
   "/logo/latam": {
     "hash": "8f9364b08f08f63c",
     "lastmod": "2026-12-08"
@@ -1068,16 +1116,16 @@
     "lastmod": "2026-12-08"
   },
   "/logo/ledger": {
-    "hash": "d041b0f24cd0ae70",
-    "lastmod": "2026-12-08"
+    "hash": "2d5000eaf270ef61",
+    "lastmod": "2026-12-30"
   },
   "/logo/lemon-cash": {
     "hash": "e98c51780d301981",
     "lastmod": "2026-12-30"
   },
   "/logo/lido": {
-    "hash": "2c75c55751c20bca",
-    "lastmod": "2026-12-08"
+    "hash": "5e9ad4eefd033978",
+    "lastmod": "2026-12-30"
   },
   "/logo/loginter": {
     "hash": "34454afa42791bcf",
@@ -1091,9 +1139,17 @@
     "hash": "bfd5d42f3eed860d",
     "lastmod": "2026-12-08"
   },
+  "/logo/luzu": {
+    "hash": "32cea0caa313bf92",
+    "lastmod": "2026-12-30"
+  },
   "/logo/makro": {
-    "hash": "231d0fc4e3d1ab61",
-    "lastmod": "2026-12-08"
+    "hash": "4ad0d728982c466e",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/manaos": {
+    "hash": "0287ae45de933de7",
+    "lastmod": "2026-12-30"
   },
   "/logo/mapfre": {
     "hash": "0d8f2414e1280cd8",
@@ -1148,8 +1204,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/metamask": {
-    "hash": "76dbbea2d21cbe9d",
-    "lastmod": "2026-12-08"
+    "hash": "24c75885b82bbd77",
+    "lastmod": "2026-12-30"
   },
   "/logo/metrogas": {
     "hash": "baf8a0df37f28cdf",
@@ -1172,8 +1228,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/minipay": {
-    "hash": "8fbd22d4687fb469",
-    "lastmod": "2026-12-08"
+    "hash": "a8a63fa57b597f64",
+    "lastmod": "2026-12-30"
   },
   "/logo/mitsubishi-motors": {
     "hash": "20e234df03df0114",
@@ -1188,8 +1244,8 @@
     "lastmod": "2026-12-30"
   },
   "/logo/molino-canuelas": {
-    "hash": "17915ef9fd91f989",
-    "lastmod": "2026-12-08"
+    "hash": "865c12629ae2f876",
+    "lastmod": "2026-12-30"
   },
   "/logo/molinos-rio-de-la-plata": {
     "hash": "b99d36296159b260",
@@ -1208,8 +1264,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/morpho": {
-    "hash": "a4f05463d862117f",
-    "lastmod": "2026-12-08"
+    "hash": "ead28ea93928fa7d",
+    "lastmod": "2026-12-30"
   },
   "/logo/mostaza": {
     "hash": "bbe9a81554804f88",
@@ -1224,8 +1280,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/naranja-x": {
-    "hash": "2ed6945b61c36d4e",
-    "lastmod": "2026-12-08"
+    "hash": "98cc0babfd887c48",
+    "lastmod": "2026-12-30"
   },
   "/logo/natura-cosmeticos": {
     "hash": "647975d44cc7b420",
@@ -1251,9 +1307,13 @@
     "hash": "2e91e8145b4f2c5e",
     "lastmod": "2026-12-08"
   },
+  "/logo/newells-old-boys": {
+    "hash": "3c2697819a5f40c7",
+    "lastmod": "2026-12-30"
+  },
   "/logo/nexo": {
-    "hash": "97dce057b9a3f9e8",
-    "lastmod": "2026-12-08"
+    "hash": "7dea77306ae47acb",
+    "lastmod": "2026-12-30"
   },
   "/logo/next-js": {
     "hash": "2a2a1fe3ae028019",
@@ -1296,8 +1356,16 @@
     "lastmod": "2026-12-08"
   },
   "/logo/okx": {
-    "hash": "d874bfdf580fa511",
-    "lastmod": "2026-12-08"
+    "hash": "4df0bb2d8cdf0c07",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/ole": {
+    "hash": "f49c409277a47a41",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/olga": {
+    "hash": "0e3e919205cc311f",
+    "lastmod": "2026-12-30"
   },
   "/logo/omint": {
     "hash": "2002996b09f72faf",
@@ -1368,8 +1436,8 @@
     "lastmod": "2026-12-30"
   },
   "/logo/peanut": {
-    "hash": "c47f864ff92beae4",
-    "lastmod": "2026-12-08"
+    "hash": "d6006e0e9c44e232",
+    "lastmod": "2026-12-30"
   },
   "/logo/pedidosya": {
     "hash": "5afae78881e559a7",
@@ -1396,24 +1464,28 @@
     "lastmod": "2026-12-08"
   },
   "/logo/phantom": {
-    "hash": "91f9f4224b09c104",
-    "lastmod": "2026-12-08"
+    "hash": "95aa3723e226d629",
+    "lastmod": "2026-12-30"
   },
   "/logo/pipore": {
     "hash": "293457f8d21cf0f6",
     "lastmod": "2026-12-08"
   },
   "/logo/plasma": {
-    "hash": "7d5de7024ad7c314",
-    "lastmod": "2026-12-08"
+    "hash": "bfeb033202c9a97b",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/playadito": {
+    "hash": "77f0a3c3b0b7bb4f",
+    "lastmod": "2026-12-30"
   },
   "/logo/pluspagos": {
     "hash": "2ab61795e38019d5",
     "lastmod": "2026-12-30"
   },
   "/logo/polymarket": {
-    "hash": "773ba07e649c5e05",
-    "lastmod": "2026-12-08"
+    "hash": "b978546705ec62be",
+    "lastmod": "2026-12-30"
   },
   "/logo/pomelo": {
     "hash": "a4eedd3f81a8bc06",
@@ -1464,7 +1536,7 @@
     "lastmod": "2026-12-08"
   },
   "/logo/racing-club": {
-    "hash": "7078550f769afbd5",
+    "hash": "933a01981a937c9e",
     "lastmod": "2026-12-30"
   },
   "/logo/radisson": {
@@ -1472,8 +1544,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/rainbow": {
-    "hash": "0ec0197fd99500d9",
-    "lastmod": "2026-12-08"
+    "hash": "9e4ee8095f58b7bc",
+    "lastmod": "2026-12-30"
   },
   "/logo/ram": {
     "hash": "f0e287fd72d64355",
@@ -1524,7 +1596,11 @@
     "lastmod": "2026-12-30"
   },
   "/logo/river-plate": {
-    "hash": "a71946cfd37315a6",
+    "hash": "64ac9bd84eb15f85",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/rosario-central": {
+    "hash": "df9c1523438b8306",
     "lastmod": "2026-12-30"
   },
   "/logo/roxom": {
@@ -1536,8 +1612,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/safe": {
-    "hash": "e261ad76ad7fd91d",
-    "lastmod": "2026-12-08"
+    "hash": "76becfc2f2b44ba0",
+    "lastmod": "2026-12-30"
   },
   "/logo/samsung": {
     "hash": "e3d1e4ba40f92777",
@@ -1548,7 +1624,7 @@
     "lastmod": "2026-12-08"
   },
   "/logo/san-lorenzo": {
-    "hash": "0166211980bc335f",
+    "hash": "6081145d49cd36ed",
     "lastmod": "2026-12-30"
   },
   "/logo/sancor-salud": {
@@ -1588,8 +1664,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/solana": {
-    "hash": "c2e440e6e7dc46d9",
-    "lastmod": "2026-12-08"
+    "hash": "138810c0f4fb9145",
+    "lastmod": "2026-12-30"
   },
   "/logo/sos-salud": {
     "hash": "6f40e2a097049de6",
@@ -1651,8 +1727,16 @@
     "hash": "083a32947d6c8296",
     "lastmod": "2026-12-08"
   },
+  "/logo/talleres": {
+    "hash": "0aec3590dcb325e2",
+    "lastmod": "2026-12-30"
+  },
   "/logo/tapi": {
     "hash": "8472f7cd6bf0b287",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/taragui": {
+    "hash": "48221d683c814e50",
     "lastmod": "2026-12-30"
   },
   "/logo/tecpetrol": {
@@ -1731,6 +1815,10 @@
     "hash": "989a1f63a1e6dfb3",
     "lastmod": "2026-12-30"
   },
+  "/logo/tyc-sports": {
+    "hash": "218d44e3a544d52d",
+    "lastmod": "2026-12-30"
+  },
   "/logo/typescript": {
     "hash": "ab0c423e5d3c4d6c",
     "lastmod": "2026-12-08"
@@ -1745,6 +1833,10 @@
   },
   "/logo/uba": {
     "hash": "280b78b282b20322",
+    "lastmod": "2026-12-30"
+  },
+  "/logo/uber": {
+    "hash": "1b78db0658aad9e3",
     "lastmod": "2026-12-30"
   },
   "/logo/uber-eats": {
@@ -1764,8 +1856,8 @@
     "lastmod": "2026-12-08"
   },
   "/logo/uniswap": {
-    "hash": "4a3a493626d4a8ce",
-    "lastmod": "2026-12-08"
+    "hash": "a89e55e0818335a3",
+    "lastmod": "2026-12-30"
   },
   "/logo/universidad-torcuato-di-tella": {
     "hash": "38cfc619b34dc7f2",
@@ -1786,6 +1878,10 @@
   "/logo/vea": {
     "hash": "ceb5e67931f79058",
     "lastmod": "2026-12-08"
+  },
+  "/logo/velez": {
+    "hash": "0dbed83d011c03a6",
+    "lastmod": "2026-12-30"
   },
   "/logo/vercel": {
     "hash": "0c9390764dab84a4",
@@ -1842,5 +1938,9 @@
   "/logo/zara": {
     "hash": "5adf9f072f114ef3",
     "lastmod": "2026-12-08"
+  },
+  "/logo/zonaprop": {
+    "hash": "409bf0c4c8db5bf9",
+    "lastmod": "2026-12-30"
   }
 }

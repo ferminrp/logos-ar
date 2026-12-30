@@ -6,7 +6,7 @@ Skills de UI y motion (emilkowalski/skills, en `.cursor/skills/`): usá emil-des
 
 ## Cursor Cloud specific instructions
 
-**Product**: Loguitos (Logos Argentina) — a catalog of Argentine brand logos/favicons across ~24 categories (banks, fintechs, retail, media, telecom, state entities, etc.) plus country flags, served with **Astro 7** on **Cloudflare Workers** (`@astrojs/cloudflare`). Live at https://loguitos.app. No database. Optional env: `PUBLIC_SITE_URL` (canonical host for SEO; defaults to `https://loguitos.app`).
+**Product**: Loguitos (Logos Argentina) — a catalog of Argentine brand logos/favicons across ~25 categories (banks, fintechs, retail, media, telecom, state entities, etc.) plus country flags, served with **Astro 7** on **Cloudflare Workers** (`@astrojs/cloudflare`). Live at https://loguitos.app. No database. Optional env: `PUBLIC_SITE_URL` (canonical host for SEO; defaults to `https://loguitos.app`).
 
 **Single service**: `pnpm dev` (Astro on port **4321**) or `pnpm start` (`wrangler dev` after build).
 

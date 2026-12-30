@@ -1634,5 +1634,101 @@
   "www.utdt.edu": {
     "logoUrl": "/logos/universidad-torcuato-di-tella.png",
     "logoSource": "hosted"
+  },
+  "www.uber.com": {
+    "logoUrl": "/logos/uber.png",
+    "logoSource": "hosted"
+  },
+  "web.didiglobal.com": {
+    "logoUrl": "/logos/didi.png",
+    "logoSource": "hosted"
+  },
+  "www.zonaprop.com.ar": {
+    "logoUrl": "/logos/zonaprop.png",
+    "logoSource": "hosted"
+  },
+  "www.argenprop.com": {
+    "logoUrl": "/logos/argenprop.png",
+    "logoSource": "hosted"
+  },
+  "www.globant.com": {
+    "logoUrl": "/logos/globant.png",
+    "logoSource": "hosted"
+  },
+  "www.ole.com.ar": {
+    "logoUrl": "/logos/ole.png",
+    "logoSource": "hosted"
+  },
+  "www.tycsports.com": {
+    "logoUrl": "/logos/tyc-sports.png",
+    "logoSource": "hosted"
+  },
+  "www.espn.com.ar": {
+    "logoUrl": "/logos/espn.png",
+    "logoSource": "hosted"
+  },
+  "luzutv.com.ar": {
+    "logoUrl": "/logos/luzu.png",
+    "logoSource": "hosted"
+  },
+  "olgaenvivo.com": {
+    "logoUrl": "/logos/olga.png",
+    "logoSource": "hosted"
+  },
+  "velez.com.ar": {
+    "logoUrl": "/logos/velez.png",
+    "logoSource": "hosted"
+  },
+  "estudiantesdelaplata.com": {
+    "logoUrl": "/logos/estudiantes.png",
+    "logoSource": "hosted"
+  },
+  "rosariocentral.com": {
+    "logoUrl": "/logos/rosario-central.png",
+    "logoSource": "hosted"
+  },
+  "www.newellsoldboys.com.ar": {
+    "logoUrl": "/logos/newells-old-boys.png",
+    "logoSource": "hosted"
+  },
+  "www.clubtalleres.com.ar": {
+    "logoUrl": "/logos/talleres.png",
+    "logoSource": "hosted"
+  },
+  "belgrano.com.ar": {
+    "logoUrl": "/logos/belgrano.png",
+    "logoSource": "hosted"
+  },
+  "cahuracan.com": {
+    "logoUrl": "/logos/huracan.png",
+    "logoSource": "hosted"
+  },
+  "clublanus.com": {
+    "logoUrl": "/logos/lanus.png",
+    "logoSource": "hosted"
+  },
+  "www.taragui.com": {
+    "logoUrl": "/logos/taragui.png",
+    "logoSource": "hosted"
+  },
+  "cooperativaliebig.com.ar": {
+    "logoUrl": "/logos/playadito.png",
+    "logoSource": "hosted"
+  },
+  "www.branca.com.ar": {
+    "logoUrl": "/logos/fernet-branca.png",
+    "logoSource": "hosted"
+  },
+  "www.manaosargentina.com.ar": {
+    "logoUrl": "/logos/manaos.png",
+    "logoSource": "hosted"
+  },
+  "www.kfc.com.ar": {
+    "logoUrl": "/logos/kfc.png",
+    "logoSource": "hosted"
+  },
+  "ar.freddo.com": {
+    "logoUrl": "/logos/freddo.png",
+    "logoSource": "hosted"
   }
 }

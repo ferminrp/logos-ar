@@ -1,6 +1,6 @@
 # Loguitos (Logos Argentina)
 
-Directorio de logos/favicons de marcas y entidades argentinas para uso rápido en proyectos web. El catálogo cubre unas 24 categorías (bancos, fintechs, crypto, retail, medios, telecomunicaciones, entes estatales, salud, energía, etc.) más banderas de países.
+Directorio de logos/favicons de marcas y entidades argentinas para uso rápido en proyectos web. El catálogo cubre unas 25 categorías (bancos, fintechs, crypto, retail, medios, telecomunicaciones, entes estatales, salud, energía, etc.) más banderas de países.
 
 La app permite:
 - buscar entidades por nombre o dominio,
