@@ -3,6 +3,7 @@ import {
   MCP_ENDPOINT_PATH,
   formatToolListMarkdown,
 } from "./mcp-docs-content.ts"
+import { WEBMCP_DOCS_INTRO, formatWebMcpToolListMarkdown } from "./webmcp-docs-content.ts"
 
 export const API_DOCS_BASE_API = "/api/logos"
 
@@ -162,6 +163,12 @@ ${MCP_DOCS_INTRO}
 Endpoint: \`${MCP_ENDPOINT_PATH}\` (alias \`/api/mcp\`). Discovery: \`/.well-known/mcp.json\`.
 
 ${formatToolListMarkdown()}
+
+## WebMCP en el navegador
+
+${WEBMCP_DOCS_INTRO}
+
+${formatWebMcpToolListMarkdown()}
 
 ## Cache
 
