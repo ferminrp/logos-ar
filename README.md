@@ -92,6 +92,12 @@ Las páginas `/logo/<slug>` con logo alojado en el catálogo incluyen su imagen 
 
 Cada página HTML tiene un gemelo Markdown prerenderizado: `/index.md`, `/categorias.md`, `/docs.md`, `/logo/<slug>.md`, `/categoria/<id>.md` y `/guia/<slug>.md` (servidos con `X-Robots-Tag: noindex`). La misma URL HTML devuelve Markdown si el request manda `Accept: text/markdown`; eso lo resuelve el wrapper del Worker (`lib/markdown-negotiation.ts`), porque las páginas prerenderizadas no pasan por el middleware de Astro. `llms.txt` enlaza a estas versiones.
 
+### WebMCP
+
+Todas las páginas registran herramientas para el agente del navegador (`lib/webmcp-tools.ts`): `search_logos`, `get_logo`, `list_categories`, `show_search_results` y `download_logo`. Los datos salen de `/mcp`, así que el script no carga el catálogo. `lib/webmcp-register.ts` usa `window.toolManager` (borrador actual) y, si no existe, `document.modelContext` (origin trial de Chrome y Edge).
+
+Para probarlo en local, activá `chrome://flags/#enable-webmcp-testing`. Para que funcione sin el flag en producción hace falta un token de origin trial en `lib/webmcp-origin-trial.ts`; los tokens vencen y hay que renovarlos.
+
 ### IndexNow
 
 Tras el deploy, el sitio expone la clave de verificación en la raíz (`public/<key>.txt`) y un workflow de GitHub notifica a IndexNow solo las URLs cuyo `<lastmod>` cambió respecto al sitemap anterior (cache en Actions).

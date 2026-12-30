@@ -29,6 +29,8 @@ Preconditions:
 - **Docs.** `GET /docs` includes heading **MCP público** and tool name `search_logos`.
 - **Optional bash parity.** `bash scripts/smoke-mcp.sh "$VERIFY_LOGUITOS_BASE_URL"` mirrors the RPC sequence against any running base URL.
 
+- **WebMCP.** Launch Chromium with `--enable-features=WebMCP`, open `/` and check that `await document.modelContext.getTools()` lists `search_logos`, `get_logo`, `list_categories`, `show_search_results` and `download_logo`. Without the feature or an origin trial token the page registers nothing.
+
 ## Gotchas
 
 - Local runs without `GA4_API_SECRET` still succeed; server-side `mcp_tool_call` GA4 posts are skipped when the secret is unset

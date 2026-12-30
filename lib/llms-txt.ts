@@ -1,5 +1,6 @@
 import { getSiteUrl } from '@/lib/site-url'
 import { TOOL_NAMES } from '@/lib/mcp/tools'
+import { WEBMCP_TOOL_SUMMARIES } from '@/lib/webmcp-docs-content'
 import { categories } from '@/lib/logos-data'
 import { getAllEntities } from '@/lib/entity-index'
 import { FLAGS_CATEGORY, flagsTotalCount } from '@/lib/flags-data'
@@ -23,6 +24,7 @@ export function buildLlmsTxt(siteUrl = getSiteUrl()): string {
     `- [API JSON](${siteUrl}/api/logos): catálogo completo con filtros \`q\`, \`domain\`, \`category\`, \`limit\` y \`offset\`. Ejemplo: \`${siteUrl}/api/logos?q=galicia\`.`,
     `- [Documentación de la API](${siteUrl}/docs.md): parámetros, ejemplos y formato de respuesta.`,
     `- [MCP](${siteUrl}/mcp): MCP público sin autenticación (streamable-http JSON-RPC: initialize, tools/list, tools/call). Tools: ${tools}. Discovery: ${siteUrl}/.well-known/mcp.json`,
+    `- WebMCP: cada página registra herramientas para el agente del navegador (${WEBMCP_TOOL_SUMMARIES.map((tool) => tool.name).join(', ')}).`,
     `- Imagen de un logo: \`${siteUrl}/logos/<slug>.png\` para las marcas alojadas en el catálogo (el campo \`catalog_logo_url\` de la API indica la URL exacta).`,
     `- Descarga con formato y tamaño: \`${siteUrl}/api/logo-download?domain=<dominio>&format=png|svg&size=256\`.`,
     '',

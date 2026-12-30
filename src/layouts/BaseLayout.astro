@@ -4,6 +4,7 @@ import { SiteNavbar } from '@/components/site-navbar'
 import { categoryNavItems } from '@/lib/category-nav'
 import { getSiteUrl } from '@/lib/site-url'
 import { HOME_DESCRIPTION } from '@/lib/site-brand'
+import { WEBMCP_ORIGIN_TRIAL_TOKENS } from '@/lib/webmcp-origin-trial'
 
 export interface Props {
   title: string
@@ -49,6 +50,9 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {WEBMCP_ORIGIN_TRIAL_TOKENS.map((token) => (
+      <meta http-equiv="origin-trial" content={token} />
+    ))}
     <title>{title}</title>
     {description ? <meta name="description" content={description} /> : null}
     <meta name="robots" content={robots} />
@@ -203,6 +207,13 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
           }
         })
       })()
+    </script>
+    <script>
+      import { pageHost } from '@/lib/webmcp-host'
+      import { registerWebMcpTools, type WebMcpScope } from '@/lib/webmcp-register'
+      import { createWebMcpTools } from '@/lib/webmcp-tools'
+
+      void registerWebMcpTools(window as unknown as WebMcpScope, createWebMcpTools(pageHost))
     </script>
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
     <script is:inline define:vars={{ gaMeasurementId }}>

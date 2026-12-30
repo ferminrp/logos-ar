@@ -17,6 +17,7 @@ import {
   getMcpEndpointUrl,
 } from "@/lib/mcp-docs-content"
 import { TOOL_DEFINITIONS } from "@/lib/mcp/tools"
+import { WEBMCP_DOCS_INTRO, WEBMCP_TOOL_SUMMARIES } from "@/lib/webmcp-docs-content"
 
 /** Renders `backtick` spans of a plain docs string as <code>. */
 function InlineCode({ text }: { text: string }) {
@@ -125,6 +126,18 @@ export default function DocsPage() {
                   <li key={step}>{step}</li>
                 ))}
               </ol>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="webmcp" className="mt-10 space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">WebMCP en el navegador</h2>
+        <p className="text-sm text-muted-foreground">{WEBMCP_DOCS_INTRO}</p>
+        <ul className="list-disc space-y-2 pl-6 text-sm text-muted-foreground">
+          {WEBMCP_TOOL_SUMMARIES.map((tool) => (
+            <li key={tool.name}>
+              <code>{tool.name}</code>: {tool.description}
             </li>
           ))}
         </ul>
