@@ -10,6 +10,7 @@ import {
   MIN_LOGO_PX,
   REDIRECT_BOT_WALL_HOST_FRAGMENTS,
   REDIRECT_BRAND_MISMATCH,
+  REDIRECT_SAME_BRAND_HOST,
   slugsAreKnownSimilar,
   slugsShareOfficialLogo,
 } from "./constants.ts"
@@ -262,7 +263,10 @@ export async function checkEntityLogo(
         const botWall = REDIRECT_BOT_WALL_HOST_FRAGMENTS.some((fragment) =>
           site.finalHost.includes(fragment),
         )
-        if (!sharedPortal && !botWall) {
+        const sameBrandHost = REDIRECT_SAME_BRAND_HOST[entity.domain.toLowerCase()]
+        const sameBrand =
+          sameBrandHost !== undefined && domainsEquivalent(site.finalHost, sameBrandHost)
+        if (!sharedPortal && !botWall && !sameBrand) {
           issues.push({
             code: "redirect-mismatch",
             message: `Dominio redirige a ${site.finalHost} (esperado ${expectedHost})`,

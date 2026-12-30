@@ -1,6 +1,6 @@
 {
-  "version": "22dd2d8e415a",
-  "totalItems": 400,
+  "version": "2094ca114026",
+  "totalItems": 429,
   "items": [
     {
       "name": "Banco de la Nación Argentina",
@@ -289,6 +289,17 @@
       "searchText": "bice www.bice.com.ar bice banco de inversion y comercio exterior"
     },
     {
+      "name": "ICBC Argentina",
+      "domain": "www.icbc.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.icbc.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.icbc.com.ar.ico",
+      "catalog_logo_url": "/logos/icbc.png",
+      "logo_source": "hosted",
+      "categoryId": "bancos",
+      "categoryName": "Bancos",
+      "searchText": "icbc argentina www.icbc.com.ar icbc icbc banco icbc"
+    },
+    {
       "name": "Ualá",
       "domain": "uala.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=uala.com.ar&sz=128",
@@ -334,14 +345,14 @@
     },
     {
       "name": "Personal Pay",
-      "domain": "www.personal.com.ar",
-      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personal.com.ar&sz=128",
-      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personal.com.ar.ico",
+      "domain": "www.personalpay.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personalpay.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personalpay.com.ar.ico",
       "catalog_logo_url": "/logos/personal-pay.png",
       "logo_source": "hosted",
       "categoryId": "fintechs",
       "categoryName": "Fintechs",
-      "searchText": "personal pay www.personal.com.ar personal-pay"
+      "searchText": "personal pay www.personalpay.com.ar personal-pay"
     },
     {
       "name": "Prex",
@@ -683,6 +694,72 @@
       "categoryId": "fintechs",
       "categoryName": "Fintechs",
       "searchText": "wallbit wallbit.io wallbit"
+    },
+    {
+      "name": "Visa",
+      "domain": "www.visa.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.visa.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.visa.com.ar.ico",
+      "catalog_logo_url": "/logos/visa.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "visa www.visa.com.ar visa tarjeta visa"
+    },
+    {
+      "name": "Mastercard",
+      "domain": "www.mastercard.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.mastercard.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.mastercard.com.ar.ico",
+      "catalog_logo_url": "/logos/mastercard.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "mastercard www.mastercard.com.ar mastercard master card tarjeta mastercard"
+    },
+    {
+      "name": "American Express",
+      "domain": "www.americanexpress.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.americanexpress.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.americanexpress.com.ico",
+      "catalog_logo_url": "/logos/american-express.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "american express www.americanexpress.com american-express amex"
+    },
+    {
+      "name": "Cabal",
+      "domain": "www.cabal.coop",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.cabal.coop&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.cabal.coop.ico",
+      "catalog_logo_url": "/logos/cabal.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "cabal www.cabal.coop cabal tarjeta cabal"
+    },
+    {
+      "name": "Cuenta DNI",
+      "domain": "cdni.bancoprovincia.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=cdni.bancoprovincia.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/cdni.bancoprovincia.com.ar.ico",
+      "catalog_logo_url": "/logos/cuenta-dni.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "cuenta dni cdni.bancoprovincia.com.ar cuenta-dni cuentadni cuenta dni banco provincia"
+    },
+    {
+      "name": "Getnet",
+      "domain": "www.getnet.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.getnet.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.getnet.com.ar.ico",
+      "catalog_logo_url": "/logos/getnet.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "getnet www.getnet.com.ar getnet getnet santander"
     },
     {
       "name": "Binance",
@@ -1851,6 +1928,39 @@
       "searchText": "incaa www.incaa.gob.ar incaa"
     },
     {
+      "name": "SUBE",
+      "domain": "www.sube.gob.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.sube.gob.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.sube.gob.ar.ico",
+      "catalog_logo_url": "/logos/sube.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "sube www.sube.gob.ar sube tarjeta sube"
+    },
+    {
+      "name": "Correo Argentino",
+      "domain": "www.correoargentino.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.correoargentino.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.correoargentino.com.ar.ico",
+      "catalog_logo_url": "/logos/correo-argentino.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "correo argentino www.correoargentino.com.ar correo-argentino correo oficial"
+    },
+    {
+      "name": "Argentina.gob.ar",
+      "domain": "www.argentina.gob.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.argentina.gob.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.argentina.gob.ar.ico",
+      "catalog_logo_url": "/logos/argentina-gob-ar.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "argentina.gob.ar www.argentina.gob.ar argentina-gob-ar gobierno argentino presidencia de la nacion"
+    },
+    {
       "name": "OSDE",
       "domain": "www.osde.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.osde.com.ar&sz=128",
@@ -2784,6 +2894,39 @@
       "categoryId": "telecomunicaciones",
       "categoryName": "Telecomunicaciones",
       "searchText": "starlink www.starlink.com starlink"
+    },
+    {
+      "name": "Personal",
+      "domain": "www.personal.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personal.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personal.com.ar.ico",
+      "catalog_logo_url": "/logos/personal.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "personal www.personal.com.ar personal telecom personal telecom"
+    },
+    {
+      "name": "Flow",
+      "domain": "www.flow.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.flow.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.flow.com.ar.ico",
+      "catalog_logo_url": "/logos/flow.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "flow www.flow.com.ar flow personal flow cablevision flow"
+    },
+    {
+      "name": "DirecTV",
+      "domain": "www.directv.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.directv.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.directv.com.ar.ico",
+      "catalog_logo_url": "/logos/directv.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "directv www.directv.com.ar directv directv argentina direct tv"
     },
     {
       "name": "Toyota",
@@ -4302,6 +4445,182 @@
       "categoryId": "energia",
       "categoryName": "Energía",
       "searchText": "tecpetrol tecpetrol.com tecpetrol"
+    },
+    {
+      "name": "Edesur",
+      "domain": "www.edesur.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.edesur.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.edesur.com.ar.ico",
+      "catalog_logo_url": "/logos/edesur.png",
+      "logo_source": "hosted",
+      "categoryId": "energia",
+      "categoryName": "Energía",
+      "searchText": "edesur www.edesur.com.ar edesur"
+    },
+    {
+      "name": "Naturgy",
+      "domain": "www.naturgy.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.naturgy.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.naturgy.com.ar.ico",
+      "catalog_logo_url": "/logos/naturgy.png",
+      "logo_source": "hosted",
+      "categoryId": "energia",
+      "categoryName": "Energía",
+      "searchText": "naturgy www.naturgy.com.ar naturgy naturgy ban gas natural fenosa"
+    },
+    {
+      "name": "AFA",
+      "domain": "www.afa.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.afa.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.afa.com.ar.ico",
+      "catalog_logo_url": "/logos/afa.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "afa www.afa.com.ar afa asociacion del futbol argentino seleccion argentina"
+    },
+    {
+      "name": "Boca Juniors",
+      "domain": "www.bocajuniors.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.bocajuniors.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.bocajuniors.com.ar.ico",
+      "catalog_logo_url": "/logos/boca-juniors.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "boca juniors www.bocajuniors.com.ar boca-juniors boca cabj escudo de boca"
+    },
+    {
+      "name": "River Plate",
+      "domain": "www.riverplate.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.riverplate.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.riverplate.com.ico",
+      "catalog_logo_url": "/logos/river-plate.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "river plate www.riverplate.com river-plate river carp escudo de river"
+    },
+    {
+      "name": "Racing Club",
+      "domain": "www.racingclub.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.racingclub.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.racingclub.com.ar.ico",
+      "catalog_logo_url": "/logos/racing-club.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "racing club www.racingclub.com.ar racing-club racing racing de avellaneda"
+    },
+    {
+      "name": "Independiente",
+      "domain": "www.clubaindependiente.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.clubaindependiente.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.clubaindependiente.com.ar.ico",
+      "catalog_logo_url": "/logos/independiente.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "independiente www.clubaindependiente.com.ar independiente cai independiente de avellaneda"
+    },
+    {
+      "name": "San Lorenzo",
+      "domain": "sanlorenzo.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=sanlorenzo.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/sanlorenzo.com.ar.ico",
+      "catalog_logo_url": "/logos/san-lorenzo.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "san lorenzo sanlorenzo.com.ar san-lorenzo san lorenzo de almagro casla"
+    },
+    {
+      "name": "UBA",
+      "domain": "www.uba.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.uba.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.uba.ar.ico",
+      "catalog_logo_url": "/logos/uba.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uba www.uba.ar uba universidad de buenos aires"
+    },
+    {
+      "name": "UTN",
+      "domain": "www.utn.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.utn.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.utn.edu.ar.ico",
+      "catalog_logo_url": "/logos/utn.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "utn www.utn.edu.ar utn universidad tecnologica nacional"
+    },
+    {
+      "name": "UNLP",
+      "domain": "unlp.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=unlp.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/unlp.edu.ar.ico",
+      "catalog_logo_url": "/logos/unlp.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "unlp unlp.edu.ar unlp universidad nacional de la plata"
+    },
+    {
+      "name": "UNC",
+      "domain": "www.unc.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.unc.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.unc.edu.ar.ico",
+      "catalog_logo_url": "/logos/unc.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "unc www.unc.edu.ar unc universidad nacional de cordoba"
+    },
+    {
+      "name": "UADE",
+      "domain": "www.uade.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.uade.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.uade.edu.ar.ico",
+      "catalog_logo_url": "/logos/uade.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uade www.uade.edu.ar uade universidad argentina de la empresa"
+    },
+    {
+      "name": "UCA",
+      "domain": "uca.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=uca.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/uca.edu.ar.ico",
+      "catalog_logo_url": "/logos/uca.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uca uca.edu.ar uca universidad catolica argentina"
+    },
+    {
+      "name": "ITBA",
+      "domain": "www.itba.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.itba.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.itba.edu.ar.ico",
+      "catalog_logo_url": "/logos/itba.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "itba www.itba.edu.ar itba instituto tecnologico de buenos aires"
+    },
+    {
+      "name": "Universidad Torcuato Di Tella",
+      "domain": "www.utdt.edu",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.utdt.edu&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.utdt.edu.ico",
+      "catalog_logo_url": "/logos/universidad-torcuato-di-tella.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "universidad torcuato di tella www.utdt.edu universidad-torcuato-di-tella di tella utdt"
     },
     {
       "name": "ComparaTasas",
