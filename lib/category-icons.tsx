@@ -48,6 +48,7 @@ export const categoryIcons: Record<string, LucideIcon> = {
   gastronomia: Bike,
   turismo: Plane,
   energia: Lightbulb,
+  "apps-y-portales": Smartphone,
   futbol: Trophy,
   universidades: GraduationCap,
   "indie-projects": Code,

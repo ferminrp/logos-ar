@@ -120,6 +120,9 @@
       "isotipo": true,
       "thumb": true
     },
+    "argenprop": {
+      "thumb": true
+    },
     "argentina-gob-ar": {
       "svg": true,
       "tone": "dark",
@@ -257,6 +260,7 @@
       "thumb": true
     },
     "banco-provincia": {
+      "zoom": 1.19,
       "isotipo": true,
       "thumb": true
     },
@@ -289,6 +293,10 @@
       "zoom": 1.45,
       "thumb": true
     },
+    "belgrano": {
+      "zoom": 1.08,
+      "thumb": true
+    },
     "belo": {
       "thumb": true
     },
@@ -313,14 +321,11 @@
       "thumb": true
     },
     "bitget": {
-      "zoom": 1.45,
       "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bitkey": {
-      "tone": "dark",
-      "zoom": 1.45,
       "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
@@ -353,6 +358,7 @@
       "thumbTone": "dark"
     },
     "bpn-banco-provincia-de-neuquen": {
+      "zoom": 1.19,
       "isotipo": true,
       "thumb": true
     },
@@ -605,6 +611,9 @@
       "zoom": 1.19,
       "thumb": true
     },
+    "didi": {
+      "thumb": true
+    },
     "directv": {
       "zoom": 1.33,
       "thumb": true
@@ -674,6 +683,13 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "espn": {
+      "thumb": true
+    },
+    "estudiantes": {
+      "zoom": 1.19,
+      "thumb": true
+    },
     "ethena": {
       "zoom": 1.19,
       "isotipo": true,
@@ -707,6 +723,12 @@
     "federacion-patronal-seguros": {
       "zoom": 1.19,
       "thumb": true
+    },
+    "fernet-branca": {
+      "tone": "dark",
+      "zoom": 1.19,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "fiat": {
       "zoom": 1.49,
@@ -747,6 +769,9 @@
       "isotipo": true,
       "thumb": true
     },
+    "freddo": {
+      "thumb": true
+    },
     "gasti": {
       "zoom": 1.45,
       "thumb": true
@@ -771,6 +796,13 @@
     "github": {
       "zoom": 1.45,
       "isotipo": true,
+      "thumb": true,
+      "thumbTone": "dark"
+    },
+    "globant": {
+      "svg": true,
+      "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -836,6 +868,11 @@
     },
     "hospital-italiano-de-buenos-aires": {
       "zoom": 1.45,
+      "thumb": true
+    },
+    "huracan": {
+      "svg": true,
+      "zoom": 1.23,
       "thumb": true
     },
     "hyatt": {
@@ -967,6 +1004,11 @@
       "isotipo": true,
       "thumb": true
     },
+    "kfc": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "kia": {
       "thumb": true
     },
@@ -1032,6 +1074,11 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "lanus": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "latam": {
       "tone": "dark",
       "zoom": 1.19,
@@ -1076,11 +1123,15 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "luzu": {
+      "thumb": true
+    },
     "makro": {
-      "tone": "dark",
-      "zoom": 1.45,
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
+    },
+    "manaos": {
+      "zoom": 1.21,
+      "thumb": true
     },
     "mapfre": {
       "zoom": 1.45,
@@ -1181,7 +1232,6 @@
       "thumbTone": "dark"
     },
     "minipay": {
-      "zoom": 1.23,
       "isotipo": true,
       "thumb": true
     },
@@ -1201,7 +1251,7 @@
       "thumb": true
     },
     "molino-canuelas": {
-      "zoom": 1.33,
+      "zoom": 1.19,
       "thumb": true
     },
     "mondelez": {
@@ -1271,6 +1321,10 @@
       "isotipo": true,
       "thumb": true
     },
+    "newells-old-boys": {
+      "zoom": 1.31,
+      "thumb": true
+    },
     "nexo": {
       "zoom": 1.45,
       "isotipo": true,
@@ -1331,11 +1385,15 @@
       "thumb": true
     },
     "okx": {
-      "tone": "dark",
-      "zoom": 1.45,
       "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "ole": {
+      "thumb": true
+    },
+    "olga": {
+      "thumb": true
     },
     "omint": {
       "tone": "dark",
@@ -1419,7 +1477,7 @@
       "thumb": true
     },
     "peanut": {
-      "zoom": 1.45,
+      "zoom": 1.19,
       "isotipo": true,
       "thumb": true
     },
@@ -1468,6 +1526,10 @@
       "tone": "dark",
       "zoom": 1.19,
       "isotipo": true,
+      "thumb": true
+    },
+    "playadito": {
+      "zoom": 1.19,
       "thumb": true
     },
     "pluspagos": {
@@ -1606,6 +1668,10 @@
     "river-plate": {
       "svg": true,
       "zoom": 1.19,
+      "thumb": true
+    },
+    "rosario-central": {
+      "zoom": 1.25,
       "thumb": true
     },
     "roxom": {
@@ -1759,9 +1825,17 @@
       "isotipo": true,
       "thumb": true
     },
+    "talleres": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "tapi": {
       "zoom": 1.45,
       "isotipo": true,
+      "thumb": true
+    },
+    "taragui": {
       "thumb": true
     },
     "tecpetrol": {
@@ -1853,6 +1927,11 @@
       "thumb": true,
       "thumbTone": "light"
     },
+    "tyc-sports": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "typescript": {
       "zoom": 1.45,
       "isotipo": true,
@@ -1868,6 +1947,9 @@
     },
     "uba": {
       "zoom": 1.33,
+      "thumb": true
+    },
+    "uber": {
       "thumb": true
     },
     "uca": {
@@ -1913,6 +1995,11 @@
     },
     "vea": {
       "zoom": 1.16,
+      "thumb": true
+    },
+    "velez": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "vercel": {
@@ -1991,6 +2078,11 @@
       "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "zonaprop": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
     }
   }
 }

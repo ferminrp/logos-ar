@@ -190,6 +190,31 @@
     "permanent": true
   },
   {
+    "source": "/logo/tyc",
+    "destination": "/logo/tyc-sports",
+    "permanent": true
+  },
+  {
+    "source": "/logos/tyc.png",
+    "destination": "/logos/tyc-sports.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/tyc.svg",
+    "destination": "/logos/tyc-sports.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/luzu-tv",
+    "destination": "/logo/luzu",
+    "permanent": true
+  },
+  {
+    "source": "/logos/luzu-tv.png",
+    "destination": "/logos/luzu.png",
+    "permanent": true
+  },
+  {
     "source": "/logo/heineken-313",
     "destination": "/logo/heineken",
     "permanent": true
@@ -337,6 +362,66 @@
   {
     "source": "/logos/racing.svg",
     "destination": "/logos/racing-club.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/velez-sarsfield",
+    "destination": "/logo/velez",
+    "permanent": true
+  },
+  {
+    "source": "/logos/velez-sarsfield.png",
+    "destination": "/logos/velez.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/velez-sarsfield.svg",
+    "destination": "/logos/velez.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/estudiantes-de-la-plata",
+    "destination": "/logo/estudiantes",
+    "permanent": true
+  },
+  {
+    "source": "/logos/estudiantes-de-la-plata.png",
+    "destination": "/logos/estudiantes.png",
+    "permanent": true
+  },
+  {
+    "source": "/logo/newells",
+    "destination": "/logo/newells-old-boys",
+    "permanent": true
+  },
+  {
+    "source": "/logos/newells.png",
+    "destination": "/logos/newells-old-boys.png",
+    "permanent": true
+  },
+  {
+    "source": "/logo/talleres-de-cordoba",
+    "destination": "/logo/talleres",
+    "permanent": true
+  },
+  {
+    "source": "/logos/talleres-de-cordoba.png",
+    "destination": "/logos/talleres.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/talleres-de-cordoba.svg",
+    "destination": "/logos/talleres.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/belgrano-de-cordoba",
+    "destination": "/logo/belgrano",
+    "permanent": true
+  },
+  {
+    "source": "/logos/belgrano-de-cordoba.png",
+    "destination": "/logos/belgrano.png",
     "permanent": true
   },
   {
