@@ -90,6 +90,21 @@
     "permanent": true
   },
   {
+    "source": "/logo/icbc-argentina",
+    "destination": "/logo/icbc",
+    "permanent": true
+  },
+  {
+    "source": "/logos/icbc-argentina.png",
+    "destination": "/logos/icbc.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/icbc-argentina.svg",
+    "destination": "/logos/icbc.svg",
+    "permanent": true
+  },
+  {
     "source": "/logo/uilo-bank-ex-wilobank",
     "destination": "/logo/uala",
     "permanent": true
@@ -117,6 +132,21 @@
   {
     "source": "/logos/nuez-app/isotipo.svg",
     "destination": "/logos/nuez/isotipo.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/amex",
+    "destination": "/logo/american-express",
+    "permanent": true
+  },
+  {
+    "source": "/logos/amex.png",
+    "destination": "/logos/american-express.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/amex.svg",
+    "destination": "/logos/american-express.svg",
     "permanent": true
   },
   {
@@ -262,6 +292,71 @@
   {
     "source": "/logos/pampa/isotipo.svg",
     "destination": "/logos/pampa-energia/isotipo.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/boca",
+    "destination": "/logo/boca-juniors",
+    "permanent": true
+  },
+  {
+    "source": "/logos/boca.png",
+    "destination": "/logos/boca-juniors.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/boca.svg",
+    "destination": "/logos/boca-juniors.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/river",
+    "destination": "/logo/river-plate",
+    "permanent": true
+  },
+  {
+    "source": "/logos/river.png",
+    "destination": "/logos/river-plate.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/river.svg",
+    "destination": "/logos/river-plate.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/racing",
+    "destination": "/logo/racing-club",
+    "permanent": true
+  },
+  {
+    "source": "/logos/racing.png",
+    "destination": "/logos/racing-club.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/racing.svg",
+    "destination": "/logos/racing-club.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/di-tella",
+    "destination": "/logo/universidad-torcuato-di-tella",
+    "permanent": true
+  },
+  {
+    "source": "/logos/di-tella.png",
+    "destination": "/logos/universidad-torcuato-di-tella.png",
+    "permanent": true
+  },
+  {
+    "source": "/logo/utdt",
+    "destination": "/logo/universidad-torcuato-di-tella",
+    "permanent": true
+  },
+  {
+    "source": "/logos/utdt.png",
+    "destination": "/logos/universidad-torcuato-di-tella.png",
     "permanent": true
   },
   {

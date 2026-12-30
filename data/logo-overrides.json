@@ -1303,7 +1303,7 @@
     "logoUrl": "/logos/osperyh.png",
     "logoSource": "hosted"
   },
-  "www.personal.com.ar": {
+  "www.personalpay.com.ar": {
     "logoUrl": "/logos/personal-pay.png",
     "logoSource": "hosted"
   },
@@ -1517,6 +1517,122 @@
   },
   "wallbit.io": {
     "logoUrl": "/logos/wallbit.png",
+    "logoSource": "hosted"
+  },
+  "www.visa.com.ar": {
+    "logoUrl": "/logos/visa.png",
+    "logoSource": "hosted"
+  },
+  "www.mastercard.com.ar": {
+    "logoUrl": "/logos/mastercard.png",
+    "logoSource": "hosted"
+  },
+  "www.americanexpress.com": {
+    "logoUrl": "/logos/american-express.png",
+    "logoSource": "hosted"
+  },
+  "www.cabal.coop": {
+    "logoUrl": "/logos/cabal.png",
+    "logoSource": "hosted"
+  },
+  "cdni.bancoprovincia.com.ar": {
+    "logoUrl": "/logos/cuenta-dni.png",
+    "logoSource": "hosted"
+  },
+  "www.getnet.com.ar": {
+    "logoUrl": "/logos/getnet.png",
+    "logoSource": "hosted"
+  },
+  "www.icbc.com.ar": {
+    "logoUrl": "/logos/icbc.png",
+    "logoSource": "hosted"
+  },
+  "www.personal.com.ar": {
+    "logoUrl": "/logos/personal.png",
+    "logoSource": "hosted"
+  },
+  "www.flow.com.ar": {
+    "logoUrl": "/logos/flow.png",
+    "logoSource": "hosted"
+  },
+  "www.directv.com.ar": {
+    "logoUrl": "/logos/directv.png",
+    "logoSource": "hosted"
+  },
+  "www.edesur.com.ar": {
+    "logoUrl": "/logos/edesur.png",
+    "logoSource": "hosted"
+  },
+  "www.naturgy.com.ar": {
+    "logoUrl": "/logos/naturgy.png",
+    "logoSource": "hosted"
+  },
+  "www.sube.gob.ar": {
+    "logoUrl": "/logos/sube.png",
+    "logoSource": "hosted"
+  },
+  "www.correoargentino.com.ar": {
+    "logoUrl": "/logos/correo-argentino.png",
+    "logoSource": "hosted"
+  },
+  "www.argentina.gob.ar": {
+    "logoUrl": "/logos/argentina-gob-ar.png",
+    "logoSource": "hosted"
+  },
+  "www.afa.com.ar": {
+    "logoUrl": "/logos/afa.png",
+    "logoSource": "hosted"
+  },
+  "www.bocajuniors.com.ar": {
+    "logoUrl": "/logos/boca-juniors.png",
+    "logoSource": "hosted"
+  },
+  "www.riverplate.com": {
+    "logoUrl": "/logos/river-plate.png",
+    "logoSource": "hosted"
+  },
+  "www.racingclub.com.ar": {
+    "logoUrl": "/logos/racing-club.png",
+    "logoSource": "hosted"
+  },
+  "www.clubaindependiente.com.ar": {
+    "logoUrl": "/logos/independiente.png",
+    "logoSource": "hosted"
+  },
+  "sanlorenzo.com.ar": {
+    "logoUrl": "/logos/san-lorenzo.png",
+    "logoSource": "hosted"
+  },
+  "www.uba.ar": {
+    "logoUrl": "/logos/uba.png",
+    "logoSource": "hosted"
+  },
+  "www.utn.edu.ar": {
+    "logoUrl": "/logos/utn.png",
+    "logoSource": "hosted"
+  },
+  "unlp.edu.ar": {
+    "logoUrl": "/logos/unlp.png",
+    "logoSource": "hosted"
+  },
+  "www.unc.edu.ar": {
+    "logoUrl": "/logos/unc.png",
+    "logoSource": "hosted"
+  },
+  "www.uade.edu.ar": {
+    "logoUrl": "/logos/uade.png",
+    "logoSource": "hosted"
+  },
+  "uca.edu.ar": {
+    "logoUrl": "/logos/uca.png",
+    "logoSource": "hosted"
+  },
+  "www.itba.edu.ar": {
+    "logoUrl": "/logos/itba.png",
+    "logoSource": "hosted"
+  },
+  "www.utdt.edu": {
+    "logoUrl": "/logos/universidad-torcuato-di-tella.png",
     "logoSource": "hosted"
   }
 }

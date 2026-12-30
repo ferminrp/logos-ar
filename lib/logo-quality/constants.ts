@@ -9,6 +9,18 @@ export const GENERIC_FAVICON_SHA256 = new Set<string>([
 
 export const REDIRECT_BRAND_MISMATCH: Record<string, string> = {}
 
+/**
+ * Domains that redirect to another host of the same brand owner (checked by hand).
+ * Only the declared target is accepted; any other destination still fails.
+ */
+export const REDIRECT_SAME_BRAND_HOST: Record<string, string> = {
+  "www.directv.com.ar": "directvla.com",
+  "www.flow.com.ar": "personal.com.ar",
+  "www.getnet.com.ar": "getnet.net",
+  "www.mastercard.com.ar": "mastercard.com",
+  "www.personalpay.com.ar": "personal.com.ar",
+}
+
 /** Hostnames seen when a site bot-wall blocks GitHub Actions (not a real brand redirect). */
 export const REDIRECT_BOT_WALL_HOST_FRAGMENTS = ["perfdrive.com", "incapsula.com"]
 
@@ -36,6 +48,26 @@ export const KNOWN_SIMILAR_LOGO_PAIRS: readonly {
     slugs: ["starlink", "topper"],
     reason:
       "Official Starlink orbital lockup vs official Topper T. Both are 1-ink black marks, so dHash is 0.",
+  },
+  {
+    slugs: ["uca", "topper"],
+    reason: "UCA seal vs Topper T. Both are 1-ink black marks on transparent, so dHash is 0.",
+  },
+  {
+    slugs: ["itba", "topper"],
+    reason: "ITBA wordmark vs Topper T. Both are 1-ink black marks on transparent, so dHash is 0.",
+  },
+  {
+    slugs: ["itba", "uca"],
+    reason: "ITBA wordmark vs UCA seal. Both are 1-ink black marks on transparent, so dHash is 0.",
+  },
+  {
+    slugs: ["uca", "starlink"],
+    reason: "UCA seal vs Starlink lockup. Both are 1-ink black marks on transparent, so dHash is 0.",
+  },
+  {
+    slugs: ["itba", "starlink"],
+    reason: "ITBA wordmark vs Starlink lockup. Both are 1-ink black marks on transparent, so dHash is 0.",
   },
 ]
 
