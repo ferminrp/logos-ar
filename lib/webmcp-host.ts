@@ -43,7 +43,8 @@ export const pageHost: WebMcpHost = {
     window.dispatchEvent(new Event('loguitos:navigation'))
     window.scrollTo({ top: 0 })
     const deadline = Date.now() + UI_TIMEOUT_MS
-    while (input.value !== query) {
+    // The box keeps the spaces the person typed; the search ignores them.
+    while (input.value.trim() !== query) {
       if (Date.now() > deadline) throw new Error('La página no llegó a mostrar la búsqueda.')
       await new Promise((resolve) => setTimeout(resolve, 30))
     }
