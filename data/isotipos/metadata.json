@@ -810,6 +810,17 @@
     "verified_official": true
   },
   {
+    "slug": "flow",
+    "source_url": "https://www.personal.com.ar/content/dam/teco-cms-ecosystem/assets/favicon-flow.svg",
+    "source_type": "official-site",
+    "kind": "iso",
+    "colors": [
+      "#21dbaa"
+    ],
+    "license_note": "marca registrada del titular; asset oficial, uso nominativo",
+    "verified_official": true
+  },
+  {
     "slug": "fluidkey",
     "source_url": "https://www.fluidkey.com/_next/static/media/logo-s.5dea92d2.svg",
     "source_type": "official-site",

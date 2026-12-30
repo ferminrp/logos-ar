@@ -28,6 +28,10 @@
     "aerolineas-argentinas": {
       "thumb": true
     },
+    "afa": {
+      "svg": true,
+      "thumb": true
+    },
     "agip": {
       "thumb": true
     },
@@ -57,6 +61,10 @@
     "america-tv": {
       "thumb": true
     },
+    "american-express": {
+      "svg": true,
+      "thumb": true
+    },
     "andreani": {
       "tone": "light",
       "thumb": true,
@@ -80,6 +88,12 @@
     },
     "arcor": {
       "thumb": true
+    },
+    "argentina-gob-ar": {
+      "svg": true,
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "arq": {
       "tone": "dark",
@@ -232,6 +246,10 @@
     "bmw": {
       "thumb": true
     },
+    "boca-juniors": {
+      "svg": true,
+      "thumb": true
+    },
     "bond-terminal": {
       "thumb": true
     },
@@ -268,6 +286,9 @@
       "thumb": true
     },
     "c5n": {
+      "thumb": true
+    },
+    "cabal": {
       "thumb": true
     },
     "cabify": {
@@ -383,6 +404,9 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "correo-argentino": {
+      "thumb": true
+    },
     "coto": {
       "thumb": true
     },
@@ -398,6 +422,9 @@
       "thumb": true
     },
     "crypto-com": {
+      "thumb": true
+    },
+    "cuenta-dni": {
       "thumb": true
     },
     "curve": {
@@ -417,6 +444,9 @@
       "thumb": true
     },
     "diario-uno": {
+      "thumb": true
+    },
+    "directv": {
       "thumb": true
     },
     "disco": {
@@ -446,6 +476,9 @@
       "thumb": true
     },
     "edenor": {
+      "thumb": true
+    },
+    "edesur": {
       "thumb": true
     },
     "el-cronista": {
@@ -500,6 +533,10 @@
     "fiwind": {
       "thumb": true
     },
+    "flow": {
+      "svg": true,
+      "thumb": true
+    },
     "fluidkey": {
       "thumb": true,
       "thumbTone": "dark"
@@ -524,6 +561,10 @@
     },
     "genomma-lab": {
       "tone": "dark",
+      "thumb": true
+    },
+    "getnet": {
+      "svg": true,
       "thumb": true
     },
     "github": {
@@ -590,6 +631,10 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "icbc": {
+      "svg": true,
+      "thumb": true
+    },
     "ieb-invertir-en-bolsa": {
       "thumb": true
     },
@@ -602,6 +647,9 @@
       "thumbTone": "dark"
     },
     "indec": {
+      "thumb": true
+    },
+    "independiente": {
       "thumb": true
     },
     "infleta": {
@@ -627,6 +675,11 @@
     },
     "isuzu": {
       "thumb": true
+    },
+    "itba": {
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "iveco": {
       "tone": "dark",
@@ -762,6 +815,10 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "mastercard": {
+      "svg": true,
+      "thumb": true
+    },
     "mcdonald-s": {
       "thumb": true
     },
@@ -854,6 +911,9 @@
       "thumb": true
     },
     "natura-cosmeticos": {
+      "thumb": true
+    },
+    "naturgy": {
       "thumb": true
     },
     "neon": {
@@ -991,6 +1051,10 @@
     "perfil": {
       "thumb": true
     },
+    "personal": {
+      "svg": true,
+      "thumb": true
+    },
     "personal-pay": {
       "thumb": true
     },
@@ -1057,6 +1121,10 @@
     "python": {
       "thumb": true
     },
+    "racing-club": {
+      "svg": true,
+      "thumb": true
+    },
     "radisson": {
       "thumb": true
     },
@@ -1101,6 +1169,10 @@
     "ripio": {
       "thumb": true
     },
+    "river-plate": {
+      "svg": true,
+      "thumb": true
+    },
     "roxom": {
       "thumb": true,
       "thumbTone": "light"
@@ -1123,6 +1195,10 @@
       "tone": "dark",
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "san-lorenzo": {
+      "svg": true,
+      "thumb": true
     },
     "sancor-salud": {
       "thumb": true
@@ -1178,6 +1254,9 @@
     "subaru": {
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "sube": {
+      "thumb": true
     },
     "supabase": {
       "thumb": true
@@ -1268,8 +1347,25 @@
     "typescript": {
       "thumb": true
     },
+    "uade": {
+      "thumb": true
+    },
     "uala": {
       "thumb": true
+    },
+    "uba": {
+      "thumb": true
+    },
+    "uca": {
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
+    },
+    "unc": {
+      "svg": true,
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "unilever": {
       "tone": "dark",
@@ -1279,7 +1375,16 @@
     "uniswap": {
       "thumb": true
     },
+    "universidad-torcuato-di-tella": {
+      "thumb": true
+    },
+    "unlp": {
+      "thumb": true
+    },
     "upstash": {
+      "thumb": true
+    },
+    "utn": {
       "thumb": true
     },
     "vea": {
@@ -1292,6 +1397,12 @@
     },
     "veta-capital": {
       "thumb": true
+    },
+    "visa": {
+      "svg": true,
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "vital": {
       "thumb": true
