@@ -89,6 +89,9 @@
     "arcor": {
       "thumb": true
     },
+    "argenprop": {
+      "thumb": true
+    },
     "argentina-gob-ar": {
       "svg": true,
       "tone": "dark",
@@ -213,6 +216,9 @@
     "beaudroit": {
       "thumb": true
     },
+    "belgrano": {
+      "thumb": true
+    },
     "belo": {
       "thumb": true
     },
@@ -235,7 +241,6 @@
       "thumbTone": "dark"
     },
     "bitkey": {
-      "tone": "dark",
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -446,6 +451,9 @@
     "diario-uno": {
       "thumb": true
     },
+    "didi": {
+      "thumb": true
+    },
     "directv": {
       "thumb": true
     },
@@ -498,6 +506,12 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "espn": {
+      "thumb": true
+    },
+    "estudiantes": {
+      "thumb": true
+    },
     "ethena": {
       "thumb": true
     },
@@ -522,6 +536,11 @@
     },
     "federacion-patronal-seguros": {
       "thumb": true
+    },
+    "fernet-branca": {
+      "tone": "dark",
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "fiat": {
       "thumb": true,
@@ -551,6 +570,9 @@
     "fravega": {
       "thumb": true
     },
+    "freddo": {
+      "thumb": true
+    },
     "gasti": {
       "thumb": true
     },
@@ -568,6 +590,12 @@
       "thumb": true
     },
     "github": {
+      "thumb": true,
+      "thumbTone": "dark"
+    },
+    "globant": {
+      "svg": true,
+      "tone": "dark",
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -616,6 +644,10 @@
       "thumbTone": "dark"
     },
     "hospital-italiano-de-buenos-aires": {
+      "thumb": true
+    },
+    "huracan": {
+      "svg": true,
       "thumb": true
     },
     "hyatt": {
@@ -712,6 +744,10 @@
     "kayak": {
       "thumb": true
     },
+    "kfc": {
+      "svg": true,
+      "thumb": true
+    },
     "kia": {
       "thumb": true
     },
@@ -761,6 +797,10 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "lanus": {
+      "svg": true,
+      "thumb": true
+    },
     "latam": {
       "tone": "dark",
       "thumb": true
@@ -792,10 +832,14 @@
       "thumb": true,
       "thumbTone": "dark"
     },
+    "luzu": {
+      "thumb": true
+    },
     "makro": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
+    },
+    "manaos": {
+      "thumb": true
     },
     "mapfre": {
       "thumb": true
@@ -930,6 +974,9 @@
     "new-balance": {
       "thumb": true
     },
+    "newells-old-boys": {
+      "thumb": true
+    },
     "nexo": {
       "thumb": true,
       "thumbTone": "dark"
@@ -974,9 +1021,14 @@
       "thumb": true
     },
     "okx": {
-      "tone": "dark",
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "ole": {
+      "thumb": true
+    },
+    "olga": {
+      "thumb": true
     },
     "omint": {
       "tone": "dark",
@@ -1072,6 +1124,9 @@
     },
     "plasma": {
       "tone": "dark",
+      "thumb": true
+    },
+    "playadito": {
       "thumb": true
     },
     "pluspagos": {
@@ -1171,6 +1226,9 @@
     },
     "river-plate": {
       "svg": true,
+      "thumb": true
+    },
+    "rosario-central": {
       "thumb": true
     },
     "roxom": {
@@ -1276,7 +1334,14 @@
     "tailwind": {
       "thumb": true
     },
+    "talleres": {
+      "svg": true,
+      "thumb": true
+    },
     "tapi": {
+      "thumb": true
+    },
+    "taragui": {
       "thumb": true
     },
     "tecpetrol": {
@@ -1344,6 +1409,10 @@
       "thumb": true,
       "thumbTone": "light"
     },
+    "tyc-sports": {
+      "svg": true,
+      "thumb": true
+    },
     "typescript": {
       "thumb": true
     },
@@ -1354,6 +1423,9 @@
       "thumb": true
     },
     "uba": {
+      "thumb": true
+    },
+    "uber": {
       "thumb": true
     },
     "uca": {
@@ -1388,6 +1460,10 @@
       "thumb": true
     },
     "vea": {
+      "thumb": true
+    },
+    "velez": {
+      "svg": true,
       "thumb": true
     },
     "vercel": {
@@ -1446,6 +1522,10 @@
       "tone": "dark",
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "zonaprop": {
+      "svg": true,
+      "thumb": true
     }
   }
 }
