@@ -20,7 +20,7 @@ export function GuidePageView({ slug }: { slug: string }) {
       <BreadcrumbJsonLd items={breadcrumbItems} />
       <Breadcrumbs items={breadcrumbItems} />
 
-      <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground">
+      <h1 className="text-3xl font-semibold tracking-tight text-foreground">
         {guide.title}
       </h1>
       <p className="mt-3 text-muted-foreground">{guide.description}</p>
@@ -28,7 +28,7 @@ export function GuidePageView({ slug }: { slug: string }) {
       <div className="mt-10 space-y-10">
         {guide.sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
               {section.heading}
             </h2>
             <div className="mt-3 space-y-3 text-muted-foreground">

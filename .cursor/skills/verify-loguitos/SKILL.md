@@ -108,7 +108,7 @@ Subcommands:
 
 Browser harness: Playwright Chromium against `VERIFY_LOGUITOS_BASE_URL` (or the launched instance). Stable handles:
 
-- Mobile search results: navigate to `/?q=galicia` at 390×844 (navbar and `main` both expose the same placeholder; prefer the URL or `main form` to avoid duplicate locators)
+- Mobile search results: navigate to `/?q=galicia` at 390×844 (or type in `main form`)
 - Results copy: text `Resultados para "galicia"` on `/?q=galicia` (after `data-search-pending` clears on `<html>`)
 - Entity page: `GET /logo/banco-galicia` shows heading `Logo Banco Galicia`
 - Docs: `GET /docs` shows `API de logos`
