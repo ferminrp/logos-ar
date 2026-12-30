@@ -65,7 +65,7 @@ export function EntityDetail({ entity, related, slug }: EntityDetailProps) {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <h1 className="font-serif text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Logo {entity.name}
         </h1>
         <LogoDownloadButtons
@@ -132,7 +132,7 @@ export function EntityDetail({ entity, related, slug }: EntityDetailProps) {
       </div>
 
       <section className="space-y-4">
-        <h2 className="font-serif text-lg font-medium tracking-tight text-foreground">URLs del logo</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">URLs del logo</h2>
 
         <div className="space-y-3">
           <div>
@@ -170,7 +170,7 @@ export function EntityDetail({ entity, related, slug }: EntityDetailProps) {
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-serif text-lg font-medium tracking-tight text-foreground">Comandos curl</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">Comandos curl</h2>
         <div className="space-y-3">
           <div>
             <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -206,7 +206,7 @@ export function EntityDetail({ entity, related, slug }: EntityDetailProps) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-serif text-lg font-medium tracking-tight text-foreground">Google Sheets</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">Google Sheets</h2>
         <p className="text-sm text-muted-foreground">
           Pegá esta fórmula en una celda para mostrar el logo:
         </p>
@@ -236,7 +236,7 @@ export function EntityDetail({ entity, related, slug }: EntityDetailProps) {
 
       {related.length > 0 && (
         <section>
-          <h2 className="font-serif mb-4 text-lg font-medium tracking-tight text-foreground">
+          <h2 className="mb-4 text-lg font-semibold tracking-tight text-foreground">
             Otros logos de {entity.categoryName}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

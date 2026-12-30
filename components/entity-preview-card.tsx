@@ -5,7 +5,6 @@ import type { EntityRecord } from "@/lib/entity-index"
 import {
   getLogoAssetInfo,
   logoThumbPath,
-  logoToneClassName,
 } from "@/lib/logo-assets"
 import { cn } from "@/lib/utils"
 
@@ -14,32 +13,33 @@ interface EntityPreviewCardProps {
 }
 
 export function EntityPreviewCard({ entity }: EntityPreviewCardProps) {
-  // 64px thumbnail (isotipo when there is one); remote favicons at 2x the 20px slot.
+  // 64px thumbnail (isotipo when there is one); remote favicons at 2x the 24px slot.
   const thumb = logoThumbPath(entity.slug)
   const src = thumb ?? getEntityLogoUrl(entity, 64)
-  const toneClassName = thumb
-    ? logoToneClassName(getLogoAssetInfo(entity.slug).thumbTone)
-    : ""
+  const darkTile = thumb !== null && getLogoAssetInfo(entity.slug).thumbTone === "light"
 
   return (
     <Link
       href={`/logo/${entity.slug}`}
-      className="group -my-1.5 flex items-center gap-2 py-1.5"
+      className="group -mx-2 -my-1.5 flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-card"
     >
-      <img
-        loading="lazy"
-        decoding="async"
-        src={src}
-        alt=""
-        width={20}
-        height={20}
+      <span
         className={cn(
-          "h-5 w-5 shrink-0 rounded object-contain",
-          toneClassName && "p-px",
-          toneClassName
+          "grid size-10 shrink-0 place-items-center rounded-[0.7rem]",
+          darkTile ? "magnet-logo--dark" : "bg-white"
         )}
-        referrerPolicy="no-referrer"
-      />
+      >
+        <img
+          loading="lazy"
+          decoding="async"
+          src={src}
+          alt=""
+          width={24}
+          height={24}
+          className="size-6 object-contain"
+          referrerPolicy="no-referrer"
+        />
+      </span>
       <h3 className="min-w-0 flex-1 truncate text-sm font-medium text-foreground group-hover:text-primary">
         {entity.name}
       </h3>

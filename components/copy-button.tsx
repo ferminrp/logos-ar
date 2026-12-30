@@ -10,6 +10,7 @@ interface CopyButtonProps {
   size?: "sm" | "default" | "touch"
   className?: string
   iconClassName?: string
+  doneClassName?: string
   /** Visible text. Without it the button is icon-only and `label` names it. */
   children?: ReactNode
 }
@@ -25,6 +26,7 @@ export function CopyButton({
   size = "sm",
   className,
   iconClassName = "h-4 w-4",
+  doneClassName = "text-primary",
   children,
 }: CopyButtonProps) {
   return (
@@ -38,7 +40,7 @@ export function CopyButton({
     >
       <Copy className={cn("copy-icon-idle shrink-0", iconClassName)} aria-hidden />
       <Check
-        className={cn("copy-icon-done shrink-0 text-primary", iconClassName)}
+        className={cn("copy-icon-done shrink-0", doneClassName, iconClassName)}
         aria-hidden
       />
       {children}
