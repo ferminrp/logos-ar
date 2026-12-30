@@ -35,7 +35,7 @@ export function CategoryPageView({ slug }: { slug: string }) {
       <ItemListJsonLd name={`Logos de ${category.name}`} items={itemListEntries} />
       <Breadcrumbs items={breadcrumbItems} />
 
-      <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground">
+      <h1 className="text-3xl font-semibold tracking-tight text-foreground">
         {seo.h1}
       </h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">

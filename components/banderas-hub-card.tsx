@@ -12,7 +12,7 @@ export function BanderasHubCard() {
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
           <Flag className="h-5 w-5" />
         </div>
-        <h2 className="font-serif text-lg font-medium tracking-tight text-foreground group-hover:text-primary">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground group-hover:text-primary">
           {FLAGS_CATEGORY.name}
         </h2>
       </div>

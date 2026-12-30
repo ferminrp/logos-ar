@@ -4,94 +4,98 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 :root {
-  /* Granola-inspired warm editorial palette */
-  --background: oklch(0.975 0.004 95);
-  --foreground: oklch(0.22 0.012 55);
+  /* Greens taken from the brand icon (public/icon.svg). */
+  --background: oklch(0.963 0.011 159);
+  --foreground: oklch(0.258 0.044 162);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.012 55);
+  --card-foreground: oklch(0.258 0.044 162);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.012 55);
-  /* L 0.50 keeps text links and default buttons at WCAG AA (>= 4.5:1) on the light surfaces. */
-  --primary: oklch(0.50 0.07 240);
-  --primary-foreground: oklch(0.99 0.002 95);
-  --secondary: oklch(0.95 0.012 85);
-  --secondary-foreground: oklch(0.28 0.015 55);
-  --muted: oklch(0.94 0.014 80);
-  --muted-foreground: oklch(0.52 0.015 55);
-  --accent: oklch(0.93 0.018 78);
-  --accent-foreground: oklch(0.28 0.02 55);
+  --popover-foreground: oklch(0.258 0.044 162);
+  --primary: oklch(0.392 0.084 159);
+  --primary-foreground: oklch(0.99 0.004 159);
+  --secondary: oklch(0.941 0.016 161);
+  --secondary-foreground: oklch(0.392 0.084 159);
+  --muted: oklch(0.941 0.016 161);
+  --muted-foreground: oklch(0.439 0.043 164);
+  --accent: oklch(0.925 0.028 158);
+  --accent-foreground: oklch(0.326 0.069 160);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.90 0.008 85);
-  --input: oklch(0.90 0.008 85);
-  --ring: oklch(0.50 0.07 240);
+  --border: oklch(0.901 0.021 161);
+  --input: oklch(0.901 0.021 161);
+  --ring: oklch(0.52 0.12 155);
   --chart-1: oklch(0.62 0.07 240);
   --chart-2: oklch(0.72 0.04 80);
   --chart-3: oklch(0.55 0.05 200);
   --chart-4: oklch(0.78 0.06 70);
   --chart-5: oklch(0.65 0.08 30);
   --radius: 1rem;
-  --sidebar: oklch(0.98 0.004 95);
-  --sidebar-foreground: oklch(0.22 0.012 55);
-  --sidebar-primary: oklch(0.62 0.07 240);
-  --sidebar-primary-foreground: oklch(0.99 0.002 95);
-  --sidebar-accent: oklch(0.94 0.014 80);
-  --sidebar-accent-foreground: oklch(0.28 0.015 55);
-  --sidebar-border: oklch(0.90 0.008 85);
-  --sidebar-ring: oklch(0.62 0.07 240);
-  --slot-muted: oklch(0.42 0.018 55);
-  --slot-border: oklch(0.64 0.010 85);
-  --logo-download-png: oklch(0.48 0.07 240);
-  --logo-download-png-hover: oklch(0.44 0.07 240);
-  --logo-download-png-foreground: oklch(0.99 0.002 95);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.258 0.044 162);
+  --sidebar-primary: oklch(0.392 0.084 159);
+  --sidebar-primary-foreground: oklch(0.99 0.004 159);
+  --sidebar-accent: oklch(0.941 0.016 161);
+  --sidebar-accent-foreground: oklch(0.326 0.069 160);
+  --sidebar-border: oklch(0.901 0.021 161);
+  --sidebar-ring: oklch(0.52 0.12 155);
+  --slot-muted: oklch(0.439 0.043 164);
+  --slot-border: oklch(0.621 0.043 165);
+  --logo-download-png: oklch(0.392 0.084 159);
+  --logo-download-png-hover: oklch(0.326 0.069 160);
+  --logo-download-png-foreground: oklch(0.99 0.004 159);
+  /* Magnet dock and its call to action: same in both themes. */
+  --dock: oklch(0.258 0.044 162);
+  --dock-foreground: oklch(0.99 0.004 159);
+  --dock-muted: oklch(0.83 0.04 162);
+  --dock-action: oklch(0.365 0.045 166);
+  --highlight: oklch(0.767 0.202 149);
+  --highlight-foreground: oklch(0.275 0.058 159);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.18 0.012 55);
-    --foreground: oklch(0.95 0.006 85);
-    --card: oklch(0.22 0.012 55);
-    --card-foreground: oklch(0.95 0.006 85);
-    --popover: oklch(0.22 0.012 55);
-    --popover-foreground: oklch(0.95 0.006 85);
-    --primary: oklch(0.72 0.07 240);
-    --primary-foreground: oklch(0.18 0.012 55);
-    --secondary: oklch(0.26 0.012 55);
-    --secondary-foreground: oklch(0.95 0.006 85);
-    --muted: oklch(0.28 0.012 55);
-    --muted-foreground: oklch(0.68 0.015 70);
-    --accent: oklch(0.30 0.02 70);
-    --accent-foreground: oklch(0.95 0.006 85);
+    --background: oklch(0.192 0.019 164);
+    --foreground: oklch(0.950 0.016 161);
+    --card: oklch(0.235 0.024 166);
+    --card-foreground: oklch(0.950 0.016 161);
+    --popover: oklch(0.235 0.024 166);
+    --popover-foreground: oklch(0.950 0.016 161);
+    --primary: oklch(0.767 0.202 149);
+    --primary-foreground: oklch(0.192 0.03 164);
+    --secondary: oklch(0.282 0.030 163);
+    --secondary-foreground: oklch(0.950 0.016 161);
+    --muted: oklch(0.282 0.030 163);
+    --muted-foreground: oklch(0.775 0.034 164);
+    --accent: oklch(0.32 0.04 163);
+    --accent-foreground: oklch(0.950 0.016 161);
     --destructive: oklch(0.6 0.2 25);
     --destructive-foreground: oklch(0.95 0 0);
-    --border: oklch(0.32 0.012 55);
-    --input: oklch(0.26 0.012 55);
-    --ring: oklch(0.72 0.07 240);
+    --border: oklch(0.352 0.035 163);
+    --input: oklch(0.282 0.030 163);
+    --ring: oklch(0.767 0.202 149);
     --chart-1: oklch(0.72 0.07 240);
     --chart-2: oklch(0.72 0.04 80);
     --chart-3: oklch(0.65 0.05 200);
     --chart-4: oklch(0.78 0.06 70);
     --chart-5: oklch(0.65 0.08 30);
-    --sidebar: oklch(0.22 0.012 55);
-    --sidebar-foreground: oklch(0.95 0.006 85);
-    --sidebar-primary: oklch(0.72 0.07 240);
-    --sidebar-primary-foreground: oklch(0.18 0.012 55);
-    --sidebar-accent: oklch(0.28 0.012 55);
-    --sidebar-accent-foreground: oklch(0.95 0.006 85);
-    --sidebar-border: oklch(0.32 0.012 55);
-    --sidebar-ring: oklch(0.72 0.07 240);
-    --slot-muted: oklch(0.72 0.015 70);
-    --slot-border: oklch(0.70 0.012 55);
-    --logo-download-png: oklch(0.48 0.07 240);
-    --logo-download-png-hover: oklch(0.44 0.07 240);
-    --logo-download-png-foreground: oklch(0.99 0.002 95);
+    --sidebar: oklch(0.235 0.024 166);
+    --sidebar-foreground: oklch(0.950 0.016 161);
+    --sidebar-primary: oklch(0.767 0.202 149);
+    --sidebar-primary-foreground: oklch(0.192 0.03 164);
+    --sidebar-accent: oklch(0.282 0.030 163);
+    --sidebar-accent-foreground: oklch(0.950 0.016 161);
+    --sidebar-border: oklch(0.352 0.035 163);
+    --sidebar-ring: oklch(0.767 0.202 149);
+    --slot-muted: oklch(0.775 0.034 164);
+    --slot-border: oklch(0.659 0.039 165);
+    --logo-download-png: oklch(0.767 0.202 149);
+    --logo-download-png-hover: oklch(0.82 0.19 149);
+    --logo-download-png-foreground: oklch(0.192 0.03 164);
   }
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, Cambria, 'Times New Roman',
-    Times, serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, 'Liberation Mono', 'Courier New', monospace;
   --color-background: var(--background);
@@ -130,6 +134,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-dock-muted: var(--dock-muted);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-slot-muted: var(--slot-muted);
   --color-slot-border: var(--slot-border);
   --color-logo-download-png: var(--logo-download-png);
@@ -164,6 +171,381 @@
    */
   [data-search-pending] [data-search-hide] {
     visibility: hidden;
+  }
+
+  /*
+   * Home "imán": logos float around the search box and fly to it when they match.
+   * lib/magnet-layout.ts decides the positions; motion is CSS transitions on
+   * transform/opacity so it can be retargeted mid-flight on every keystroke.
+   */
+  .magnet {
+    --stage: clamp(35rem, calc(100svh - 76px), 53.75rem);
+    --bar-rest: 62px;
+    --bar-active: 20px;
+    --magnet-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --magnet-land: cubic-bezier(0.3, 1.12, 0.4, 1);
+    position: relative;
+    height: var(--stage);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .magnet-sizer {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--stage);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .magnet-bar {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 1rem;
+    pointer-events: none;
+    transform: translateY(calc(var(--stage) / 2 - 50% + var(--bar-rest)));
+    transition: transform 520ms var(--magnet-out);
+  }
+
+  .magnet[data-active] .magnet-bar {
+    transform: translateY(var(--bar-active));
+  }
+
+  .magnet-title {
+    position: absolute;
+    bottom: 100%;
+    width: max-content;
+    max-width: min(40rem, calc(100% - 2rem));
+    margin-bottom: 26px;
+    text-align: center;
+    transition:
+      opacity 260ms ease,
+      transform 420ms var(--magnet-out);
+  }
+
+  .magnet[data-active] .magnet-title {
+    opacity: 0;
+    transform: scale(0.95);
+    transition-duration: 140ms, 420ms;
+  }
+
+  .magnet-field {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 35rem;
+    height: 4.25rem;
+    padding: 0 0.75rem 0 1.5rem;
+    border-radius: 9999px;
+    background: var(--card);
+    box-shadow: 0 18px 50px -18px oklch(0.392 0.084 159 / 0.4);
+    transition: box-shadow 180ms ease;
+  }
+
+  .magnet-field:focus-within {
+    box-shadow:
+      0 0 0 3px var(--ring),
+      0 18px 50px -18px oklch(0.392 0.084 159 / 0.4);
+  }
+
+  .magnet-chips {
+    pointer-events: auto;
+    display: flex;
+    gap: 0.5rem;
+    max-width: calc(100% + 2rem);
+    margin-top: 0.625rem;
+    /* Room for focus rings inside the scroller. */
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .magnet-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .magnet-chips {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  .magnet-press {
+    transition:
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .magnet-press:active {
+    transform: scale(0.97);
+  }
+
+  .magnet-press:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .magnet-tile {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 124px;
+    transform-origin: 0 0;
+    transform: translate(var(--x), var(--y)) scale(var(--s));
+    transition:
+      transform 480ms var(--magnet-out),
+      opacity 240ms ease,
+      visibility 480ms;
+  }
+
+  .magnet-tile[data-result] {
+    z-index: 3;
+    transition:
+      transform 640ms var(--magnet-land),
+      opacity 240ms ease,
+      visibility 0s;
+  }
+
+  .magnet[data-refining] .magnet-tile {
+    transition-duration: 280ms, 160ms, 0s;
+    transition-timing-function: var(--magnet-out), ease, ease;
+  }
+
+  .magnet-tile[data-still] {
+    transition: opacity 240ms ease;
+  }
+
+  @starting-style {
+    .magnet-tile {
+      opacity: 0;
+      transform: translate(var(--from-x), var(--from-y)) scale(var(--from-s));
+    }
+
+    .magnet[data-refining] .magnet-tile {
+    transition-duration: 280ms, 160ms, 0s;
+    transition-timing-function: var(--magnet-out), ease, ease;
+  }
+
+  .magnet-tile[data-still] {
+      transform: translate(var(--x), var(--y)) scale(var(--s));
+    }
+  }
+
+  .magnet-drift {
+    transition: transform 500ms var(--magnet-out);
+  }
+
+  .magnet-bob {
+    animation: magnet-bob 7s ease-in-out infinite;
+  }
+
+  .magnet[data-active] .magnet-bob {
+    animation: none;
+  }
+
+  @keyframes magnet-bob {
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  /* White in both themes: the catalog's logos are drawn for a light surface. */
+  .magnet-logo,
+  .magnet-dock__logo {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: white;
+  }
+
+  .magnet-logo {
+    width: 124px;
+    height: 124px;
+    border-radius: 24%;
+    cursor: pointer;
+    box-shadow: 0 10px 26px -14px oklch(0.258 0.044 162 / 0.4);
+    transition:
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 200ms ease;
+  }
+
+  .magnet-logo img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+  }
+
+  .magnet-logo--dark {
+    background: oklch(0.258 0.044 162);
+  }
+
+  .magnet-logo:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .magnet-logo[data-selected] {
+    box-shadow: 0 0 0 4px var(--highlight);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .magnet-logo:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+  }
+
+  .magnet-logo:active {
+    transform: scale(0.97);
+  }
+
+  .magnet-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-top: calc(8px * var(--label-scale));
+    overflow: hidden;
+    font-size: calc(0.875rem * var(--label-scale));
+    line-height: 1.3;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .magnet-tile[data-result] .magnet-label {
+    opacity: 1;
+  }
+
+  .magnet-dock {
+    position: fixed;
+    z-index: 30;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    width: min(50rem, calc(100% - 1.5rem));
+    max-height: calc(100svh - 2rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    border-radius: 1.75rem;
+    background: var(--dock);
+    color: var(--dock-foreground);
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.08),
+      0 30px 70px -20px oklch(0.258 0.044 162 / 0.6);
+    outline: none;
+    visibility: hidden;
+    transform: translate(-50%, 150%);
+    transition:
+      transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 220ms;
+  }
+
+  .magnet-dock[data-open] {
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition:
+      transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s;
+  }
+
+  @media (min-width: 640px) {
+    .magnet-dock {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .magnet-dock__logo {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.125rem;
+  }
+
+  .magnet-dock__logo img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+  }
+
+  .magnet-dock__action {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding-inline: 1rem;
+    border-radius: 9999px;
+    background: var(--dock-action);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .magnet-dock .magnet-press:focus-visible {
+    outline-color: var(--highlight);
+  }
+
+  /* `/?q=`: start at the results position instead of animating there on load. */
+  [data-search-pending] .magnet-bar {
+    transform: translateY(var(--bar-active));
+    transition: none;
+  }
+
+  [data-search-pending] .magnet-title {
+    opacity: 0;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .magnet-bar,
+    .magnet-drift,
+    .magnet-logo,
+    .magnet-press {
+      transition: none;
+    }
+
+    .magnet-title,
+    .magnet-tile,
+    .magnet-tile[data-result],
+    .magnet[data-refining] .magnet-tile {
+      transition: opacity 200ms ease;
+      transition-delay: 0ms !important;
+    }
+
+    .magnet-dock,
+    .magnet-dock[data-open] {
+      transition: none;
+    }
+
+    .magnet-bob {
+      animation: none;
+    }
+
+    .magnet-logo:hover,
+    .magnet-logo:active,
+    .magnet-press:active {
+      transform: none;
+    }
+
+    @starting-style {
+      .magnet-tile {
+        transform: translate(var(--x), var(--y)) scale(var(--s));
+      }
+    }
   }
 
   .brand-verify-slot__cta:focus-visible {
@@ -278,7 +660,7 @@
  * (tones come from data/logo-assets.json). Unlayered so they win over utilities.
  */
 .logo-ink-light {
-  background-color: oklch(0.26 0.012 55);
+  background-color: oklch(0.258 0.044 162);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -287,6 +669,6 @@
   }
 
   .logo-ink-dark {
-    background-color: oklch(0.95 0.006 85);
+    background-color: oklch(0.95 0.016 161);
   }
 }

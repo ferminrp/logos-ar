@@ -59,7 +59,7 @@ export function FaqSection({ limit }: FaqSectionProps) {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h2
           id="faq-heading"
-          className="font-serif mb-6 text-xl font-medium tracking-tight text-foreground"
+          className="mb-6 text-xl font-semibold tracking-tight text-foreground"
         >
           Preguntas frecuentes
         </h2>

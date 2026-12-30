@@ -26,9 +26,14 @@ import { cn } from "@/lib/utils"
 interface SiteNavbarProps {
   /** Resolved on the server so the catalog never ships in this island's bundle. */
   categories: { id: string; name: string }[]
+  /** The home has its own, bigger search box. */
+  isHome?: boolean
 }
 
-export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
+export function SiteNavbar({
+  categories: categoryNavItems,
+  isHome = false,
+}: SiteNavbarProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -75,7 +80,7 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
   }
 
   const navButtonClassName = cn(
-    "h-9 rounded-xl border border-border/80 bg-transparent px-4 text-foreground shadow-none",
+    "h-11 rounded-full bg-transparent px-4 text-[0.9375rem] text-foreground shadow-none",
     "hover:bg-muted hover:text-foreground",
     "focus-visible:ring-ring/40"
   )
@@ -97,7 +102,7 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
         aria-label="Buscar logos"
         placeholder="Buscar por nombre o dominio"
         className={cn(
-          "h-12 rounded-2xl border border-border bg-card pl-10 pr-4 text-base text-foreground placeholder:text-muted-foreground shadow-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 md:text-sm",
+          "h-12 rounded-full border border-border bg-card pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground shadow-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 md:text-sm",
           inputClassName
         )}
         value={searchValue}
@@ -107,13 +112,13 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
   )
 
   return (
-    <header className="bg-background">
-      <div className="mx-auto max-w-7xl px-4 pb-4 pt-4 sm:px-6 lg:px-8 lg:pb-7 lg:pt-5">
+    <header className="relative z-20 bg-background">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 lg:py-4">
         <div className="flex items-center justify-between gap-2 lg:hidden">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="font-serif shrink-0 text-xl font-medium leading-none tracking-tight text-foreground"
+            className="shrink-0 text-xl font-semibold leading-none tracking-tight text-foreground"
           >
             Loguitos
           </Link>
@@ -136,7 +141,7 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
                   type="button"
                   size="icon"
                   variant="ghost"
-                  className={cn(navButtonClassName, "w-9 shrink-0 px-0")}
+                  className={cn(navButtonClassName, "w-11 shrink-0 px-0")}
                   aria-label="Abrir menú"
                 >
                   <Menu className="h-4 w-4" />
@@ -198,14 +203,14 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
             <div className="min-w-0">
               <Link
                 href="/"
-                className="font-serif block truncate text-xl font-medium leading-none tracking-tight text-foreground sm:text-[1.7rem]"
+                className="block truncate text-xl font-semibold leading-none tracking-tight text-foreground sm:text-[1.7rem]"
               >
-                Loguitos.app
+                Loguitos
               </Link>
             </div>
           </div>
 
-          {searchForm(undefined, "sm:h-14 sm:pl-11")}
+          {isHome ? <div /> : searchForm(undefined, "sm:h-14 sm:pl-11")}
 
           <div className="flex flex-wrap items-center gap-2 lg:justify-self-end">
             <Button asChild size="sm" variant="ghost" className={navButtonClassName}>
@@ -218,7 +223,7 @@ export function SiteNavbar({ categories: categoryNavItems }: SiteNavbarProps) {
               asChild
               size="icon"
               variant="ghost"
-              className={cn(navButtonClassName, "w-9 px-0")}
+              className={cn(navButtonClassName, "w-11 px-0")}
             >
               <a
                 href="https://github.com/ferminrp/logos-ar"
