@@ -1,5 +1,5 @@
 {
-  "version": "1d2a5b397311",
+  "version": "dfa098ec57d3",
   "totalItems": 453,
   "items": [
     {
@@ -927,15 +927,15 @@
       "searchText": "bitkey bitkey.world bitkey"
     },
     {
-      "name": "Exactly",
-      "domain": "exactly.app",
-      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=exactly.app&sz=128",
-      "duck_domain": "https://icons.duckduckgo.com/ip3/exactly.app.ico",
-      "catalog_logo_url": "/logos/exactly.png",
+      "name": "Exa",
+      "domain": "exact.ly",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=exact.ly&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/exact.ly.ico",
+      "catalog_logo_url": "/logos/exa.png",
       "logo_source": "hosted",
       "categoryId": "crypto",
       "categoryName": "Crypto",
-      "searchText": "exactly exactly.app exactly"
+      "searchText": "exa exact.ly exa exactly exa app"
     },
     {
       "name": "Fluidkey",

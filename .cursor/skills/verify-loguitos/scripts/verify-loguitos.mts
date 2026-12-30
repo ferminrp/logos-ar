@@ -1126,6 +1126,22 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/nuez-app/isotipo.svg",
       "/logos/nuez/isotipo.svg",
     ),
+    checkPermanentRedirect("redirect-logo-exactly-alias", "/logo/exactly", "/logo/exa"),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-png",
+      "/logos/exactly.png",
+      "/logos/exa.png",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-svg",
+      "/logos/exactly.svg",
+      "/logos/exa.svg",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-isotipo",
+      "/logos/exactly/isotipo.svg",
+      "/logos/exa/isotipo.svg",
+    ),
     checkHostedCatalogAsset("hosted-logo-png", "/logos/mercado-pago.png", "png"),
     checkHostedCatalogAsset("hosted-logo-svg", "/logos/mercado-pago.svg", "svg"),
     checkHostedCatalogAsset(
@@ -1218,14 +1234,32 @@ async function doctor(): Promise<DoctorCheck[]> {
         throw new Error(`unexpected nuez.app title: ${title}`)
       }
     }),
-    check("logo-ledger-preview-tone", `${baseUrl}/logo/ledger`, (_res, body) => {
+    check("logo-starlink-preview-tone", `${baseUrl}/logo/starlink`, (_res, body) => {
       if (!hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
-        throw new Error("ledger preview missing logo-ink-dark (dark wordmark tile)")
+        throw new Error("starlink preview missing logo-ink-dark (dark wordmark tile)")
       }
     }),
-    check("logo-exactly-preview-tone", `${baseUrl}/logo/exactly`, (_res, body) => {
-      if (!hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
-        throw new Error("exactly preview missing logo-ink-dark (TONE_OVERRIDES)")
+    check("logo-ledger-preview-tone", `${baseUrl}/logo/ledger`, (_res, body) => {
+      if (hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
+        throw new Error("ledger preview must not use logo-ink-dark (opaque app-icon tile)")
+      }
+    }),
+    check("logo-exa-page", `${baseUrl}/logo/exa`, (_res, body) => {
+      if (!body.includes("Exa") || !body.includes("exact.ly")) {
+        throw new Error("Exa detail page missing name or domain exact.ly")
+      }
+      if (!body.includes("/logos/exa")) {
+        throw new Error("Exa detail page missing hosted /logos/exa asset")
+      }
+    }),
+    check("logo-cencosud-preview-tone", `${baseUrl}/logo/cencosud`, (_res, body) => {
+      if (!hostedMainPreviewHasToneClass(body, "logo-ink-light")) {
+        throw new Error("cencosud preview missing logo-ink-light (negative SVG)")
+      }
+    }),
+    check("logo-mercedes-benz-preview-tone", `${baseUrl}/logo/mercedes-benz`, (_res, body) => {
+      if (!hostedMainPreviewHasToneClass(body, "logo-ink-light")) {
+        throw new Error("mercedes-benz preview missing logo-ink-light (negative SVG)")
       }
     }),
     check("logo-belo-preview-tone", `${baseUrl}/logo/belo`, (_res, body) => {

@@ -47,7 +47,7 @@ export const KNOWN_SIMILAR_LOGO_PAIRS: readonly {
   {
     slugs: ["starlink", "topper"],
     reason:
-      "Official Starlink orbital lockup vs official Topper T. Both are 1-ink black marks, so dHash is 0.",
+      "Official Starlink wordmark (starlink.com logo_black.png) vs official Topper T. Both are 1-ink black marks on transparent, so dHash is 0.",
   },
   {
     slugs: ["uca", "topper"],
