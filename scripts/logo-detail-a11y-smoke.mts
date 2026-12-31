@@ -251,6 +251,11 @@ export async function runLogoDetailA11ySmoke(
         await page.goto(`${normalizedBase}/logo/${slug}`, {
           waitUntil: "domcontentloaded",
         })
+        // Button variants use transition-all; measuring mid-theme-swap reads
+        // interpolated colors and flakes under the 4.5:1 gate (#109 tokens).
+        await page.addStyleTag({
+          content: "*, *::before, *::after { transition: none !important; }",
+        })
         await setPageColorScheme(page, theme)
         await downloadControl(page, "Descargar PNG").waitFor({ timeout: 15000 })
         entry[theme] = await measureThemeMetrics(page)
