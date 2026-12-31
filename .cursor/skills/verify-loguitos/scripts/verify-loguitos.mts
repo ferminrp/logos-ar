@@ -914,6 +914,9 @@ async function doctor(): Promise<DoctorCheck[]> {
       if (!body.includes("Loguitos")) {
         throw new Error('missing "Loguitos" in HTML')
       }
+      if (!body.includes("Escribí la marca")) {
+        throw new Error('missing Imán home search tagline "Escribí la marca" (#109)')
+      }
     }),
     check("docs", `${baseUrl}/docs`, (_res, body) => {
       if (!body.includes("API de logos")) {
@@ -925,6 +928,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       if (!body.includes("search_logos")) {
         throw new Error("missing search_logos in MCP docs")
       }
+      if (!body.includes("WebMCP en el navegador")) {
+        throw new Error("missing WebMCP docs section (#111)")
+      }
+      if (!body.includes("download_logo")) {
+        throw new Error("missing download_logo in WebMCP docs (#111)")
+      }
     }),
     check("llms-txt", `${baseUrl}/llms.txt`, (_res, body) => {
       if (!body.includes("/mcp")) {
@@ -932,6 +941,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       }
       if (!body.includes("search_logos")) {
         throw new Error("llms.txt missing search_logos tool name")
+      }
+      if (!body.includes("WebMCP")) {
+        throw new Error("llms.txt missing WebMCP tool summary (#111)")
+      }
+      if (!body.includes("download_logo")) {
+        throw new Error("llms.txt missing download_logo WebMCP tool (#111)")
       }
     }),
     check("mcp-well-known-json", `${baseUrl}/.well-known/mcp.json`),
@@ -1142,6 +1157,23 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/exactly/isotipo.svg",
       "/logos/exa/isotipo.svg",
     ),
+    checkPermanentRedirect("redirect-logo-boca", "/logo/boca", "/logo/boca-juniors"),
+    checkPermanentRedirect("redirect-logo-river", "/logo/river", "/logo/river-plate"),
+    checkPermanentRedirect(
+      "redirect-logo-amex",
+      "/logo/amex",
+      "/logo/american-express",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-icbc-argentina",
+      "/logo/icbc-argentina",
+      "/logo/icbc",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-boca-png",
+      "/logos/boca.png",
+      "/logos/boca-juniors.png",
+    ),
     checkHostedCatalogAsset("hosted-logo-png", "/logos/mercado-pago.png", "png"),
     checkHostedCatalogAsset("hosted-logo-svg", "/logos/mercado-pago.svg", "svg"),
     checkHostedCatalogAsset(
@@ -1188,6 +1220,16 @@ async function doctor(): Promise<DoctorCheck[]> {
     checkHostedCatalogAsset(
       "hosted-isotipo-wallbit",
       "/logos/wallbit/isotipo.svg",
+      "isotipo",
+    ),
+    checkHostedCatalogAsset(
+      "hosted-logo-boca-juniors",
+      "/logos/boca-juniors.png",
+      "png",
+    ),
+    checkHostedCatalogAsset(
+      "hosted-isotipo-flow",
+      "/logos/flow/isotipo.svg",
       "isotipo",
     ),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
@@ -1293,6 +1335,8 @@ async function doctor(): Promise<DoctorCheck[]> {
       "molino-canuelas",
     ),
     checkApiSearchSlug("api-alias-nuez-app", "nuez app", "nuez"),
+    checkApiSearchSlug("api-alias-boca", "boca", "boca-juniors"),
+    checkApiSearchSlug("api-alias-river", "river", "river-plate"),
     checkApiSearchSlug("api-belo", "belo", "belo"),
     checkApiSearchSlug("api-cresium", "cresium", "cresium"),
     checkApiSearchSlug("api-wallbit", "wallbit", "wallbit"),
