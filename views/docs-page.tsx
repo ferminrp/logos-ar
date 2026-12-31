@@ -17,6 +17,7 @@ import {
   getMcpEndpointUrl,
 } from "@/lib/mcp-docs-content"
 import { TOOL_DEFINITIONS } from "@/lib/mcp/tools"
+import { WEBMCP_DOCS_INTRO, WEBMCP_TOOL_SUMMARIES } from "@/lib/webmcp-docs-content"
 
 /** Renders `backtick` spans of a plain docs string as <code>. */
 function InlineCode({ text }: { text: string }) {
@@ -32,21 +33,21 @@ function InlineCode({ text }: { text: string }) {
 export default function DocsPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground">API de logos</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-foreground">API de logos</h1>
       <p className="mt-3 text-muted-foreground">{API_DOCS_INTRO}</p>
       <div className="mt-4">
         <DocsCopyMarkdownButton />
       </div>
 
       <section className="mt-8 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">Endpoint</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">Endpoint</h2>
         <p className="text-sm text-muted-foreground">
           <code>GET {API_DOCS_BASE_API}</code>
         </p>
       </section>
 
       <section className="mt-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">Query params</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">Query params</h2>
         <ul className="list-disc space-y-2 pl-6 text-sm text-muted-foreground">
           {API_DOCS_QUERY_PARAMS.map((item) => (
             <li key={item.param}>
@@ -71,12 +72,12 @@ export default function DocsPage() {
       </section>
 
       <section className="mt-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">Ejemplos</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">Ejemplos</h2>
         <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">{API_DOCS_EXAMPLES}</pre>
       </section>
 
       <section className="mt-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">Respuesta</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">Respuesta</h2>
         <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">{API_DOCS_RESPONSE_EXAMPLE}</pre>
         <ul className="list-disc space-y-2 pl-6 text-sm text-muted-foreground">
           {API_DOCS_FIELD_NOTES.map((note) => (
@@ -93,7 +94,7 @@ export default function DocsPage() {
       </section>
 
       <section className="mt-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">
           Descarga de un logo
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -102,7 +103,7 @@ export default function DocsPage() {
       </section>
 
       <section id="mcp" className="mt-10 space-y-3 scroll-mt-24">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">MCP público</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">MCP público</h2>
         <p className="text-sm text-muted-foreground">{MCP_DOCS_INTRO}</p>
         <p className="text-sm text-muted-foreground">
           Endpoint: <code>{getMcpEndpointUrl()}</code> (alias <code>{MCP_ENDPOINT_PATH}</code> y{" "}
@@ -130,8 +131,20 @@ export default function DocsPage() {
         </ul>
       </section>
 
+      <section id="webmcp" className="mt-10 space-y-3 scroll-mt-24">
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">WebMCP en el navegador</h2>
+        <p className="text-sm text-muted-foreground">{WEBMCP_DOCS_INTRO}</p>
+        <ul className="list-disc space-y-2 pl-6 text-sm text-muted-foreground">
+          {WEBMCP_TOOL_SUMMARIES.map((tool) => (
+            <li key={tool.name}>
+              <code>{tool.name}</code>: {tool.description}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mt-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">Cache</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground">Cache</h2>
         <ul className="list-disc space-y-2 pl-6 text-sm text-muted-foreground">
           {API_DOCS_CACHE_ITEMS.map((item) => (
             <li key={"text" in item ? item.text : item.prefix}>

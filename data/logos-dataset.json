@@ -1,6 +1,6 @@
 {
-  "version": "22dd2d8e415a",
-  "totalItems": 400,
+  "version": "dfa098ec57d3",
+  "totalItems": 453,
   "items": [
     {
       "name": "Banco de la Nación Argentina",
@@ -289,6 +289,17 @@
       "searchText": "bice www.bice.com.ar bice banco de inversion y comercio exterior"
     },
     {
+      "name": "ICBC Argentina",
+      "domain": "www.icbc.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.icbc.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.icbc.com.ar.ico",
+      "catalog_logo_url": "/logos/icbc.png",
+      "logo_source": "hosted",
+      "categoryId": "bancos",
+      "categoryName": "Bancos",
+      "searchText": "icbc argentina www.icbc.com.ar icbc icbc banco icbc"
+    },
+    {
       "name": "Ualá",
       "domain": "uala.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=uala.com.ar&sz=128",
@@ -334,14 +345,14 @@
     },
     {
       "name": "Personal Pay",
-      "domain": "www.personal.com.ar",
-      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personal.com.ar&sz=128",
-      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personal.com.ar.ico",
+      "domain": "www.personalpay.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personalpay.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personalpay.com.ar.ico",
       "catalog_logo_url": "/logos/personal-pay.png",
       "logo_source": "hosted",
       "categoryId": "fintechs",
       "categoryName": "Fintechs",
-      "searchText": "personal pay www.personal.com.ar personal-pay"
+      "searchText": "personal pay www.personalpay.com.ar personal-pay"
     },
     {
       "name": "Prex",
@@ -685,6 +696,72 @@
       "searchText": "wallbit wallbit.io wallbit"
     },
     {
+      "name": "Visa",
+      "domain": "www.visa.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.visa.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.visa.com.ar.ico",
+      "catalog_logo_url": "/logos/visa.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "visa www.visa.com.ar visa tarjeta visa"
+    },
+    {
+      "name": "Mastercard",
+      "domain": "www.mastercard.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.mastercard.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.mastercard.com.ar.ico",
+      "catalog_logo_url": "/logos/mastercard.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "mastercard www.mastercard.com.ar mastercard master card tarjeta mastercard"
+    },
+    {
+      "name": "American Express",
+      "domain": "www.americanexpress.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.americanexpress.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.americanexpress.com.ico",
+      "catalog_logo_url": "/logos/american-express.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "american express www.americanexpress.com american-express amex"
+    },
+    {
+      "name": "Cabal",
+      "domain": "www.cabal.coop",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.cabal.coop&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.cabal.coop.ico",
+      "catalog_logo_url": "/logos/cabal.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "cabal www.cabal.coop cabal tarjeta cabal"
+    },
+    {
+      "name": "Cuenta DNI",
+      "domain": "cdni.bancoprovincia.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=cdni.bancoprovincia.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/cdni.bancoprovincia.com.ar.ico",
+      "catalog_logo_url": "/logos/cuenta-dni.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "cuenta dni cdni.bancoprovincia.com.ar cuenta-dni cuentadni cuenta dni banco provincia"
+    },
+    {
+      "name": "Getnet",
+      "domain": "www.getnet.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.getnet.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.getnet.com.ar.ico",
+      "catalog_logo_url": "/logos/getnet.png",
+      "logo_source": "hosted",
+      "categoryId": "fintechs",
+      "categoryName": "Fintechs",
+      "searchText": "getnet www.getnet.com.ar getnet getnet santander"
+    },
+    {
       "name": "Binance",
       "domain": "binance.com",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=binance.com&sz=128",
@@ -850,15 +927,15 @@
       "searchText": "bitkey bitkey.world bitkey"
     },
     {
-      "name": "Exactly",
-      "domain": "exactly.app",
-      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=exactly.app&sz=128",
-      "duck_domain": "https://icons.duckduckgo.com/ip3/exactly.app.ico",
-      "catalog_logo_url": "/logos/exactly.png",
+      "name": "Exa",
+      "domain": "exact.ly",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=exact.ly&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/exact.ly.ico",
+      "catalog_logo_url": "/logos/exa.png",
       "logo_source": "hosted",
       "categoryId": "crypto",
       "categoryName": "Crypto",
-      "searchText": "exactly exactly.app exactly"
+      "searchText": "exa exact.ly exa exactly exa app"
     },
     {
       "name": "Fluidkey",
@@ -1851,6 +1928,39 @@
       "searchText": "incaa www.incaa.gob.ar incaa"
     },
     {
+      "name": "SUBE",
+      "domain": "www.sube.gob.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.sube.gob.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.sube.gob.ar.ico",
+      "catalog_logo_url": "/logos/sube.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "sube www.sube.gob.ar sube tarjeta sube"
+    },
+    {
+      "name": "Correo Argentino",
+      "domain": "www.correoargentino.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.correoargentino.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.correoargentino.com.ar.ico",
+      "catalog_logo_url": "/logos/correo-argentino.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "correo argentino www.correoargentino.com.ar correo-argentino correo oficial"
+    },
+    {
+      "name": "Argentina.gob.ar",
+      "domain": "www.argentina.gob.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.argentina.gob.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.argentina.gob.ar.ico",
+      "catalog_logo_url": "/logos/argentina-gob-ar.png",
+      "logo_source": "hosted",
+      "categoryId": "entes-estatales",
+      "categoryName": "Entes estatales",
+      "searchText": "argentina.gob.ar www.argentina.gob.ar argentina-gob-ar gobierno argentino presidencia de la nacion"
+    },
+    {
       "name": "OSDE",
       "domain": "www.osde.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.osde.com.ar&sz=128",
@@ -2709,6 +2819,61 @@
       "searchText": "sla slatv.live sla"
     },
     {
+      "name": "Olé",
+      "domain": "www.ole.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.ole.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.ole.com.ar.ico",
+      "catalog_logo_url": "/logos/ole.png",
+      "logo_source": "hosted",
+      "categoryId": "medios",
+      "categoryName": "Medios",
+      "searchText": "ole www.ole.com.ar ole diario ole diario deportivo ole"
+    },
+    {
+      "name": "TyC Sports",
+      "domain": "www.tycsports.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.tycsports.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.tycsports.com.ico",
+      "catalog_logo_url": "/logos/tyc-sports.png",
+      "logo_source": "hosted",
+      "categoryId": "medios",
+      "categoryName": "Medios",
+      "searchText": "tyc sports www.tycsports.com tyc-sports tyc"
+    },
+    {
+      "name": "ESPN",
+      "domain": "www.espn.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.espn.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.espn.com.ar.ico",
+      "catalog_logo_url": "/logos/espn.png",
+      "logo_source": "hosted",
+      "categoryId": "medios",
+      "categoryName": "Medios",
+      "searchText": "espn www.espn.com.ar espn espn argentina"
+    },
+    {
+      "name": "Luzu TV",
+      "domain": "luzutv.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=luzutv.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/luzutv.com.ar.ico",
+      "catalog_logo_url": "/logos/luzu.png",
+      "logo_source": "hosted",
+      "categoryId": "medios",
+      "categoryName": "Medios",
+      "searchText": "luzu tv luzutv.com.ar luzu luzu"
+    },
+    {
+      "name": "Olga",
+      "domain": "olgaenvivo.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=olgaenvivo.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/olgaenvivo.com.ico",
+      "catalog_logo_url": "/logos/olga.png",
+      "logo_source": "hosted",
+      "categoryId": "medios",
+      "categoryName": "Medios",
+      "searchText": "olga olgaenvivo.com olga olga en vivo olga streaming"
+    },
+    {
       "name": "Claro Argentina",
       "domain": "www.claro.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.claro.com.ar&sz=128",
@@ -2784,6 +2949,39 @@
       "categoryId": "telecomunicaciones",
       "categoryName": "Telecomunicaciones",
       "searchText": "starlink www.starlink.com starlink"
+    },
+    {
+      "name": "Personal",
+      "domain": "www.personal.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.personal.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.personal.com.ar.ico",
+      "catalog_logo_url": "/logos/personal.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "personal www.personal.com.ar personal telecom personal telecom"
+    },
+    {
+      "name": "Flow",
+      "domain": "www.flow.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.flow.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.flow.com.ar.ico",
+      "catalog_logo_url": "/logos/flow.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "flow www.flow.com.ar flow personal flow cablevision flow"
+    },
+    {
+      "name": "DirecTV",
+      "domain": "www.directv.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.directv.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.directv.com.ar.ico",
+      "catalog_logo_url": "/logos/directv.png",
+      "logo_source": "hosted",
+      "categoryId": "telecomunicaciones",
+      "categoryName": "Telecomunicaciones",
+      "searchText": "directv www.directv.com.ar directv directv argentina direct tv"
     },
     {
       "name": "Toyota",
@@ -3523,6 +3721,50 @@
       "searchText": "cagnoli cagnoli.com cagnoli"
     },
     {
+      "name": "Taragüí",
+      "domain": "www.taragui.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.taragui.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.taragui.com.ico",
+      "catalog_logo_url": "/logos/taragui.png",
+      "logo_source": "hosted",
+      "categoryId": "alimentos",
+      "categoryName": "Alimentos y bebidas",
+      "searchText": "taragui www.taragui.com taragui yerba taragui"
+    },
+    {
+      "name": "Playadito",
+      "domain": "cooperativaliebig.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=cooperativaliebig.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/cooperativaliebig.com.ar.ico",
+      "catalog_logo_url": "/logos/playadito.png",
+      "logo_source": "hosted",
+      "categoryId": "alimentos",
+      "categoryName": "Alimentos y bebidas",
+      "searchText": "playadito cooperativaliebig.com.ar playadito yerba playadito cooperativa liebig"
+    },
+    {
+      "name": "Fernet Branca",
+      "domain": "www.branca.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.branca.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.branca.com.ar.ico",
+      "catalog_logo_url": "/logos/fernet-branca.png",
+      "logo_source": "hosted",
+      "categoryId": "alimentos",
+      "categoryName": "Alimentos y bebidas",
+      "searchText": "fernet branca www.branca.com.ar fernet-branca fernet branca"
+    },
+    {
+      "name": "Manaos",
+      "domain": "www.manaosargentina.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.manaosargentina.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.manaosargentina.com.ar.ico",
+      "catalog_logo_url": "/logos/manaos.png",
+      "logo_source": "hosted",
+      "categoryId": "alimentos",
+      "categoryName": "Alimentos y bebidas",
+      "searchText": "manaos www.manaosargentina.com.ar manaos gaseosa manaos"
+    },
+    {
       "name": "YPF",
       "domain": "ypf.com",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=ypf.com&sz=128",
@@ -3974,6 +4216,28 @@
       "searchText": "cafe martinez www.cafemartinez.com cafe-martinez"
     },
     {
+      "name": "KFC",
+      "domain": "www.kfc.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.kfc.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.kfc.com.ar.ico",
+      "catalog_logo_url": "/logos/kfc.png",
+      "logo_source": "hosted",
+      "categoryId": "gastronomia",
+      "categoryName": "Gastronomía",
+      "searchText": "kfc www.kfc.com.ar kfc kfc argentina kentucky fried chicken"
+    },
+    {
+      "name": "Freddo",
+      "domain": "ar.freddo.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=ar.freddo.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/ar.freddo.com.ico",
+      "catalog_logo_url": "/logos/freddo.png",
+      "logo_source": "hosted",
+      "categoryId": "gastronomia",
+      "categoryName": "Gastronomía",
+      "searchText": "freddo ar.freddo.com freddo heladeria freddo"
+    },
+    {
       "name": "Aerolíneas Argentinas",
       "domain": "aerolineas.com.ar",
       "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=aerolineas.com.ar&sz=128",
@@ -4302,6 +4566,325 @@
       "categoryId": "energia",
       "categoryName": "Energía",
       "searchText": "tecpetrol tecpetrol.com tecpetrol"
+    },
+    {
+      "name": "Edesur",
+      "domain": "www.edesur.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.edesur.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.edesur.com.ar.ico",
+      "catalog_logo_url": "/logos/edesur.png",
+      "logo_source": "hosted",
+      "categoryId": "energia",
+      "categoryName": "Energía",
+      "searchText": "edesur www.edesur.com.ar edesur"
+    },
+    {
+      "name": "Naturgy",
+      "domain": "www.naturgy.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.naturgy.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.naturgy.com.ar.ico",
+      "catalog_logo_url": "/logos/naturgy.png",
+      "logo_source": "hosted",
+      "categoryId": "energia",
+      "categoryName": "Energía",
+      "searchText": "naturgy www.naturgy.com.ar naturgy naturgy ban gas natural fenosa"
+    },
+    {
+      "name": "Uber",
+      "domain": "www.uber.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.uber.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.uber.com.ico",
+      "catalog_logo_url": "/logos/uber.png",
+      "logo_source": "hosted",
+      "categoryId": "apps-y-portales",
+      "categoryName": "Apps y portales",
+      "searchText": "uber www.uber.com uber uber argentina"
+    },
+    {
+      "name": "DiDi",
+      "domain": "web.didiglobal.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=web.didiglobal.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/web.didiglobal.com.ico",
+      "catalog_logo_url": "/logos/didi.png",
+      "logo_source": "hosted",
+      "categoryId": "apps-y-portales",
+      "categoryName": "Apps y portales",
+      "searchText": "didi web.didiglobal.com didi didi argentina"
+    },
+    {
+      "name": "Zonaprop",
+      "domain": "www.zonaprop.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.zonaprop.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.zonaprop.com.ar.ico",
+      "catalog_logo_url": "/logos/zonaprop.png",
+      "logo_source": "hosted",
+      "categoryId": "apps-y-portales",
+      "categoryName": "Apps y portales",
+      "searchText": "zonaprop www.zonaprop.com.ar zonaprop zona prop"
+    },
+    {
+      "name": "Argenprop",
+      "domain": "www.argenprop.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.argenprop.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.argenprop.com.ico",
+      "catalog_logo_url": "/logos/argenprop.png",
+      "logo_source": "hosted",
+      "categoryId": "apps-y-portales",
+      "categoryName": "Apps y portales",
+      "searchText": "argenprop www.argenprop.com argenprop argen prop"
+    },
+    {
+      "name": "Globant",
+      "domain": "www.globant.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.globant.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.globant.com.ico",
+      "catalog_logo_url": "/logos/globant.png",
+      "logo_source": "hosted",
+      "categoryId": "apps-y-portales",
+      "categoryName": "Apps y portales",
+      "searchText": "globant www.globant.com globant"
+    },
+    {
+      "name": "AFA",
+      "domain": "www.afa.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.afa.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.afa.com.ar.ico",
+      "catalog_logo_url": "/logos/afa.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "afa www.afa.com.ar afa asociacion del futbol argentino seleccion argentina"
+    },
+    {
+      "name": "Boca Juniors",
+      "domain": "www.bocajuniors.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.bocajuniors.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.bocajuniors.com.ar.ico",
+      "catalog_logo_url": "/logos/boca-juniors.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "boca juniors www.bocajuniors.com.ar boca-juniors boca cabj escudo de boca"
+    },
+    {
+      "name": "River Plate",
+      "domain": "www.riverplate.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.riverplate.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.riverplate.com.ico",
+      "catalog_logo_url": "/logos/river-plate.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "river plate www.riverplate.com river-plate river carp escudo de river"
+    },
+    {
+      "name": "Racing Club",
+      "domain": "www.racingclub.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.racingclub.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.racingclub.com.ar.ico",
+      "catalog_logo_url": "/logos/racing-club.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "racing club www.racingclub.com.ar racing-club racing racing de avellaneda"
+    },
+    {
+      "name": "Independiente",
+      "domain": "www.clubaindependiente.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.clubaindependiente.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.clubaindependiente.com.ar.ico",
+      "catalog_logo_url": "/logos/independiente.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "independiente www.clubaindependiente.com.ar independiente cai independiente de avellaneda"
+    },
+    {
+      "name": "San Lorenzo",
+      "domain": "sanlorenzo.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=sanlorenzo.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/sanlorenzo.com.ar.ico",
+      "catalog_logo_url": "/logos/san-lorenzo.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "san lorenzo sanlorenzo.com.ar san-lorenzo san lorenzo de almagro casla"
+    },
+    {
+      "name": "Vélez Sarsfield",
+      "domain": "velez.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=velez.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/velez.com.ar.ico",
+      "catalog_logo_url": "/logos/velez.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "velez sarsfield velez.com.ar velez velez escudo de velez"
+    },
+    {
+      "name": "Estudiantes de La Plata",
+      "domain": "estudiantesdelaplata.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=estudiantesdelaplata.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/estudiantesdelaplata.com.ico",
+      "catalog_logo_url": "/logos/estudiantes.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "estudiantes de la plata estudiantesdelaplata.com estudiantes estudiantes edlp escudo de estudiantes"
+    },
+    {
+      "name": "Rosario Central",
+      "domain": "rosariocentral.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=rosariocentral.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/rosariocentral.com.ico",
+      "catalog_logo_url": "/logos/rosario-central.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "rosario central rosariocentral.com rosario-central central carc escudo de rosario central"
+    },
+    {
+      "name": "Newell's Old Boys",
+      "domain": "www.newellsoldboys.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.newellsoldboys.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.newellsoldboys.com.ar.ico",
+      "catalog_logo_url": "/logos/newells-old-boys.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "newell's old boys www.newellsoldboys.com.ar newells-old-boys newell's nob"
+    },
+    {
+      "name": "Talleres de Córdoba",
+      "domain": "www.clubtalleres.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.clubtalleres.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.clubtalleres.com.ar.ico",
+      "catalog_logo_url": "/logos/talleres.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "talleres de cordoba www.clubtalleres.com.ar talleres talleres cat escudo de talleres"
+    },
+    {
+      "name": "Belgrano de Córdoba",
+      "domain": "belgrano.com.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=belgrano.com.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/belgrano.com.ar.ico",
+      "catalog_logo_url": "/logos/belgrano.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "belgrano de cordoba belgrano.com.ar belgrano belgrano escudo de belgrano"
+    },
+    {
+      "name": "Huracán",
+      "domain": "cahuracan.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=cahuracan.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/cahuracan.com.ico",
+      "catalog_logo_url": "/logos/huracan.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "huracan cahuracan.com huracan club atletico huracan escudo de huracan"
+    },
+    {
+      "name": "Lanús",
+      "domain": "clublanus.com",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=clublanus.com&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/clublanus.com.ico",
+      "catalog_logo_url": "/logos/lanus.png",
+      "logo_source": "hosted",
+      "categoryId": "futbol",
+      "categoryName": "Fútbol",
+      "searchText": "lanus clublanus.com lanus club atletico lanus escudo de lanus"
+    },
+    {
+      "name": "UBA",
+      "domain": "www.uba.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.uba.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.uba.ar.ico",
+      "catalog_logo_url": "/logos/uba.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uba www.uba.ar uba universidad de buenos aires"
+    },
+    {
+      "name": "UTN",
+      "domain": "www.utn.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.utn.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.utn.edu.ar.ico",
+      "catalog_logo_url": "/logos/utn.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "utn www.utn.edu.ar utn universidad tecnologica nacional"
+    },
+    {
+      "name": "UNLP",
+      "domain": "unlp.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=unlp.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/unlp.edu.ar.ico",
+      "catalog_logo_url": "/logos/unlp.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "unlp unlp.edu.ar unlp universidad nacional de la plata"
+    },
+    {
+      "name": "UNC",
+      "domain": "www.unc.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.unc.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.unc.edu.ar.ico",
+      "catalog_logo_url": "/logos/unc.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "unc www.unc.edu.ar unc universidad nacional de cordoba"
+    },
+    {
+      "name": "UADE",
+      "domain": "www.uade.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.uade.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.uade.edu.ar.ico",
+      "catalog_logo_url": "/logos/uade.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uade www.uade.edu.ar uade universidad argentina de la empresa"
+    },
+    {
+      "name": "UCA",
+      "domain": "uca.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=uca.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/uca.edu.ar.ico",
+      "catalog_logo_url": "/logos/uca.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "uca uca.edu.ar uca universidad catolica argentina"
+    },
+    {
+      "name": "ITBA",
+      "domain": "www.itba.edu.ar",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.itba.edu.ar&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.itba.edu.ar.ico",
+      "catalog_logo_url": "/logos/itba.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "itba www.itba.edu.ar itba instituto tecnologico de buenos aires"
+    },
+    {
+      "name": "Universidad Torcuato Di Tella",
+      "domain": "www.utdt.edu",
+      "google_domain": "https://s2.googleusercontent.com/s2/favicons?domain=www.utdt.edu&sz=128",
+      "duck_domain": "https://icons.duckduckgo.com/ip3/www.utdt.edu.ico",
+      "catalog_logo_url": "/logos/universidad-torcuato-di-tella.png",
+      "logo_source": "hosted",
+      "categoryId": "universidades",
+      "categoryName": "Universidades",
+      "searchText": "universidad torcuato di tella www.utdt.edu universidad-torcuato-di-tella di tella utdt"
     },
     {
       "name": "ComparaTasas",

@@ -4,6 +4,7 @@ import { SiteNavbar } from '@/components/site-navbar'
 import { categoryNavItems } from '@/lib/category-nav'
 import { getSiteUrl } from '@/lib/site-url'
 import { HOME_DESCRIPTION } from '@/lib/site-brand'
+import { WEBMCP_ORIGIN_TRIAL_TOKENS } from '@/lib/webmcp-origin-trial'
 
 export interface Props {
   title: string
@@ -49,6 +50,9 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {WEBMCP_ORIGIN_TRIAL_TOKENS.map((token) => (
+      <meta http-equiv="origin-trial" content={token} />
+    ))}
     <title>{title}</title>
     {description ? <meta name="description" content={description} /> : null}
     <meta name="robots" content={robots} />
@@ -84,7 +88,7 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist+Mono:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=optional"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Geist+Mono:wght@100..900&display=optional"
       rel="stylesheet"
     />
     <style is:global>
@@ -95,41 +99,33 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
        * fallbacks below are local fonts scaled to the web fonts' widths and
        * vertical metrics so that first paint looks as close as possible; the web
        * fonts are cached for the next page. Widths measured on real page copy
-       * against Arial / Times New Roman / Courier New (Liberation on Linux).
+       * against Arial / Courier New (Liberation on Linux).
        */
       @font-face {
-        font-family: 'DM Sans Fallback';
+        font-family: 'Onest Fallback';
         src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
-        font-weight: 100 449;
-        size-adjust: 103.5%;
-        ascent-override: 95.8%;
-        descent-override: 30%;
+        font-weight: 100 549;
+        size-adjust: 103.2%;
+        ascent-override: 93.9%;
+        descent-override: 29.5%;
         line-gap-override: 0%;
       }
       @font-face {
-        font-family: 'DM Sans Fallback';
-        src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
-        font-weight: 450 549;
-        size-adjust: 103.9%;
-        ascent-override: 95.5%;
-        descent-override: 29.8%;
-        line-gap-override: 0%;
-      }
-      @font-face {
-        font-family: 'DM Sans Fallback';
+        font-family: 'Onest Fallback';
         src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
-        font-weight: 550 1000;
-        size-adjust: 97.5%;
-        ascent-override: 101.7%;
-        descent-override: 31.8%;
+        font-weight: 550 649;
+        size-adjust: 98.9%;
+        ascent-override: 98.1%;
+        descent-override: 30.8%;
         line-gap-override: 0%;
       }
       @font-face {
-        font-family: 'Newsreader Fallback';
-        src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Times');
-        size-adjust: 102.3%;
-        ascent-override: 71.8%;
-        descent-override: 25.9%;
+        font-family: 'Onest Fallback';
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
+        font-weight: 650 1000;
+        size-adjust: 100%;
+        ascent-override: 97%;
+        descent-override: 30.5%;
         line-gap-override: 0%;
       }
       @font-face {
@@ -141,20 +137,16 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
         line-gap-override: 0%;
       }
       :root {
-        --font-dm-sans: 'DM Sans', 'DM Sans Fallback', ui-sans-serif, system-ui, sans-serif;
-        --font-newsreader: 'Newsreader', 'Newsreader Fallback', ui-serif, Georgia, serif;
+        --font-onest: 'Onest', 'Onest Fallback', ui-sans-serif, system-ui, sans-serif;
         --font-geist-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
       }
       body {
-        font-family: var(--font-dm-sans);
-      }
-      .font-serif {
-        font-family: var(--font-newsreader);
+        font-family: var(--font-onest);
       }
     </style>
   </head>
   <body class="font-sans antialiased">
-    <SiteNavbar client:load categories={categoryNavItems} />
+    <SiteNavbar client:load categories={categoryNavItems} isHome={canonical === '/'} />
     <slot />
     <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
     <script is:inline>
@@ -215,6 +207,13 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
           }
         })
       })()
+    </script>
+    <script>
+      import { pageHost } from '@/lib/webmcp-host'
+      import { registerWebMcpTools, type WebMcpScope } from '@/lib/webmcp-register'
+      import { createWebMcpTools } from '@/lib/webmcp-tools'
+
+      void registerWebMcpTools(window as unknown as WebMcpScope, createWebMcpTools(pageHost))
     </script>
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
     <script is:inline define:vars={{ gaMeasurementId }}>

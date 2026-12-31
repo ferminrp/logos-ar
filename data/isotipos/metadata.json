@@ -757,7 +757,7 @@
     "license_note": "asset del sitio oficial de la marca; marca registrada, uso nominativo"
   },
   {
-    "slug": "exactly",
+    "slug": "exa",
     "source_url": "https://exact.ly/assets/Isologo.svg",
     "source_type": "official-site",
     "kind": "iso",
@@ -805,6 +805,17 @@
     "kind": "iso",
     "colors": [
       "#efb41d"
+    ],
+    "license_note": "marca registrada del titular; asset oficial, uso nominativo",
+    "verified_official": true
+  },
+  {
+    "slug": "flow",
+    "source_url": "https://www.personal.com.ar/content/dam/teco-cms-ecosystem/assets/favicon-flow.svg",
+    "source_type": "official-site",
+    "kind": "iso",
+    "colors": [
+      "#21dbaa"
     ],
     "license_note": "marca registrada del titular; asset oficial, uso nominativo",
     "verified_official": true

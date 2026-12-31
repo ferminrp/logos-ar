@@ -914,6 +914,9 @@ async function doctor(): Promise<DoctorCheck[]> {
       if (!body.includes("Loguitos")) {
         throw new Error('missing "Loguitos" in HTML')
       }
+      if (!body.includes("Escribí la marca")) {
+        throw new Error('missing Imán home search tagline "Escribí la marca" (#109)')
+      }
     }),
     check("docs", `${baseUrl}/docs`, (_res, body) => {
       if (!body.includes("API de logos")) {
@@ -925,6 +928,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       if (!body.includes("search_logos")) {
         throw new Error("missing search_logos in MCP docs")
       }
+      if (!body.includes("WebMCP en el navegador")) {
+        throw new Error("missing WebMCP docs section (#111)")
+      }
+      if (!body.includes("download_logo")) {
+        throw new Error("missing download_logo in WebMCP docs (#111)")
+      }
     }),
     check("llms-txt", `${baseUrl}/llms.txt`, (_res, body) => {
       if (!body.includes("/mcp")) {
@@ -932,6 +941,12 @@ async function doctor(): Promise<DoctorCheck[]> {
       }
       if (!body.includes("search_logos")) {
         throw new Error("llms.txt missing search_logos tool name")
+      }
+      if (!body.includes("WebMCP")) {
+        throw new Error("llms.txt missing WebMCP tool summary (#111)")
+      }
+      if (!body.includes("download_logo")) {
+        throw new Error("llms.txt missing download_logo WebMCP tool (#111)")
       }
     }),
     check("mcp-well-known-json", `${baseUrl}/.well-known/mcp.json`),
@@ -1126,6 +1141,39 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/nuez-app/isotipo.svg",
       "/logos/nuez/isotipo.svg",
     ),
+    checkPermanentRedirect("redirect-logo-exactly-alias", "/logo/exactly", "/logo/exa"),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-png",
+      "/logos/exactly.png",
+      "/logos/exa.png",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-svg",
+      "/logos/exactly.svg",
+      "/logos/exa.svg",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-exactly-isotipo",
+      "/logos/exactly/isotipo.svg",
+      "/logos/exa/isotipo.svg",
+    ),
+    checkPermanentRedirect("redirect-logo-boca", "/logo/boca", "/logo/boca-juniors"),
+    checkPermanentRedirect("redirect-logo-river", "/logo/river", "/logo/river-plate"),
+    checkPermanentRedirect(
+      "redirect-logo-amex",
+      "/logo/amex",
+      "/logo/american-express",
+    ),
+    checkPermanentRedirect(
+      "redirect-logo-icbc-argentina",
+      "/logo/icbc-argentina",
+      "/logo/icbc",
+    ),
+    checkPermanentRedirect(
+      "redirect-hosted-boca-png",
+      "/logos/boca.png",
+      "/logos/boca-juniors.png",
+    ),
     checkHostedCatalogAsset("hosted-logo-png", "/logos/mercado-pago.png", "png"),
     checkHostedCatalogAsset("hosted-logo-svg", "/logos/mercado-pago.svg", "svg"),
     checkHostedCatalogAsset(
@@ -1174,6 +1222,16 @@ async function doctor(): Promise<DoctorCheck[]> {
       "/logos/wallbit/isotipo.svg",
       "isotipo",
     ),
+    checkHostedCatalogAsset(
+      "hosted-logo-boca-juniors",
+      "/logos/boca-juniors.png",
+      "png",
+    ),
+    checkHostedCatalogAsset(
+      "hosted-isotipo-flow",
+      "/logos/flow/isotipo.svg",
+      "isotipo",
+    ),
     checkApiIsotipoSlug("api-isotipo-mercado-pago", "mercado pago", "mercado-pago"),
     checkApiIsotipoSlug("api-isotipo-personal-pay", "personal pay", "personal-pay"),
     checkApiIsotipoSlug("api-isotipo-nuez", "nuez", "nuez"),
@@ -1218,14 +1276,32 @@ async function doctor(): Promise<DoctorCheck[]> {
         throw new Error(`unexpected nuez.app title: ${title}`)
       }
     }),
-    check("logo-ledger-preview-tone", `${baseUrl}/logo/ledger`, (_res, body) => {
+    check("logo-starlink-preview-tone", `${baseUrl}/logo/starlink`, (_res, body) => {
       if (!hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
-        throw new Error("ledger preview missing logo-ink-dark (dark wordmark tile)")
+        throw new Error("starlink preview missing logo-ink-dark (dark wordmark tile)")
       }
     }),
-    check("logo-exactly-preview-tone", `${baseUrl}/logo/exactly`, (_res, body) => {
-      if (!hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
-        throw new Error("exactly preview missing logo-ink-dark (TONE_OVERRIDES)")
+    check("logo-ledger-preview-tone", `${baseUrl}/logo/ledger`, (_res, body) => {
+      if (hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
+        throw new Error("ledger preview must not use logo-ink-dark (opaque app-icon tile)")
+      }
+    }),
+    check("logo-exa-page", `${baseUrl}/logo/exa`, (_res, body) => {
+      if (!body.includes("Exa") || !body.includes("exact.ly")) {
+        throw new Error("Exa detail page missing name or domain exact.ly")
+      }
+      if (!body.includes("/logos/exa")) {
+        throw new Error("Exa detail page missing hosted /logos/exa asset")
+      }
+    }),
+    check("logo-cencosud-preview-tone", `${baseUrl}/logo/cencosud`, (_res, body) => {
+      if (!hostedMainPreviewHasToneClass(body, "logo-ink-light")) {
+        throw new Error("cencosud preview missing logo-ink-light (negative SVG)")
+      }
+    }),
+    check("logo-mercedes-benz-preview-tone", `${baseUrl}/logo/mercedes-benz`, (_res, body) => {
+      if (!hostedMainPreviewHasToneClass(body, "logo-ink-light")) {
+        throw new Error("mercedes-benz preview missing logo-ink-light (negative SVG)")
       }
     }),
     check("logo-belo-preview-tone", `${baseUrl}/logo/belo`, (_res, body) => {
@@ -1259,6 +1335,8 @@ async function doctor(): Promise<DoctorCheck[]> {
       "molino-canuelas",
     ),
     checkApiSearchSlug("api-alias-nuez-app", "nuez app", "nuez"),
+    checkApiSearchSlug("api-alias-boca", "boca", "boca-juniors"),
+    checkApiSearchSlug("api-alias-river", "river", "river-plate"),
     checkApiSearchSlug("api-belo", "belo", "belo"),
     checkApiSearchSlug("api-cresium", "cresium", "cresium"),
     checkApiSearchSlug("api-wallbit", "wallbit", "wallbit"),

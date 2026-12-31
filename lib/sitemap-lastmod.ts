@@ -25,9 +25,9 @@ import { HOME_DESCRIPTION, HOME_TITLE } from "./site-brand.ts"
  * automatically.
  */
 export const PAGE_TEMPLATE_VERSIONS = {
-  home: 1,
+  home: 2,
   categorias: 1,
-  docs: 1,
+  docs: 2,
   category: 1,
   banderas: 1,
   logo: 1,

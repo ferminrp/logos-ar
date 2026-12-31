@@ -9,7 +9,7 @@ interface FlagsSectionProps {
 export function FlagsSection({ flags }: FlagsSectionProps) {
   return (
     <section id="banderas" className="scroll-mt-20">
-      <h2 className="font-serif mb-4 text-xl font-medium tracking-tight text-foreground">
+      <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">
         <Link href="/categoria/banderas" className="hover:text-primary">
           Banderas
         </Link>

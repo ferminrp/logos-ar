@@ -3,7 +3,7 @@ import { AppLink as Link } from "@/components/app-link"
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-4 py-16 text-center">
-      <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground">
+      <h1 className="text-3xl font-semibold tracking-tight text-foreground">
         Página no encontrada
       </h1>
       <p className="mt-3 text-muted-foreground">

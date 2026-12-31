@@ -7,6 +7,7 @@ Streamable HTTP JSON-RPC at `/mcp` (alias `/api/mcp`) for agents: same dataset f
 - `mcp-discovery` — `GET /llms.txt`, `GET /.well-known/mcp.json`, `GET /.well-known/mcp`
 - `mcp-jsonrpc` — POST `initialize`, `tools/list`, `tools/call` on `/mcp`
 - `mcp-docs` — `/docs#mcp` documents endpoint, tools, and discovery URLs
+- `webmcp-browser` — every HTML page registers WebMCP tools for in-tab browser agents (`lib/webmcp-register.ts`, #111)
 
 ## How to get to it (user POV)
 
@@ -21,13 +22,15 @@ Preconditions:
 - Disposable instance: `pnpm verify:loguitos launch` (or `all`)
 - Doctor pass includes MCP discovery and JSON-RPC smoke (`search_logos`, `get_logo`, `list_categories`, `list_by_category`)
 
-- **Discovery.** `GET /llms.txt` → 200 and mentions `/mcp` and `search_logos`. `GET /.well-known/mcp.json` and `GET /.well-known/mcp` → 200 JSON descriptors.
+- **Discovery.** `GET /llms.txt` → 200 and mentions `/mcp`, `search_logos`, and a WebMCP bullet listing browser tools such as `download_logo`. `GET /.well-known/mcp.json` and `GET /.well-known/mcp` → 200 JSON descriptors.
 - **Initialize.** `POST /mcp` with `method: initialize` returns a `result` containing `protocolVersion`.
 - **Tools.** `tools/list` includes `search_logos`, `get_logo`, `list_categories`, `list_by_category`.
 - **Calls.** `search_logos` with `query: galicia` returns galicia in the payload; `get_logo` with `slug: banco-galicia` includes `/api/logo-download` URLs; `get_logo` with `slug: mercado-pago`, `personal-pay`, `nuez`, or `wallbit` (#103) includes `isotipoSvgUrl` (when catalog isotipo exists) and boolean `svgIsVector`; `get_logo` with retired alias `bbva` resolves to `bbva-argentina`; `list_categories` mentions `bancos`; `list_by_category` with `category: bancos` returns `categoryId`.
 - **REST parity.** `GET /api/logos?q=galicia&limit=1` still returns an `items` array (shared `lib/logos-catalog.ts`).
 - **Docs.** `GET /docs` includes heading **MCP público** and tool name `search_logos`.
 - **Optional bash parity.** `bash scripts/smoke-mcp.sh "$VERIFY_LOGUITOS_BASE_URL"` mirrors the RPC sequence against any running base URL.
+
+- **WebMCP.** Launch Chromium with `--enable-features=WebMCP`, open `/` and check that `await document.modelContext.getTools()` lists `search_logos`, `get_logo`, `list_categories`, `show_search_results` and `download_logo`. Without the feature or an origin trial token the page registers nothing.
 
 ## Gotchas
 

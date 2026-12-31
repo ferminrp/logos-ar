@@ -1,50 +1,75 @@
 {
   "items": {
     "a24": {
+      "zoom": 1.45,
       "thumb": true
     },
     "a3-mercados": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "aave": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "accor-ibis-novotel-etc": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "adecoagro": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "adidas": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "aerolineas-argentinas": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "afa": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "agip": {
       "thumb": true
     },
     "airbnb": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "allaria": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "allianz": {
+      "svg": true,
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
     "almacen-de-pizzas": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "almundo": {
@@ -52,9 +77,17 @@
     },
     "aluar": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true
     },
     "america-tv": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "american-express": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "andreani": {
@@ -69,24 +102,39 @@
       "thumb": true
     },
     "antina": {
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "arba": {
+      "zoom": 1.08,
       "thumb": true
     },
     "arbitrum": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "arcor": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "argenprop": {
+      "thumb": true
+    },
+    "argentina-gob-ar": {
       "thumb": true
     },
     "arq": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "astro": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "astropay": {
@@ -94,16 +142,21 @@
     },
     "audi": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "avalian": {
       "thumb": true
     },
     "avis": {
+      "zoom": 1.49,
       "thumb": true
     },
     "awada": {
+      "svg": true,
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -111,38 +164,54 @@
       "thumb": true
     },
     "bajaj": {
+      "zoom": 1.45,
       "thumb": true
     },
     "balanz": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "banco-ciudad": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "banco-comafi": {
+      "zoom": 1.6,
+      "isotipo": true,
       "thumb": true
     },
     "banco-de-cordoba-bancor": {
+      "zoom": 1.49,
       "thumb": true
     },
     "banco-de-corrientes": {
+      "zoom": 1.07,
       "thumb": true
     },
     "banco-de-formosa": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "banco-de-la-nacion-argentina": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "banco-de-la-pampa": {
+      "zoom": 1.6,
       "thumb": true
     },
     "banco-de-tierra-del-fuego": {
       "thumb": true
     },
     "banco-de-valores": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "banco-del-sol": {
@@ -150,53 +219,72 @@
     },
     "banco-entre-rios-bersa": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "banco-galicia": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "banco-hipotecario": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "banco-julio": {
       "thumb": true
     },
     "banco-macro": {
+      "zoom": 1.25,
       "thumb": true
     },
     "banco-municipal-de-rosario": {
+      "isotipo": true,
       "thumb": true
     },
     "banco-patagonia": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
     },
     "banco-piano": {
+      "zoom": 1.31,
       "thumb": true
     },
     "banco-provincia": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "banco-santander-rio": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "banco-supervielle": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "base": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true
     },
     "bbva-argentina": {
+      "zoom": 1.45,
       "thumb": true
     },
     "bcra": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
     },
     "beaudroit": {
+      "tone": "light",
+      "thumb": true,
+      "thumbTone": "light"
+    },
+    "belgrano": {
+      "zoom": 1.08,
       "thumb": true
     },
     "belo": {
@@ -204,58 +292,85 @@
     },
     "berry": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bice": {
+      "zoom": 1.45,
       "thumb": true
     },
     "bimbo": {
+      "zoom": 1.45,
       "thumb": true
     },
     "binance": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "bitget": {
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bitkey": {
-      "tone": "dark",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bitso": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bmw": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "boca-juniors": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "bond-terminal": {
+      "isotipo": true,
       "thumb": true
     },
     "booking-com": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "bpn-banco-provincia-de-neuquen": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "brahma": {
+      "zoom": 1.45,
       "thumb": true
     },
     "brubank": {
+      "zoom": 1.45,
       "thumb": true
     },
     "bull-market-brokers": {
       "thumb": true
     },
     "bun": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "burger-king": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "bybit": {
@@ -265,50 +380,74 @@
       "thumb": true
     },
     "byma": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "c5n": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "cabal": {
       "thumb": true
     },
     "cabify": {
+      "isotipo": true,
       "thumb": true
     },
     "cafe-martinez": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "cagnoli": {
       "svg": true,
+      "zoom": 1.45,
       "thumb": true
     },
     "camuzzi-gas": {
+      "zoom": 1.45,
       "thumb": true
     },
     "canal-26": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "carrefour": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "carrefour-banco": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "casa-del-audio": {
+      "zoom": 1.07,
       "thumb": true
     },
     "catena-zapata": {
       "svg": true,
+      "zoom": 1.23,
       "thumb": true
     },
     "celulosa-argentina": {
       "thumb": true
     },
     "cencosud": {
-      "thumb": true
+      "svg": true,
+      "tone": "light",
+      "thumb": true,
+      "thumbTone": "light"
     },
     "central-puerto": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "cerveceria-patagonia": {
@@ -316,40 +455,55 @@
     },
     "cerveceria-quilmes": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "cetrogar": {
-      "svg": true,
       "thumb": true
     },
     "chainlink": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "changan": {
-      "thumb": true
+      "tone": "dark",
+      "zoom": 1.07,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "cheeky": {
+      "zoom": 1.45,
       "thumb": true
     },
     "chery": {
       "tone": "dark",
+      "zoom": 1.33,
       "thumb": true,
       "thumbTone": "dark"
     },
     "chevrolet": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "circle": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "citroen": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "clarin": {
+      "zoom": 1.45,
       "thumb": true
     },
     "claro-argentina": {
+      "zoom": 1.19,
       "thumb": true
     },
     "claro-pay": {
@@ -358,21 +512,30 @@
     },
     "clerk": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "cloudflare": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "cocos": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "cohen-aliados": {
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "coinbase": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "conicet": {
@@ -380,8 +543,13 @@
     },
     "copa-airlines": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "correo-argentino": {
+      "thumb": true
     },
     "coto": {
       "thumb": true
@@ -391,93 +559,144 @@
     },
     "cresud": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "cronica": {
+      "zoom": 1.1,
       "thumb": true
     },
     "crypto-com": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "cuenta-dni": {
       "thumb": true
     },
     "curve": {
+      "zoom": 1.25,
+      "isotipo": true,
       "thumb": true
     },
     "decrypto": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "deno": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true
     },
     "despegar": {
+      "zoom": 1.12,
       "thumb": true
     },
     "diarco": {
+      "zoom": 1.14,
       "thumb": true
     },
     "diario-uno": {
+      "zoom": 1.19,
+      "thumb": true
+    },
+    "didi": {
+      "thumb": true
+    },
+    "directv": {
+      "zoom": 1.33,
       "thumb": true
     },
     "disco": {
+      "zoom": 1.1,
       "thumb": true
     },
     "docker": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "dodge": {
+      "zoom": 1.45,
       "thumb": true
     },
     "dolarito": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "dollar-rent-a-car": {
+      "zoom": 1.19,
       "thumb": true
     },
     "don-satur": {
+      "zoom": 1.49,
       "thumb": true
     },
     "ds-automobiles": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "easy": {
+      "zoom": 1.1,
       "thumb": true
     },
     "edenor": {
+      "thumb": true
+    },
+    "edesur": {
+      "zoom": 1.19,
       "thumb": true
     },
     "el-cronista": {
       "thumb": true
     },
     "el-destape": {
+      "zoom": 1.45,
       "thumb": true
     },
     "el-dia-la-plata": {
+      "zoom": 1.49,
       "thumb": true
     },
     "el-trece": {
+      "zoom": 1.07,
       "thumb": true
     },
     "enargas": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
+    },
+    "espn": {
+      "thumb": true
+    },
+    "estudiantes": {
+      "zoom": 1.19,
+      "thumb": true
     },
     "ethena": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "ethereum": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true
     },
-    "exactly": {
-      "tone": "dark",
+    "exa": {
+      "svg": true,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "expedia": {
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -485,12 +704,23 @@
       "thumb": true
     },
     "farmacity": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "federacion-patronal-seguros": {
+      "zoom": 1.19,
       "thumb": true
     },
+    "fernet-branca": {
+      "tone": "dark",
+      "zoom": 1.19,
+      "thumb": true,
+      "thumbTone": "dark"
+    },
     "fiat": {
+      "zoom": 1.49,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -498,83 +728,139 @@
       "thumb": true
     },
     "fiwind": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "flow": {
+      "svg": true,
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "fluidkey": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "flybondi": {
+      "zoom": 1.19,
       "thumb": true
     },
     "ford": {
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "fravega": {
+      "isotipo": true,
+      "thumb": true
+    },
+    "freddo": {
       "thumb": true
     },
     "gasti": {
+      "zoom": 1.45,
       "thumb": true
     },
     "gemini": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "genomma-lab": {
       "tone": "dark",
+      "isotipo": true,
+      "thumb": true
+    },
+    "getnet": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "github": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true,
+      "thumbTone": "dark"
+    },
+    "globant": {
+      "svg": true,
+      "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "go": {
+      "zoom": 1.19,
       "thumb": true
     },
     "gol-linhas-aereas": {
+      "zoom": 1.19,
       "thumb": true
     },
     "grido": {
+      "zoom": 1.21,
       "thumb": true
     },
     "grimoldi": {
+      "zoom": 1.1,
       "thumb": true
     },
     "guaymallen": {
       "svg": true,
+      "zoom": 1.07,
       "thumb": true
     },
     "gulf": {
       "thumb": true
     },
     "gwm-great-wall": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "havanna": {
+      "zoom": 1.19,
       "thumb": true
     },
     "heineken": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "hertz": {
+      "zoom": 1.19,
       "thumb": true
     },
     "hilton": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "honda": {
+      "zoom": 1.33,
+      "isotipo": true,
       "thumb": true
     },
     "hospital-aleman": {
+      "zoom": 1.23,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "hospital-italiano-de-buenos-aires": {
+      "zoom": 1.45,
+      "thumb": true
+    },
+    "huracan": {
+      "svg": true,
+      "zoom": 1.23,
       "thumb": true
     },
     "hyatt": {
@@ -582,344 +868,516 @@
     },
     "hyperliquid": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "hyundai": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "icbc": {
+      "zoom": 1.08,
+      "thumb": true
+    },
     "ieb-invertir-en-bolsa": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "impuestito": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "incaa": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
     },
     "indec": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "independiente": {
       "thumb": true
     },
     "infleta": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "infobae": {
+      "zoom": 1.45,
       "thumb": true
     },
     "intercontinental-ihg": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "invertir-online-iol": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "ioio": {
+      "zoom": 1.45,
       "thumb": true
     },
     "iosfa": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "isuzu": {
+      "zoom": 1.07,
       "thumb": true
     },
-    "iveco": {
+    "itba": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "iveco": {
+      "svg": true,
+      "zoom": 1.07,
+      "thumb": true
+    },
     "jeep": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "jerarquicos-salud": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "jetsmart": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "zoom": 1.19,
+      "thumb": true
     },
     "jumbo": {
+      "zoom": 1.28,
+      "isotipo": true,
       "thumb": true
     },
     "jumper": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "jupiter": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "kayak": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "kfc": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "kia": {
       "thumb": true
     },
     "kosiuko": {
+      "svg": true,
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
     "kraken": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "ktm": {
+      "zoom": 1.19,
       "thumb": true
     },
     "kucoin": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "la-anonima": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "la-caja-seguros": {
+      "zoom": 1.28,
       "thumb": true
     },
     "la-capital": {
+      "zoom": 1.45,
       "thumb": true
     },
     "la-nacion": {
       "thumb": true
     },
     "la-prensa": {
+      "zoom": 1.45,
       "thumb": true
     },
     "la-segunda-seguros": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "la-serenisima-mastellone": {
+      "zoom": 1.19,
       "thumb": true
     },
     "la-voz-del-interior": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true
     },
     "lacoste": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "lanus": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "latam": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "ledesma": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "ledger": {
-      "tone": "dark",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "lemon-cash": {
       "tone": "dark",
+      "zoom": 1.07,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "lido": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "loginter": {
+      "zoom": 1.16,
       "thumb": true
     },
     "loma-negra": {
+      "zoom": 1.45,
       "thumb": true
     },
     "los-andes-mendoza": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "luzu": {
+      "thumb": true
     },
     "makro": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "zoom": 1.07,
+      "thumb": true
+    },
+    "manaos": {
+      "zoom": 1.21,
+      "thumb": true
     },
     "mapfre": {
+      "zoom": 1.45,
       "thumb": true
     },
     "maria-cher": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "markova": {
+      "svg": true,
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
     "marriott": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "mastercard": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "mcdonald-s": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "medicus": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "medife": {
+      "zoom": 1.45,
       "thumb": true
     },
     "megatone": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "melia": {
       "svg": true,
+      "zoom": 1.08,
       "thumb": true
     },
     "mercado-libre": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "mercado-pago": {
       "svg": true,
+      "isotipo": true,
       "thumb": true
     },
     "mercedes-benz": {
-      "tone": "dark",
+      "svg": true,
+      "tone": "light",
       "thumb": true,
-      "thumbTone": "dark"
+      "thumbTone": "light"
     },
     "metamask": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "metrogas": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "mg-motor": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "mi-argentina": {
       "thumb": true
     },
     "mimo": {
+      "zoom": 1.19,
       "thumb": true
     },
     "mini": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "minipay": {
+      "isotipo": true,
       "thumb": true
     },
     "mitsubishi-motors": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "mobbex": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "modo": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "molino-canuelas": {
+      "zoom": 1.19,
       "thumb": true
     },
     "mondelez": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "thumb": true
     },
     "moneygram": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "morfy": {
       "thumb": true
     },
     "morpho": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "mostaza": {
+      "zoom": 1.45,
       "thumb": true
     },
     "movistar-argentina": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "naldo": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "naranja-x": {
+      "zoom": 1.31,
+      "isotipo": true,
       "thumb": true
     },
     "natura-cosmeticos": {
+      "zoom": 1.45,
+      "thumb": true
+    },
+    "naturgy": {
+      "zoom": 1.19,
       "thumb": true
     },
     "neon": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "nestle": {
+      "zoom": 1.25,
       "thumb": true
     },
     "netlify": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "new-balance": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "newells-old-boys": {
+      "zoom": 1.31,
       "thumb": true
     },
     "nexo": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "next-js": {
       "tone": "dark",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "nike": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "nissan": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "noblex": {
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
     "node-js": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "norton": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "nubi": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "nuez": {
       "svg": true,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "nuxt": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "okx": {
-      "tone": "dark",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "ole": {
+      "thumb": true
+    },
+    "olga": {
+      "thumb": true
+    },
     "omint": {
       "tone": "dark",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
@@ -928,25 +1386,33 @@
     },
     "osde": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "osdepym": {
+      "zoom": 1.19,
       "thumb": true
     },
     "osecac": {
+      "zoom": 1.45,
       "thumb": true
     },
     "osperyh": {
+      "zoom": 1.19,
       "thumb": true
     },
     "ospia": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "osprera": {
+      "zoom": 1.45,
       "thumb": true
     },
     "osuthgra": {
+      "zoom": 1.8,
       "thumb": true
     },
     "pagina-12": {
@@ -955,268 +1421,431 @@
       "thumbTone": "light"
     },
     "pagomiscuentas": {
+      "zoom": 1.1,
       "thumb": true
     },
     "pagos360": {
+      "zoom": 1.64,
+      "isotipo": true,
       "thumb": true
     },
     "paladini": {
+      "zoom": 1.25,
+      "isotipo": true,
       "thumb": true
     },
     "pami": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "pampa-energia": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "payoneer": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "payway": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "peanut": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "pedidosya": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "pepsico": {
-      "tone": "dark",
-      "thumb": true,
-      "thumbTone": "dark"
+      "zoom": 1.07,
+      "thumb": true
     },
     "perfil": {
       "thumb": true
     },
+    "personal": {
+      "svg": true,
+      "zoom": 1.21,
+      "thumb": true
+    },
     "personal-pay": {
+      "zoom": 1.14,
+      "isotipo": true,
       "thumb": true
     },
     "peugeot": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "phantom": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "pipore": {
       "svg": true,
+      "zoom": 1.45,
       "thumb": true
     },
     "plasma": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "playadito": {
+      "zoom": 1.19,
       "thumb": true
     },
     "pluspagos": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "polymarket": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "pomelo": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "porsche": {
+      "zoom": 1.31,
+      "isotipo": true,
       "thumb": true
     },
     "postgres": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "ppi": {
+      "zoom": 1.8,
       "thumb": true
     },
     "prevencion-salud": {
+      "zoom": 1.08,
       "thumb": true
     },
     "prex": {
+      "zoom": 1.45,
       "thumb": true
     },
     "prisma": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "prisma-medios-de-pago": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "provincia-seguros": {
+      "zoom": 1.45,
       "thumb": true
     },
     "puma": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "puma-energy": {
+      "svg": true,
+      "zoom": 1.07,
       "thumb": true
     },
     "python": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "racing-club": {
+      "svg": true,
+      "zoom": 1.25,
       "thumb": true
     },
     "radisson": {
-      "thumb": true
+      "svg": true,
+      "zoom": 1.07,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "rainbow": {
+      "zoom": 1.19,
       "thumb": true
     },
     "ram": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "rapanui": {
       "svg": true,
+      "zoom": 1.23,
       "thumb": true
     },
     "rappi": {
+      "zoom": 1.19,
       "thumb": true
     },
     "rapsodia": {
       "thumb": true
     },
     "react": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "red-link": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true
     },
     "redis": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "renaper": {
+      "zoom": 1.45,
       "thumb": true
     },
     "renault": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "rio-negro": {
+      "zoom": 1.45,
       "thumb": true
     },
     "ripio": {
       "thumb": true
     },
+    "river-plate": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
+    "rosario-central": {
+      "zoom": 1.25,
+      "thumb": true
+    },
     "roxom": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "rust": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "safe": {
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "samsung": {
       "tone": "dark",
+      "zoom": 1.45,
       "thumb": true,
       "thumbTone": "dark"
     },
     "san-cristobal-seguros": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "san-lorenzo": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "sancor-salud": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "sancor-seguros": {
+      "zoom": 1.33,
+      "isotipo": true,
       "thumb": true
     },
     "satoshitango": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "sbs-trading": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "senasa": {
+      "zoom": 1.8,
       "thumb": true
     },
     "shell": {
+      "zoom": 1.21,
+      "isotipo": true,
       "thumb": true
     },
     "sherman": {
       "thumb": true
     },
     "sla": {
+      "zoom": 1.45,
       "thumb": true
     },
     "sodimac": {
+      "zoom": 1.45,
       "thumb": true
     },
     "solana": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "sos-salud": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "sqlite": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "starbucks": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "starlink": {
       "tone": "dark",
+      "zoom": 1.07,
       "thumb": true,
       "thumbTone": "dark"
     },
     "steamcito": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "stella-artois": {
+      "zoom": 1.45,
       "thumb": true
     },
     "subaru": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
+    "sube": {
+      "thumb": true
+    },
     "supabase": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "supermercados-dia": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "suzuki": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "svelte": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "swiss-medical": {
+      "zoom": 1.25,
+      "isotipo": true,
       "thumb": true
     },
     "tailwind": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "talleres": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "tapi": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "taragui": {
       "thumb": true
     },
     "tecpetrol": {
       "svg": true,
+      "zoom": 1.28,
       "thumb": true
     },
     "telecentro": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "telefe": {
+      "zoom": 1.45,
       "thumb": true
     },
     "tenaris": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "ternium": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "tesla": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "tgs": {
@@ -1225,116 +1854,217 @@
       "thumbTone": "light"
     },
     "tienda-dolar": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "tiendanube": {
-      "svg": true,
       "thumb": true
     },
     "tn": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "todomoda": {
-      "thumb": true
+      "svg": true,
+      "tone": "dark",
+      "zoom": 1.07,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "tommy-hilfiger": {
+      "zoom": 1.33,
       "thumb": true
     },
     "topper": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
     },
     "toyota": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "transener": {
       "thumb": true
     },
     "trapiche": {
+      "zoom": 1.45,
       "thumb": true
     },
     "tripadvisor": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "tuenti": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
+    "tyc-sports": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
+    },
     "typescript": {
+      "zoom": 1.45,
+      "isotipo": true,
+      "thumb": true
+    },
+    "uade": {
+      "zoom": 1.16,
       "thumb": true
     },
     "uala": {
+      "zoom": 1.49,
       "thumb": true
+    },
+    "uba": {
+      "zoom": 1.33,
+      "thumb": true
+    },
+    "uber": {
+      "thumb": true
+    },
+    "uca": {
+      "tone": "dark",
+      "zoom": 1.08,
+      "thumb": true,
+      "thumbTone": "dark"
+    },
+    "unc": {
+      "svg": true,
+      "tone": "dark",
+      "zoom": 1.16,
+      "thumb": true,
+      "thumbTone": "dark"
     },
     "unilever": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "uniswap": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "universidad-torcuato-di-tella": {
+      "zoom": 1.39,
+      "thumb": true
+    },
+    "unlp": {
+      "zoom": 1.08,
       "thumb": true
     },
     "upstash": {
+      "zoom": 1.19,
+      "isotipo": true,
+      "thumb": true
+    },
+    "utn": {
       "thumb": true
     },
     "vea": {
+      "zoom": 1.16,
+      "thumb": true
+    },
+    "velez": {
+      "svg": true,
+      "zoom": 1.19,
       "thumb": true
     },
     "vercel": {
       "tone": "dark",
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "veta-capital": {
       "thumb": true
     },
+    "visa": {
+      "svg": true,
+      "tone": "dark",
+      "zoom": 1.19,
+      "thumb": true,
+      "thumbTone": "dark"
+    },
     "vital": {
       "thumb": true
     },
     "vite": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "volkswagen": {
       "tone": "dark",
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "volvo": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "vue": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true
     },
     "wallbit": {
       "svg": true,
+      "zoom": 1.6,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "wise": {
+      "zoom": 1.45,
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "light"
     },
     "wyndham-howard-johnson": {
       "tone": "light",
+      "isotipo": true,
       "thumb": true,
       "thumbTone": "dark"
     },
     "yamaha": {
+      "zoom": 1.19,
+      "isotipo": true,
       "thumb": true
     },
     "ypf": {
+      "zoom": 1.19,
       "thumb": true
     },
     "zara": {
       "tone": "dark",
+      "zoom": 1.19,
       "thumb": true,
       "thumbTone": "dark"
+    },
+    "zonaprop": {
+      "svg": true,
+      "zoom": 1.19,
+      "thumb": true
     }
   }
 }

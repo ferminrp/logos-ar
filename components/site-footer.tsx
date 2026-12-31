@@ -17,7 +17,7 @@ export function SiteFooter() {
           aria-label="Categorías"
           className="mb-6 hidden lg:block"
         >
-          <h2 className="font-serif mb-4 text-sm font-medium tracking-tight text-foreground">
+          <h2 className="mb-4 text-sm font-semibold tracking-tight text-foreground">
             Categorías
           </h2>
           <div className="grid grid-cols-3 gap-x-8 gap-y-2 xl:grid-cols-5">

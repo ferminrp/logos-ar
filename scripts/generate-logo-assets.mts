@@ -3,7 +3,8 @@
  *  - `public/thumbs/<slug>.webp`: 64px list thumbnail (isotipo when there is one,
  *    otherwise the hosted PNG), so listings stop downloading 256px PNGs for 20px slots.
  *  - `data/logo-assets.json`: which slugs have a real hosted SVG, and the ink tone of
- *    transparent logos so the UI can put a contrasting tile behind them.
+ *    transparent logos so the UI can put a contrasting tile behind them. Also which slugs
+ *    have an isotipo, and the zoom that evens out the empty margin of each PNG.
  *
  * Idempotent; run after adding or changing files in public/logos or data/isotipos:
  *   pnpm generate:logo-assets
@@ -31,16 +32,26 @@ const VISIBLE_ON_LIGHT_MAX_LUMINANCE = 0.62
 const MIN_VISIBLE_SHARE = 0.15
 /** Mostly opaque images bring their own background and need no tile. */
 const OPAQUE_SHARE = 0.9
+/** Beyond this the 256px source gets visibly soft. */
+const MAX_ZOOM = 1.8
 
 type Tone = 'light' | 'dark'
-type AssetInfo = { svg?: true; thumb?: true; tone?: Tone; thumbTone?: Tone }
+type AssetInfo = {
+  svg?: true
+  thumb?: true
+  tone?: Tone
+  thumbTone?: Tone
+  isotipo?: true
+  zoom?: number
+}
 
 /**
- * Automatic luminance measurement can miss a dark wordmark when an isologo
- * has enough light ink. These slugs still need a contrast tile on dark surfaces.
+ * Prefer overrides when automatic luminance measurement would pick the wrong
+ * tile (e.g. official negative/white marks that need a dark surface in light mode).
  */
 const TONE_OVERRIDES: Partial<Record<string, Tone>> = {
-  exactly: 'dark',
+  cencosud: 'light',
+  'mercedes-benz': 'light',
 }
 
 function channelToLinear(value: number): number {
@@ -75,6 +86,30 @@ async function measureTone(input: Buffer): Promise<Tone | undefined> {
   if (visibleOnDark / ink < MIN_VISIBLE_SHARE) return 'dark'
   if (visibleOnLight / ink < MIN_VISIBLE_SHARE) return 'light'
   return undefined
+}
+
+/** How much a logo can grow, around its center, before its ink touches the canvas edge. */
+async function measureZoom(input: Buffer): Promise<number | undefined> {
+  const size = 128
+  const { data } = await sharp(input)
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+
+  const isEmpty = (offset: number) =>
+    data[offset + 3] < 26 ||
+    (data[offset] > 244 && data[offset + 1] > 244 && data[offset + 2] > 244)
+  let reach = 0
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (isEmpty((y * size + x) * 4)) continue
+      reach = Math.max(reach, Math.abs(x + 0.5 - size / 2), Math.abs(y + 0.5 - size / 2))
+    }
+  }
+  if (reach === 0) return undefined
+  const zoom = Math.min(MAX_ZOOM, size / 2 / (reach + 0.5))
+  return zoom >= 1.05 ? Number(zoom.toFixed(2)) : undefined
 }
 
 async function renderThumb(input: Buffer): Promise<Buffer> {
@@ -130,9 +165,13 @@ async function main() {
     if (hostedPng) {
       const tone = TONE_OVERRIDES[slug] ?? (await measureTone(hostedPng))
       if (tone) info.tone = tone
+      // White ink reads as empty canvas, so its margin can't be measured.
+      const zoom = tone === 'light' ? undefined : await measureZoom(hostedPng)
+      if (zoom) info.zoom = zoom
     }
 
     const isotipoPath = path.join(isotiposDir, `${slug}.svg`)
+    if (isotipoSlugs.has(slug)) info.isotipo = true
     const thumbSource =
       isotipoSlugs.has(slug) && existsSync(isotipoPath)
         ? await readFile(isotipoPath)
