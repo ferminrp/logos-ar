@@ -1,7 +1,7 @@
 {
   "name": "loguitos",
   "compatibility_date": "2025-11-10",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "enable_ctx_exports"],
   "workers_dev": false,
   "preview_urls": true,
   "assets": {
@@ -15,6 +15,14 @@
       "bucket_name": "loguitos-assets",
       "preview_bucket_name": "loguitos-assets"
     }
+  ],
+  // Workers Cache only in front of the logos: the rest keeps running on every request,
+  // and static assets stay free (a cached entrypoint bills them).
+  "exports": {
+    "HostedLogos": { "type": "worker", "cache": { "enabled": true } }
+  },
+  "analytics_engine_datasets": [
+    { "binding": "USAGE", "dataset": "loguitos_usage" }
   ],
   "observability": {
     "enabled": true

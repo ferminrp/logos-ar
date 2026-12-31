@@ -59,6 +59,14 @@ Las URLs públicas siguen siendo `/logos/<slug>.png` (o `.svg`). En producción 
 
 Los **isotipos** SVG viven en `/logos/<slug>/isotipo.svg` (misma política de cache, ETag/HEAD y headers de seguridad SVG que los logos planos). Fallback local: `public/isotipos/<slug>.svg` (generado en `prebuild`). Sync: `pnpm sync:isotipos-r2` (opcionalmente `--dry-run`).
 
+**Caché compartida.** El wrapper pide los logos al entrypoint `HostedLogos`, el único con [Workers Cache](https://developers.cloudflare.com/workers/cache/) adelante (`exports` en `wrangler.jsonc`): los más pedidos salen de una copia en Cloudflare sin leer R2. Cada deploy arranca con la caché vacía. Si subís un logo corregido a R2 sin desplegar, la copia vieja puede durar hasta un día, o más en los logos poco pedidos (el primer pedido después de ese día todavía la recibe).
+
+### Registro de uso
+
+El Worker escribe un dato en Analytics Engine (dataset `loguitos_usage`, tres meses de historial) por cada pedido a `/logos/*`, `/api/logos` y `/api/logo-download`, y por cada herramienta del MCP: qué logo o herramienta, desde qué sitio, si es navegador, bot o script, y si la llamada al MCP vino de WebMCP. No guarda IPs, URLs completas ni textos de búsqueda. Las columnas están en `lib/usage-events.ts`.
+
+`pnpm usage:report` muestra el resumen (`--days 30` para otro período; requiere `CLOUDFLARE_ACCOUNT_ID` y un `CLOUDFLARE_API_TOKEN` con permiso Account Analytics Read).
+
 ### URL canónica (SEO)
 
 Para override en otros entornos, definí `PUBLIC_SITE_URL` (build y runtime). Sin esa variable, metadata, sitemap y `robots.txt` usan `https://loguitos.app` por defecto.

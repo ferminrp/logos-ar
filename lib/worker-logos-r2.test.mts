@@ -4,10 +4,12 @@ import { LOGO_SVG_CONTENT_SECURITY_POLICY } from './logo-image-security-headers.
 import {
   HOSTED_LOGO_CACHE_CONTROL,
   isValidHostedLogoSlug,
+  maybeServeCachedHostedLogo,
   maybeServeHostedLogo,
   parseHostedLogoPathname,
   parseIsotipoPathname,
   r2ObjectKeyForHostedLogo,
+  serveHostedLogoForCache,
   type HostedLogoWorkerEnv,
   type LogosR2Bucket,
 } from './worker-logos-r2.ts'
@@ -260,5 +262,76 @@ describe('maybeServeHostedLogo', () => {
       env(undefined, async () => new Response('nope', { status: 404 })),
     )
     assert.equal(res, null)
+  })
+})
+
+describe('hosted logos behind Workers Cache', () => {
+  const KEY = r2ObjectKeyForHostedLogo('naranja-x', 'png')
+  const logoEnv: HostedLogoWorkerEnv = {
+    LOGOS: mockR2(new Map([[KEY, { body: new Uint8Array([1, 2, 3]), etag: 'abc' }]])),
+    ASSETS: { fetch: async () => new Response('nope', { status: 404 }) },
+  }
+
+  function cacheContext() {
+    const requests: Request[] = []
+    return {
+      requests,
+      ctx: {
+        exports: {
+          HostedLogos: {
+            fetch: async (request: Request) => {
+              requests.push(request)
+              return serveHostedLogoForCache(request, logoEnv)
+            },
+          },
+        },
+      },
+    }
+  }
+
+  it('asks the cached entrypoint for a bare URL', async () => {
+    const { ctx, requests } = cacheContext()
+    const res = await maybeServeCachedHostedLogo(
+      new Request('https://loguitos.app/logos/naranja-x.png?v=2', { headers: { Range: 'bytes=0-1' } }),
+      logoEnv,
+      ctx,
+    )
+    assert.equal(res?.status, 200)
+    assert.equal(requests[0]?.url, 'https://loguitos.app/logos/naranja-x.png')
+    assert.deepEqual([...(requests[0]?.headers ?? [])], [])
+  })
+
+  it('answers 304 itself, without passing the condition to the cache', async () => {
+    const { ctx, requests } = cacheContext()
+    const res = await maybeServeCachedHostedLogo(
+      new Request('https://loguitos.app/logos/naranja-x.png', { headers: { 'If-None-Match': '"abc"' } }),
+      logoEnv,
+      ctx,
+    )
+    assert.equal(res?.status, 304)
+    assert.equal(res?.headers.get('cache-control'), HOSTED_LOGO_CACHE_CONTROL)
+    assert.equal(requests[0]?.headers.get('if-none-match'), null)
+  })
+
+  it('does not let a 404 be cached', async () => {
+    const { ctx } = cacheContext()
+    const res = await maybeServeCachedHostedLogo(
+      new Request('https://loguitos.app/logos/no-existe.png'),
+      logoEnv,
+      ctx,
+    )
+    assert.equal(res?.status, 404)
+    assert.equal(res?.headers.get('cache-control'), 'no-store')
+  })
+
+  it('skips the cache for other paths, other methods and runtimes without it', async () => {
+    const { ctx, requests } = cacheContext()
+    const logo = 'https://loguitos.app/logos/naranja-x.png'
+    assert.equal(await maybeServeCachedHostedLogo(new Request('https://loguitos.app/docs'), logoEnv, ctx), null)
+    const post = await maybeServeCachedHostedLogo(new Request(logo, { method: 'POST' }), logoEnv, ctx)
+    assert.equal(post?.status, 405)
+    const uncached = await maybeServeCachedHostedLogo(new Request(logo), logoEnv, {})
+    assert.equal(uncached?.status, 200)
+    assert.equal(requests.length, 0)
   })
 })

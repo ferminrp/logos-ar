@@ -12,32 +12,48 @@ export const HOME_DISCOVERY_BUNDLE = 'home-discovery-bundle.mjs'
 export const CANONICAL_REDIRECT_BUNDLE = 'canonical-redirect-bundle.mjs'
 export const HOSTED_LOGOS_BUNDLE = 'hosted-logos-bundle.mjs'
 export const MARKDOWN_NEGOTIATION_BUNDLE = 'markdown-negotiation-bundle.mjs'
+export const USAGE_EVENTS_BUNDLE = 'usage-events-bundle.mjs'
 export const PERMANENT_REDIRECT_BUNDLE = 'permanent-redirect-bundle.mjs'
 
 export function buildWrapperSource(): string {
-  return `import astro from './entry.mjs';
+  return `import { WorkerEntrypoint } from 'cloudflare:workers';
+import astro from './entry.mjs';
 import { applyHomeDiscoveryHeaders, resolveWorkerSiteUrl } from './${HOME_DISCOVERY_BUNDLE}';
 import { maybeCanonicalRedirect } from './${CANONICAL_REDIRECT_BUNDLE}';
 import { maybePermanentSlugRedirect } from './${PERMANENT_REDIRECT_BUNDLE}';
-import { maybeServeHostedLogo } from './${HOSTED_LOGOS_BUNDLE}';
+import { maybeServeCachedHostedLogo, serveHostedLogoForCache } from './${HOSTED_LOGOS_BUNDLE}';
 import { maybeServeMarkdown } from './${MARKDOWN_NEGOTIATION_BUNDLE}';
+import { recordResponseUsage } from './${USAGE_EVENTS_BUNDLE}';
+
+// Workers Cache sits in front of this entrypoint only (see "exports" in wrangler.jsonc).
+export class HostedLogos extends WorkerEntrypoint {
+  fetch(request) {
+    return serveHostedLogoForCache(request, this.env);
+  }
+}
+
+async function respond(request, env, ctx) {
+  const redirect = maybeCanonicalRedirect(request, env);
+  if (redirect) return redirect;
+  const slugRedirect = maybePermanentSlugRedirect(request);
+  if (slugRedirect) return slugRedirect;
+  const hostedLogo = await maybeServeCachedHostedLogo(request, env, ctx);
+  if (hostedLogo) return hostedLogo;
+  const markdown = await maybeServeMarkdown(request, env);
+  if (markdown) return markdown;
+  const response = await astro.fetch(request, env, ctx);
+  const url = new URL(request.url);
+  return applyHomeDiscoveryHeaders(response, {
+    pathname: url.pathname,
+    siteUrl: resolveWorkerSiteUrl(request, env),
+  });
+}
 
 export default {
   async fetch(request, env, ctx) {
-    const redirect = maybeCanonicalRedirect(request, env);
-    if (redirect) return redirect;
-    const slugRedirect = maybePermanentSlugRedirect(request);
-    if (slugRedirect) return slugRedirect;
-    const hostedLogo = await maybeServeHostedLogo(request, env);
-    if (hostedLogo) return hostedLogo;
-    const markdown = await maybeServeMarkdown(request, env);
-    if (markdown) return markdown;
-    const response = await astro.fetch(request, env, ctx);
-    const url = new URL(request.url);
-    return applyHomeDiscoveryHeaders(response, {
-      pathname: url.pathname,
-      siteUrl: resolveWorkerSiteUrl(request, env),
-    });
+    const response = await respond(request, env, ctx);
+    recordResponseUsage(request, env, response);
+    return response;
   },
 };
 `
@@ -73,6 +89,7 @@ export async function buildWorkerEntryWrapper(serverRoot = serverDir): Promise<v
     'lib/markdown-negotiation.ts',
     path.join(serverRoot, MARKDOWN_NEGOTIATION_BUNDLE),
   )
+  await bundleWorkerModule('lib/usage-events.ts', path.join(serverRoot, USAGE_EVENTS_BUNDLE))
 
   await writeFile(path.join(serverRoot, WORKER_WRAPPER_MAIN), buildWrapperSource(), 'utf8')
 
