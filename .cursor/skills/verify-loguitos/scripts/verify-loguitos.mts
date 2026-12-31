@@ -1300,8 +1300,8 @@ async function doctor(): Promise<DoctorCheck[]> {
       }
     }),
     check("logo-mercedes-benz-preview-tone", `${baseUrl}/logo/mercedes-benz`, (_res, body) => {
-      if (!hostedMainPreviewHasToneClass(body, "logo-ink-light")) {
-        throw new Error("mercedes-benz preview missing logo-ink-light (negative SVG)")
+      if (!hostedMainPreviewHasToneClass(body, "logo-ink-dark")) {
+        throw new Error("mercedes-benz preview missing logo-ink-dark (black star)")
       }
     }),
     check("logo-belo-preview-tone", `${baseUrl}/logo/belo`, (_res, body) => {

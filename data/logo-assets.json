@@ -1180,9 +1180,10 @@
     },
     "mercedes-benz": {
       "svg": true,
-      "tone": "light",
+      "tone": "dark",
+      "zoom": 1.14,
       "thumb": true,
-      "thumbTone": "light"
+      "thumbTone": "dark"
     },
     "metamask": {
       "zoom": 1.45,

@@ -51,7 +51,6 @@ type AssetInfo = {
  */
 const TONE_OVERRIDES: Partial<Record<string, Tone>> = {
   cencosud: 'light',
-  'mercedes-benz': 'light',
 }
 
 function channelToLinear(value: number): number {
