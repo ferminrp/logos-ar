@@ -10,4 +10,4 @@ export const HOME_DESCRIPTION =
 /** Cache buster for the icons and the social image: bump it when their files change. */
 export const BRAND_IMAGES_VERSION = 2
 export const OG_IMAGE_ALT =
-  "Loguitos: escribí la marca, el logo viene solo. Un imán en forma de L atrae logos de marcas argentinas."
+  "Loguitos: dejá de buscar logos en Google. Más de 400 marcas argentinas en PNG y SVG, gratis. Un imán en forma de L atrae logos de marcas argentinas."

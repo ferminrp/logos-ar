@@ -86,7 +86,7 @@ async function buildOgHtml(icon: string): Promise<string> {
 <div class="magnet">${magnet}</div>${tiles.join('')}
 <div class="copy">
   <div class="name">Loguitos</div>
-  <h1>Escribí<br>la marca.<br>El logo<br>viene solo.</h1>
+  <h1>Dejá de<br>buscar logos<br>en Google.</h1>
   <p>Más de 400 marcas argentinas<br>en PNG y SVG, gratis</p>
 </div></html>`
 }
