@@ -100,11 +100,6 @@
     "permanent": true
   },
   {
-    "source": "/logos/icbc-argentina.svg",
-    "destination": "/logos/icbc.svg",
-    "permanent": true
-  },
-  {
     "source": "/logo/uilo-bank-ex-wilobank",
     "destination": "/logo/uala",
     "permanent": true
@@ -147,6 +142,26 @@
   {
     "source": "/logos/amex.svg",
     "destination": "/logos/american-express.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logo/exactly",
+    "destination": "/logo/exa",
+    "permanent": true
+  },
+  {
+    "source": "/logos/exactly.png",
+    "destination": "/logos/exa.png",
+    "permanent": true
+  },
+  {
+    "source": "/logos/exactly.svg",
+    "destination": "/logos/exa.svg",
+    "permanent": true
+  },
+  {
+    "source": "/logos/exactly/isotipo.svg",
+    "destination": "/logos/exa/isotipo.svg",
     "permanent": true
   },
   {

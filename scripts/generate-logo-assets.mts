@@ -46,11 +46,12 @@ type AssetInfo = {
 }
 
 /**
- * Automatic luminance measurement can miss a dark wordmark when an isologo
- * has enough light ink. These slugs still need a contrast tile on dark surfaces.
+ * Prefer overrides when automatic luminance measurement would pick the wrong
+ * tile (e.g. official negative/white marks that need a dark surface in light mode).
  */
 const TONE_OVERRIDES: Partial<Record<string, Tone>> = {
-  exactly: 'dark',
+  cencosud: 'light',
+  'mercedes-benz': 'light',
 }
 
 function channelToLinear(value: number): number {
