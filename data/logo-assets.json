@@ -1491,7 +1491,8 @@
       "thumbTone": "dark"
     },
     "phantom": {
-      "zoom": 1.45,
+      "svg": true,
+      "zoom": 1.1,
       "isotipo": true,
       "thumb": true
     },
