@@ -3,7 +3,7 @@ import '@/src/styles/globals.css'
 import { SiteNavbar } from '@/components/site-navbar'
 import { categoryNavItems } from '@/lib/category-nav'
 import { getSiteUrl } from '@/lib/site-url'
-import { HOME_DESCRIPTION } from '@/lib/site-brand'
+import { BRAND_IMAGES_VERSION, HOME_DESCRIPTION, OG_IMAGE_ALT } from '@/lib/site-brand'
 import { WEBMCP_ORIGIN_TRIAL_TOKENS } from '@/lib/webmcp-origin-trial'
 
 export interface Props {
@@ -26,12 +26,16 @@ const {
   canonical,
   robots = 'index, follow',
   ogType = 'website',
-  ogImage = '/og-image.jpg',
+  ogImage,
   ogImageAlt,
   twitterCard = 'summary_large_image',
   twitterTitle = title,
   markdownAlternate,
 } = Astro.props
+
+const brandVersion = `?v=${BRAND_IMAGES_VERSION}`
+const socialImage = ogImage ?? `/og-image.jpg${brandVersion}`
+const socialImageAlt = ogImage ? ogImageAlt : OG_IMAGE_ALT
 
 const siteUrl = getSiteUrl().replace(/\/$/, '')
 const canonicalUrl = canonical
@@ -66,25 +70,21 @@ const gaMeasurementId = 'G-GZLZ092Z7S'
     <meta property="og:locale" content="es_AR" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Loguitos" />
-  {ogImage ? (
-    <>
-      <meta property="og:image" content={`${siteUrl}${ogImage}`} />
-      {ogImageAlt ? <meta property="og:image:alt" content={ogImageAlt} /> : null}
-      <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:title" content={twitterTitle} />
-      {description ? <meta name="twitter:description" content={description} /> : null}
-      <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
-    </>
-  ) : (
-    <>
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content={twitterTitle} />
-      {description ? <meta name="twitter:description" content={description} /> : null}
-    </>
-  )}
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <meta property="og:image" content={`${siteUrl}${socialImage}`} />
+    {ogImage ? null : (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    {socialImageAlt ? <meta property="og:image:alt" content={socialImageAlt} /> : null}
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={twitterTitle} />
+    {description ? <meta name="twitter:description" content={description} /> : null}
+    <meta name="twitter:image" content={`${siteUrl}${socialImage}`} />
+    <link rel="icon" href={`/favicon.ico${brandVersion}`} sizes="32x32" />
+    <link rel="icon" href={`/icon.svg${brandVersion}`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`/apple-icon.png${brandVersion}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
