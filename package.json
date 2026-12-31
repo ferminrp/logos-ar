@@ -27,6 +27,7 @@
     "check:logos": "node --experimental-strip-types scripts/check-logos.mts",
     "check:catalog-hosting": "node --experimental-strip-types scripts/check-catalog-self-hosted.mts",
     "sync:sitemap-lastmod": "node --experimental-strip-types scripts/sync-sitemap-lastmod.mts",
+    "generate:brand-images": "node --experimental-strip-types scripts/generate-brand-images.mts",
     "generate:logo-assets": "node --experimental-strip-types scripts/generate-logo-assets.mts",
     "sync:logo-overrides": "node --experimental-strip-types scripts/sync-logo-overrides.mts",
     "test:logos": "node --experimental-strip-types --test scripts/check-logos.test.mts",
