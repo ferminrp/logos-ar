@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro'
 import { env } from 'cloudflare:workers'
 import { scheduleMcpToolCallEvent, type Ga4Env } from '@/lib/ga4-mp'
+import { recordMcpToolCall } from '@/lib/usage-events'
 import {
   handleMcpGet,
   handleMcpOptions,
@@ -31,6 +32,7 @@ export async function mcpPost(context: APIContext): Promise<Response> {
     siteUrl,
     onToolCall: (toolName) => {
       scheduleMcpToolCallEvent(context.request, ctx, ga4Env(), toolName)
+      recordMcpToolCall(context.request, env, toolName)
     },
   })
 }

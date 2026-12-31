@@ -10,6 +10,7 @@ declare module 'cloudflare:workers' {
       get: (key: string) => Promise<unknown>
     }
     GA4_API_SECRET?: string
+    USAGE?: import('../lib/usage-events').UsageDataset
   }
 }
 

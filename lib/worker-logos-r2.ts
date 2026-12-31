@@ -371,3 +371,56 @@ export async function maybeServeHostedLogo(
 
   return fallbackAssetsHostedLogo(request, env)
 }
+/** Loopback to the `HostedLogos` entrypoint, the only one with Workers Cache in front. */
+export type HostedLogosCacheContext = {
+  exports?: { HostedLogos?: { fetch: (request: Request) => Promise<Response> } }
+}
+
+/**
+ * Same responses as `maybeServeHostedLogo`, shared between visitors through Workers Cache.
+ * The cached entrypoint gets a bare request, so the query string can't split the cache and a
+ * conditional request can't leave a bodyless 304 in it; the client's ETag is checked here.
+ */
+export async function maybeServeCachedHostedLogo(
+  request: Request,
+  env: HostedLogoWorkerEnv,
+  ctx: HostedLogosCacheContext,
+): Promise<Response | null> {
+  const cached = ctx.exports?.HostedLogos
+  const url = new URL(request.url)
+  const isLogoRead =
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    /^\/logos\/[^/]+(\.(png|svg)|\/isotipo\.svg)$/.test(url.pathname)
+  if (!cached || !isLogoRead) {
+    return maybeServeHostedLogo(request, env)
+  }
+
+  const response = await cached.fetch(
+    new Request(new URL(url.pathname, url.origin), { method: request.method }),
+  )
+  if (
+    response.status === 200 &&
+    etagMatches(request.headers.get('If-None-Match'), response.headers.get('ETag'))
+  ) {
+    await response.body?.cancel()
+    const headers = new Headers(response.headers)
+    headers.delete('Content-Length')
+    return new Response(null, { status: 304, headers })
+  }
+  return response
+}
+
+/** What the cached entrypoint answers: only a found logo may be stored. */
+export async function serveHostedLogoForCache(
+  request: Request,
+  env: HostedLogoWorkerEnv,
+): Promise<Response> {
+  const response =
+    (await maybeServeHostedLogo(request, env)) ?? new Response('Not Found', { status: 404 })
+  if (response.status === 200) return response
+
+  // Without this a 404 is cached for minutes, hiding a logo that was just uploaded.
+  const headers = new Headers(response.headers)
+  headers.set('Cache-Control', 'no-store')
+  return new Response(response.body, { status: response.status, headers })
+}
