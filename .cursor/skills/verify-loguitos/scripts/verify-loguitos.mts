@@ -908,6 +908,14 @@ async function doctor(): Promise<DoctorCheck[]> {
     }
   }
 
+  const siteBrand = (await import(
+    pathToFileURL(path.join(REPO_ROOT, "lib/site-brand.ts")).href
+  )) as typeof import("../../../../lib/site-brand.ts")
+  const webmcpTrial = (await import(
+    pathToFileURL(path.join(REPO_ROOT, "lib/webmcp-origin-trial.ts")).href
+  )) as typeof import("../../../../lib/webmcp-origin-trial.ts")
+  const brandVersionQuery = `?v=${siteBrand.BRAND_IMAGES_VERSION}`
+
   const checks = await Promise.all([
     checkCatalogHostingDataset(),
     check("home", `${baseUrl}/`, (_res, body) => {
@@ -916,6 +924,63 @@ async function doctor(): Promise<DoctorCheck[]> {
       }
       if (!body.includes("Escribí la marca")) {
         throw new Error('missing Imán home search tagline "Escribí la marca" (#109)')
+      }
+      if (!body.includes(`/favicon.ico${brandVersionQuery}`)) {
+        throw new Error(`missing versioned favicon.ico${brandVersionQuery} (#116)`)
+      }
+      if (!body.includes(`/icon.svg${brandVersionQuery}`)) {
+        throw new Error(`missing versioned icon.svg${brandVersionQuery} (#116)`)
+      }
+      if (!body.includes(`/apple-icon.png${brandVersionQuery}`)) {
+        throw new Error(`missing versioned apple-icon.png${brandVersionQuery} (#116)`)
+      }
+      if (!body.includes(`/og-image.jpg${brandVersionQuery}`)) {
+        throw new Error(`missing default og-image.jpg${brandVersionQuery} (#116)`)
+      }
+      if (!body.includes('property="og:image:width"') || !body.includes('content="1200"')) {
+        throw new Error("missing og:image:width 1200 on home (#116)")
+      }
+      if (!body.includes('property="og:image:height"') || !body.includes('content="630"')) {
+        throw new Error("missing og:image:height 630 on home (#116)")
+      }
+      if (!body.includes(siteBrand.OG_IMAGE_ALT)) {
+        throw new Error("missing OG_IMAGE_ALT magnet copy on home (#116)")
+      }
+      if (webmcpTrial.WEBMCP_ORIGIN_TRIAL_TOKENS.length === 0) {
+        throw new Error("WEBMCP_ORIGIN_TRIAL_TOKENS empty; Chrome visitors need #114 token")
+      }
+      for (const token of webmcpTrial.WEBMCP_ORIGIN_TRIAL_TOKENS) {
+        if (!body.includes(token)) {
+          throw new Error("home missing origin-trial meta for WebMCP token (#114)")
+        }
+      }
+    }),
+    check("brand-favicon-ico", `${baseUrl}/favicon.ico`, (res) => {
+      const contentType = (res.headers.get("content-type") ?? "").toLowerCase()
+      const okType =
+        contentType.includes("icon") ||
+        contentType.includes("octet-stream") ||
+        contentType.includes("image/")
+      if (!okType) {
+        throw new Error(`unexpected favicon.ico content-type: ${contentType || "(none)"}`)
+      }
+    }),
+    check("brand-icon-svg", `${baseUrl}/icon.svg`, (res) => {
+      const contentType = (res.headers.get("content-type") ?? "").toLowerCase()
+      if (!contentType.includes("svg")) {
+        throw new Error(`unexpected icon.svg content-type: ${contentType || "(none)"}`)
+      }
+    }),
+    check("brand-apple-icon", `${baseUrl}/apple-icon.png`, (res) => {
+      const contentType = (res.headers.get("content-type") ?? "").toLowerCase()
+      if (!contentType.includes("image/png")) {
+        throw new Error(`unexpected apple-icon.png content-type: ${contentType || "(none)"}`)
+      }
+    }),
+    check("brand-og-image", `${baseUrl}/og-image.jpg`, (res) => {
+      const contentType = (res.headers.get("content-type") ?? "").toLowerCase()
+      if (!contentType.includes("image/jpeg") && !contentType.includes("image/jpg")) {
+        throw new Error(`unexpected og-image.jpg content-type: ${contentType || "(none)"}`)
       }
     }),
     check("docs", `${baseUrl}/docs`, (_res, body) => {

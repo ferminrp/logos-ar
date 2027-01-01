@@ -12,6 +12,7 @@ Users filter the catalog from the home page by name, domain, or flag code. Match
 - `search-empty` — query with no matches shows an empty state
 - `search-hydration-cls` — `/` is prerendered without `q`; `index.astro` sets `data-search-pending` on `<html>` when `?q=` is present, and `globals.css` keeps `[data-search-hide]` at `visibility:hidden` until `LogoMagnet` clears the flag after hydration (`components/logo-magnet.tsx`).
 - `catalog-self-hosted-tiles` — home grid thumbnails load from `/thumbs/<slug>.webp` when generated, else `/logos/` or allowed favicon proxies (`lib/logo-assets.ts`, `lib/catalog-logo-hosting.ts`)
+- `site-brand-images` — site chrome from `BaseLayout.astro`: versioned `/favicon.ico`, `/icon.svg`, `/apple-icon.png`, and default social `/og-image.jpg?v=` (`BRAND_IMAGES_VERSION` / `OG_IMAGE_ALT` in `lib/site-brand.ts`, magnet imán assets from `pnpm generate:brand-images`, #116)
 
 ## How to get to it (user POV)
 
@@ -30,6 +31,7 @@ Preconditions:
 - **Mobile results.** Viewport 390×844, open `/?q=galicia` (or type in the `main` search form). Expect `Resultados para "galicia"`.
 - **Automated.** `pnpm verify:loguitos drive` loads `/?q=galicia` after `data-search-pending` clears, measures CLS on mobile and desktop (cap 0.1, artifact `home-search-metrics.json`), captures `home-search-mobile.png`, and on `/` desktop waits for `img[src^="/thumbs/"]` or `img[src^="/logos/"]` so client-rendered tiles prove self-hosted catalog assets.
 - **Offline dataset.** `pnpm check:catalog-hosting` or doctor row `catalog-hosting-dataset` before HTTP checks.
+- **Brand images (#116).** Doctor `GET /` asserts versioned favicon/icon/apple-touch and default `og-image.jpg` with 1200×630 + magnet `OG_IMAGE_ALT`; rows `brand-favicon-ico`, `brand-icon-svg`, `brand-apple-icon`, `brand-og-image` hit the public assets directly.
 - **Proof.** `home-search-mobile.png` shows the query and results; `home-search-metrics.json` records cumulative layout shift for `/?q=galicia`; `doctor.json` includes API corroboration for `galicia` and catalog hosting; `home-desktop.png` shows at least one self-hosted thumb or logo tile.
 
 ## Gotchas
