@@ -7,7 +7,7 @@ Streamable HTTP JSON-RPC at `/mcp` (alias `/api/mcp`) for agents: same dataset f
 - `mcp-discovery` — `GET /llms.txt`, `GET /.well-known/mcp.json`, `GET /.well-known/mcp`
 - `mcp-jsonrpc` — POST `initialize`, `tools/list`, `tools/call` on `/mcp`
 - `mcp-docs` — `/docs#mcp` documents endpoint, tools, and discovery URLs
-- `webmcp-browser` — every HTML page registers WebMCP tools for in-tab browser agents (`lib/webmcp-register.ts`, #111)
+- `webmcp-browser` — every HTML page registers WebMCP tools for in-tab browser agents (`lib/webmcp-register.ts`, #111); production Chrome visitors get the tools via a non-empty `WEBMCP_ORIGIN_TRIAL_TOKENS` origin-trial meta (`lib/webmcp-origin-trial.ts`, #114)
 
 ## How to get to it (user POV)
 
@@ -30,7 +30,7 @@ Preconditions:
 - **Docs.** `GET /docs` includes heading **MCP público** and tool name `search_logos`.
 - **Optional bash parity.** `bash scripts/smoke-mcp.sh "$VERIFY_LOGUITOS_BASE_URL"` mirrors the RPC sequence against any running base URL.
 
-- **WebMCP.** Launch Chromium with `--enable-features=WebMCP`, open `/` and check that `await document.modelContext.getTools()` lists `search_logos`, `get_logo`, `list_categories`, `show_search_results` and `download_logo`. Without the feature or an origin trial token the page registers nothing.
+- **WebMCP.** Launch Chromium with `--enable-features=WebMCP`, open `/` and check that `await document.modelContext.getTools()` lists `search_logos`, `get_logo`, `list_categories`, `show_search_results` and `download_logo`. Without the feature or an origin trial token the page registers nothing. Doctor on `/` also asserts each `WEBMCP_ORIGIN_TRIAL_TOKENS` value appears in an `origin-trial` meta (#114; token is origin-bound to `https://loguitos.app`, so localhost still needs the flag to exercise tools).
 
 ## Gotchas
 

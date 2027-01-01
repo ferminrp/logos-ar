@@ -57,7 +57,8 @@ Read-only checks before driving:
 
 - Dataset catalog hosting — no entity uses a disallowed third-party `logoUrl` (`catalog-hosting-dataset`; same rule as `pnpm check:catalog-hosting`)
 - TCP reachability of the base URL
-- `GET /` → 200 and HTML includes Imán home copy **Escribí la marca** (`#109`); response `Link` header advertises `rel="api-catalog"` → `/.well-known/api-catalog` and `rel="item"` → `/api/logos` (`lib/home-discovery-link.ts`, Worker entry in production)
+- `GET /` → 200 and HTML includes Imán home copy **Escribí la marca** (`#109`); versioned brand links `favicon.ico` / `icon.svg` / `apple-icon.png` and default `og-image.jpg` with `?v=` from `BRAND_IMAGES_VERSION`, plus `og:image:width`/`height` 1200×630 and `OG_IMAGE_ALT` magnet copy (`#116`, `lib/site-brand.ts`); Chrome WebMCP `origin-trial` meta matches non-empty `WEBMCP_ORIGIN_TRIAL_TOKENS` (`#114`); response `Link` header advertises `rel="api-catalog"` → `/.well-known/api-catalog` and `rel="item"` → `/api/logos` (`lib/home-discovery-link.ts`, Worker entry in production)
+- Brand image assets — `GET /favicon.ico`, `/icon.svg`, `/apple-icon.png`, `/og-image.jpg` → 200 with image content types (`#116`)
 - `GET /sitemap.xml` → 200; `Cache-Control` includes `max-age=86400` and `s-maxage=86400` (`dist/client/_headers` via `scripts/generate-asset-headers.mts`)
 - `GET /docs` → 200; HTML includes **MCP público**, tool name `search_logos`, **WebMCP en el navegador**, and WebMCP tool `download_logo` (`#111`)
 - `GET /llms.txt` → 200; body links `/mcp`, lists MCP tools (e.g. `search_logos`), and summarizes WebMCP tools including `download_logo` (`#111`)
